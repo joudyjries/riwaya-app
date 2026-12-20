@@ -1,0 +1,45 @@
+.scroll-story {
+  position: relative;
+  overflow: visible;
+  overflow-anchor: none;
+}
+
+.scroll-story[data-scroll-ready='true'] > .scroll-story-content {
+  position: sticky;
+  top: var(--scroll-story-top, 0px);
+  min-height: calc(var(--scroll-story-height, 100svh) - var(--scroll-story-top, 0px));
+}
+
+.scroll-story .journey-stage {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@container (width <= 16.5rem) {
+  .journey-workbench {
+    padding: 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .journey-form-row {
+    padding-block: 0.15rem;
+    line-height: 1.5;
+  }
+
+  .journey-colours {
+    padding-top: 0.35rem;
+  }
+
+  .journey-preview-paper > span {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    gap: 0.25rem;
+  }
+
+  .journey-preview-paper > span > svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+}
+

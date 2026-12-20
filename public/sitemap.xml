@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://riwaya.example/</loc><priority>1.0</priority></url>
+  <url><loc>https://riwaya.example/templates</loc><priority>0.8</priority></url>
+  <url><loc>https://riwaya.example/how-it-works</loc><priority>0.8</priority></url>
+  <url><loc>https://riwaya.example/pricing</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/about</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/contact</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/faq</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://riwaya.example/terms</loc><priority>0.3</priority></url>
+  <url><loc>https://riwaya.example/templates/noor-wedding</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/safha-graduation</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/first-light-birth</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/templates/afterglow-birthday</loc><priority>0.5</priority></url>
+  <url><loc>https://riwaya.example/templates/threshold-opening</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/templates/mira-engagement</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/templates/chapter-special</loc><priority>0.6</priority></url>
+  <url><loc>https://riwaya.example/templates/alma-wedding</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/rimal-engagement</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/orbit-graduation</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/dawn-birth</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/confetti-birthday</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/atelier-opening</loc><priority>0.7</priority></url>
+  <url><loc>https://riwaya.example/templates/forum-conference</loc><priority>0.7</priority></url>
+</urlset>

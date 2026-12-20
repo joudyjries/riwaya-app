@@ -1,0 +1,20 @@
+import { useState } from 'react'
+import { Bell, Globe2, LockKeyhole, Save, UserRound } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
+import { useCustomerStore } from '@/stores/customer.store'
+import { useLocaleStore } from '@/stores/locale.store'
+import type { CustomerProfile } from '@/types/customer'
+import { CustomerPageHeader } from '@/components/customer/customer-components'
+import { Button, Card, CardContent, Input, Select, Toast } from '@/components/ui'
+
+export default function CustomerProfilePage() {
+  const { t } = useTranslation()
+  const initial = useCustomerStore((state) => state.profile)
+  const updateProfile = useCustomerStore((state) => state.updateProfile)
+  const setLanguage = useLocaleStore((state) => state.setLanguage)
+  const [form, setForm] = useState<CustomerProfile>(initial)
+  const [toast, setToast] = useState<string | null>(null)
+  const save = () => { updateProfile(form); setLanguage(form.language); setToast(t('customer.profileSaved')) }
+  return <div><CustomerPageHeader title={t('customer.profile')} description={t('customer.profileDescription')} /><div className="grid gap-5 xl:grid-cols-[1.05fr_0.95fr]"><Card><CardContent><div className="flex items-center gap-4 border-b border-line pb-5"><span className="grid size-16 place-items-center rounded-full bg-brand-champagne/30 text-brand-primary"><UserRound size={25} /></span><div><h2 className="font-display text-2xl text-brand-dark">{t('customer.personalInformation')}</h2><p className="mt-1 text-sm text-brand-primary/55">{t('customer.profileLocalNote')}</p></div></div><div className="mt-6 space-y-4"><Input label={t('customer.nameArabic')} value={form.name.ar} onChange={(event) => setForm((current) => ({ ...current, name: { ...current.name, ar: event.target.value } }))} /><Input label={t('customer.nameEnglish')} value={form.name.en} onChange={(event) => setForm((current) => ({ ...current, name: { ...current.name, en: event.target.value } }))} /><Input label={t('customer.email')} type="email" value={form.email} onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))} /><Input label={t('customer.phone')} value={form.phone} onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))} /><Select label={t('customer.language')} value={form.language} onChange={(event) => setForm((current) => ({ ...current, language: event.target.value as CustomerProfile['language'] }))} options={[{ value: 'ar', label: t('common.arabic') }, { value: 'en', label: t('common.english') }]} /><Button variant="gold" onClick={save} leadingIcon={<Save size={15} />}>{t('customer.saveProfile')}</Button></div></CardContent></Card><div className="space-y-5"><Card><CardContent><div className="flex items-center gap-3"><Bell className="text-brand-gold" size={19} /><h2 className="font-display text-2xl text-brand-dark">{t('customer.notificationPreferences')}</h2></div><div className="mt-5 space-y-3">{(['orderUpdates', 'rsvpUpdates', 'paymentUpdates', 'hostingReminders'] as const).map((key) => <label className="flex items-center justify-between gap-3 rounded-md border border-line p-3 text-sm" key={key}><span>{t(`customer.preferences.${key}`)}</span><input type="checkbox" checked={form.notifications[key]} onChange={(event) => setForm((current) => ({ ...current, notifications: { ...current.notifications, [key]: event.target.checked } }))} /></label>)}</div></CardContent></Card><Card><CardContent><div className="flex items-center gap-3"><Globe2 className="text-brand-gold" size={19} /><h2 className="font-display text-2xl text-brand-dark">{t('customer.accountSecurity')}</h2></div><p className="mt-3 text-sm leading-6 text-brand-primary/60">{t('customer.authFutureNote')}</p><Button className="mt-5" variant="outline" disabled leadingIcon={<LockKeyhole size={15} />}>{t('customer.changePassword')}</Button></CardContent></Card></div></div>{toast && <div className="fixed bottom-5 end-5 z-40"><Toast tone="success" title={toast} onClose={() => setToast(null)} /></div>}</div>
+}

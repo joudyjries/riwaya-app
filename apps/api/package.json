@@ -1,0 +1,24 @@
+{
+  "name": "@riwaya/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787 --config wrangler.jsonc",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/health.test.ts",
+    "db:migrate:local": "wrangler d1 migrations apply riwaya-db-local --local --config wrangler.jsonc",
+    "db:migrate:local:dry": "wrangler d1 migrations list riwaya-db-local --local --config wrangler.jsonc"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.4.3",
+    "hono": "^4.7.7",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^6.0.3",
+    "wrangler": "4.176.0"
+  }
+}

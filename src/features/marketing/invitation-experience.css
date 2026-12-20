@@ -1,0 +1,570 @@
+.invitation-experience {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  color: var(--color-content);
+  background: var(--color-canvas);
+}
+
+.invitation-experience::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 55%, #c4985317, transparent 62%),
+    url('../../assets/riwaya-silk.webp') center / 100% 100% no-repeat;
+  opacity: 0.5;
+  mask-image: linear-gradient(transparent, black 28% 72%, transparent);
+}
+
+.invitation-experience:lang(en) {
+  font-family: "Jost", sans-serif;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-areas: "copy" "demo" "footer";
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.experience-copy {
+  grid-area: copy;
+  max-width: 33rem;
+  text-align: center;
+}
+
+.experience-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-brand-gold);
+  font-size: clamp(0.75rem, 3.25vw, 0.85rem);
+  font-weight: 400;
+}
+
+.experience-eyebrow::before,
+.experience-eyebrow::after {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #eac489a1);
+}
+
+.experience-eyebrow::after {
+  scale: -1 1;
+}
+
+.experience-copy h2 {
+  margin-top: 0.85rem;
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8.15vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.38;
+}
+
+.experience-copy h2 span {
+  display: block;
+}
+
+.experience-copy h2 span:last-child {
+  color: var(--color-brand-gold);
+  background: linear-gradient(108deg, #eab96f, #fff0c1 43%, #e9b86c 75%, #ffe1a5);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.experience-copy h2:lang(en) {
+  font-size: clamp(2rem, 10.2vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.experience-intro {
+  max-width: 25em;
+  margin: 0.8rem auto 0;
+  font-size: clamp(0.9rem, 3.7vw, 1rem);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--color-muted);
+  text-wrap: balance;
+}
+
+.experience-demo {
+  grid-area: demo;
+  width: min(100%, 21rem);
+}
+
+.experience-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 1rem;
+}
+
+.experience-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.15rem 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  transition: color 250ms;
+}
+
+.experience-tabs [aria-selected='true'] {
+  color: var(--color-brand-gold);
+}
+
+.experience-tab-track {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: #e6bf8033;
+  pointer-events: none;
+}
+
+.experience-tab-track > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: right center;
+  background: linear-gradient(to left, #bb8b4c, #ffe2a2);
+  box-shadow: 0 0 8px #f4cb8966;
+}
+
+.experience-tab-track:dir(ltr) > span {
+  transform-origin: left center;
+  background: linear-gradient(to right, #bb8b4c, #ffe2a2);
+}
+
+.experience-tabs [data-complete='true'] svg {
+  color: var(--color-brand-gold);
+}
+
+.experience-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid #e6bf8080;
+  border-radius: 1.5rem;
+  background: #e9d1ac;
+  box-shadow: 0 1.2rem 3rem #0f070f5e, 0 0 2.5rem #e6bf800a;
+}
+
+.experience-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0.45rem;
+  border: 1px solid #e6bf803d;
+  border-radius: 1.1rem;
+  pointer-events: none;
+}
+
+.experience-playback {
+  position: absolute;
+  z-index: 5;
+  top: 0.85rem;
+  inset-inline-end: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #ffe3af;
+  border: 1px solid #e6bf8066;
+  border-radius: 50%;
+  background: #241421cc;
+  box-shadow: 0 2px 12px #10091133;
+}
+
+.experience-paper,
+.experience-envelope,
+.experience-envelope > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.experience-paper,
+.experience-envelope > img {
+  object-fit: cover;
+}
+
+.experience-envelope {
+  z-index: 1;
+  text-align: center;
+  color: var(--color-content);
+  background: var(--color-canvas);
+}
+
+.experience-open-caption {
+  position: absolute;
+  inset-inline: 1.5rem;
+  bottom: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.experience-tap {
+  color: #ffe3b0;
+  text-shadow: 0 1px 5px #160918;
+  font-size: 0.7rem;
+  font-weight: 300;
+}
+
+.experience-open-label,
+.experience-preview-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #ffe4ae;
+  border-radius: 999px;
+  color: var(--color-brand-dark);
+  background: var(--brand-gold-gradient);
+  box-shadow: inset 0 0 0 2px #f4d197, inset 0 0 0 3px #8e603754;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.experience-seal-light {
+  position: absolute;
+  left: 34.5%;
+  top: 34.4%;
+  width: 31%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.experience-letter {
+  position: absolute;
+  inset: 17% 15% 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #422638;
+}
+
+.experience-letter-brand {
+  color: #8c652c;
+  font: 500 clamp(0.8rem, 3.25vw, 1rem)/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.16em;
+}
+
+.experience-letter h3 {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 8.5cqw, 2rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #422638;
+}
+
+.experience-letter-copy {
+  margin-top: 0.4rem;
+  max-width: 21em;
+  color: #5c3b4a;
+  font-size: clamp(0.65rem, 3.55cqw, 0.85rem);
+  font-weight: 300;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.experience-details {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #a87d3d4d;
+  color: #69472e;
+  font-size: clamp(0.625rem, 3.2cqw, 0.8rem);
+}
+
+.experience-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.experience-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid #77523f;
+  border-radius: 999px;
+  background: #3b2232;
+  color: #ffe3af;
+  font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+}
+
+.experience-trial {
+  margin-top: 0.4rem;
+  color: #71553e;
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.experience-success {
+  inset-inline: 18%;
+  inset-block: 12% 6%;
+}
+
+.experience-success-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(2.5rem, 14cqw, 3.5rem);
+  height: clamp(2.5rem, 14cqw, 3.5rem);
+  flex-shrink: 0;
+  color: #845b25;
+  border: 1px solid #b48b4b;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1c6, #ddbb7a66);
+  box-shadow: 0 0 0 5px #d4ad6630;
+}
+
+.experience-success h3 {
+  font-size: clamp(1.2rem, 7.2cqw, 1.8rem);
+  line-height: 1.3;
+}
+
+.experience-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 0.6rem;
+  color: #674127;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+  text-decoration-color: #b48b4b99;
+}
+
+.experience-annotation {
+  display: flex;
+  align-items: start;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+  min-height: 5.2rem;
+  padding-inline: 0.3rem;
+}
+
+.experience-step-number {
+  margin-top: 0.25rem;
+  color: var(--color-brand-gold);
+  font: 400 1rem/1 "Cormorant Garamond", Georgia, serif;
+}
+
+.experience-step-title {
+  color: var(--color-brand-gold);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.experience-step-copy {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+.experience-footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.experience-learn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.4rem;
+  color: var(--color-brand-gold);
+  font-size: 0.8rem;
+}
+
+.experience-open-label:dir(ltr) svg,
+.experience-preview-link:dir(ltr) svg,
+.experience-learn:dir(ltr) svg {
+  scale: -1 1;
+}
+
+.experience-tabs button:focus-visible,
+.experience-preview-link:focus-visible,
+.experience-learn:focus-visible {
+  outline: 2px solid var(--color-brand-champagne);
+  outline-offset: 4px;
+}
+
+.experience-stage:focus-visible {
+  outline: 2px solid var(--color-brand-champagne);
+  outline-offset: 4px;
+}
+
+.experience-playback:focus-visible {
+  outline: 2px solid #ffe4ae;
+  outline-offset: 3px;
+}
+
+.experience-envelope:focus-visible {
+  outline: 2px solid #ffe4ae;
+  outline-offset: -5px;
+}
+
+.experience-confirm:focus-visible,
+.experience-replay:focus-visible {
+  outline: 2px solid #845b25;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-demo[data-seen='true'] .experience-seal-light::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(112deg, transparent 26%, #ffcf7838 42%, #fff0bdbc 50%, #ffdc9140 57%, transparent 68%);
+    animation: experience-glint 2.5s 0.4s ease-in-out both;
+  }
+}
+
+@keyframes experience-glint {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (hover: hover) {
+  .experience-envelope:hover .experience-open-label,
+  .experience-preview-link:hover {
+    box-shadow: inset 0 0 0 2px #f4d197, inset 0 0 0 3px #8e603754, 0 0 1.8rem #e6bf8040;
+  }
+
+  .experience-tabs button:hover,
+  .experience-learn:hover {
+    color: #ffe7b4;
+  }
+
+  .experience-confirm:hover {
+    background: #512e42;
+  }
+}
+
+@media (width >= 64rem) {
+  .experience-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "copy demo" "footer demo";
+    align-items: center;
+    justify-items: start;
+    column-gap: clamp(3rem, 7vw, 8rem);
+    row-gap: 1.25rem;
+  }
+
+  .experience-copy {
+    align-self: end;
+    text-align: start;
+  }
+
+  .experience-eyebrow {
+    justify-content: start;
+  }
+
+  .experience-eyebrow::before {
+    display: none;
+  }
+
+  .experience-copy h2 {
+    font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  }
+
+  .experience-copy h2:lang(en) {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .experience-intro {
+    margin-inline: 0;
+    font-size: 1rem;
+  }
+
+  .experience-demo {
+    justify-self: center;
+    width: min(100%, 28.75rem);
+  }
+
+  .experience-tabs {
+    margin-bottom: 1.25rem;
+  }
+
+  .experience-tabs button {
+    font-size: 0.9rem;
+  }
+
+  .experience-letter h3 {
+    font-size: 2.3rem;
+  }
+
+  .experience-letter-copy {
+    font-size: 0.95rem;
+  }
+
+  .experience-details {
+    font-size: 0.8rem;
+  }
+
+  .experience-confirm {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .experience-trial {
+    font-size: 0.7rem;
+  }
+
+  .experience-open-caption {
+    bottom: 1.75rem;
+  }
+
+  .experience-annotation {
+    min-height: 5rem;
+    margin-top: 1.5rem;
+  }
+
+  .experience-step-copy {
+    font-size: 0.85rem;
+  }
+
+  .experience-footer {
+    align-self: start;
+    justify-content: start;
+  }
+}

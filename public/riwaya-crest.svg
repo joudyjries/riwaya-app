@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="156 156 712 712" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="velvet" cx=".49" cy=".18" r=".86">
+      <stop stop-color="#462350"/>
+      <stop offset="1" stop-color="#170b21"/>
+    </radialGradient>
+    <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="415" y1="170" x2="564" y2="840">
+      <stop stop-color="#ffe9ad"/>
+      <stop offset=".34" stop-color="#e7b770"/>
+      <stop offset=".55" stop-color="#fff1c6"/>
+      <stop offset="1" stop-color="#c59250"/>
+    </linearGradient>
+    <g id="vine">
+      <path d="M512 209Q498 193 512 174Q526 193 512 209ZM517 237C557 237 551 195 530 201C519 204 522 219 531 216M560 233Q570 215 580 210Q579 227 560 233Z"/>
+      <path d="M538 235C570 242 586 214 617 226C665 242 653 281 685 291M594 232Q612 227 630 252Q610 248 594 232ZM650 246Q663 253 661 269Q654 264 650 246Z"/>
+      <path d="M725 298Q728 283 745 279Q741 296 725 298ZM684 290C702 320 732 296 714 284Q704 281 706 292"/>
+      <path d="M512 224h.1" stroke-width="10"/>
+    </g>
+    <g id="crown">
+      <use xlink:href="#vine"/>
+      <use xlink:href="#vine" transform="translate(1024 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <style>
+    .wreath { stroke-width: 3 }
+    .emblem { stroke-width: 3.2 }
+    @media (max-width: 96px) {
+      .wreath { stroke-width: 7 }
+      .emblem { stroke-width: 9 }
+      .detail { display: none }
+    }
+    @media (max-width: 36px) {
+      .wreath { display: none }
+      .emblem { transform: translate(-143px, -143px) scale(1.28); stroke-width: 18 }
+    }
+  </style>
+  <circle cx="512" cy="512" r="355" fill="url(#velvet)"/>
+  <g class="wreath" stroke="#edc586">
+    <path d="M292 657A264 264 0 1 1 732 657M706 691A264 264 0 0 1 318 691M286 668A275 275 0 1 1 738 668M721 691A275 275 0 0 1 303 691"/>
+    <use xlink:href="#crown"/>
+    <use xlink:href="#crown" transform="rotate(90 512 512)"/>
+    <use xlink:href="#crown" transform="rotate(180 512 512)"/>
+    <use xlink:href="#crown" transform="rotate(270 512 512)"/>
+  </g>
+  <g class="emblem" stroke="url(#foil)">
+    <!-- Open book -->
+    <path d="M347 614L295 673Q291 678 298 678H481C495 694 529 694 543 678H726Q733 678 729 673L677 614M419 558Q399 558 382 549L334 606C396 635 465 586 512 664C559 586 628 635 690 606L642 549C604 572 539 540 512 601Q504 583 487 575M512 601V664"/>
+    <path d="M351 615L310 669H481C504 660 521 660 543 669H714L673 615M512 664C475 618 403 649 333 641M512 664C549 618 621 649 691 641"/>
+    <path class="detail" d="M324 654C396 657 452 632 495 663M700 654C628 657 572 632 529 663M352 622C412 641 461 601 508 657M672 622C612 641 563 601 516 657M494 673Q512 683 530 673Q512 660 494 673Z"/>
+    <!-- Dove carrying a letter -->
+    <path d="M495 416C489 397 496 392 502 405C491 370 504 375 512 400C519 418 518 405 510 381C507 365 515 337 519 363C524 404 535 408 526 374Q520 356 535 336C542 328 535 365 547 396C561 434 537 447 544 465"/>
+    <path d="M543 481C511 477 520 439 482 415Q442 389 419 341C410 327 412 364 437 396C474 441 462 405 415 376C389 358 414 416 453 432C476 442 440 417 417 409C392 400 429 457 463 454C477 452 444 442 428 442C407 443 442 475 471 469C486 465 452 460 440 473C428 489 469 490 479 481C481 476 451 485 453 495C455 510 489 495 489 492C485 488 455 513 484 514C507 516 518 493 497 504Q490 507 486 517"/>
+    <path d="M486 517C462 551 433 555 412 569C401 578 438 577 456 561C463 555 416 584 424 591C433 599 468 562 460 567C430 595 433 616 467 578C474 568 468 573 462 582C452 599 459 606 471 587C480 574 477 560 500 554C542 549 563 536 577 495Q586 465 610 470L599 463C595 445 575 438 555 458Q535 480 525 468"/>
+    <path class="detail" d="M470 412C502 437 477 486 519 486M475 564C511 540 552 557 572 497M590 467Q599 455 611 470"/>
+    <circle cx="582" cy="461" r="4" fill="#ffe2a4" stroke="none"/>
+    <path d="M589 485L635 451L657 482L611 514ZM589 485L626 486L635 451M614 486L611 514M629 475L657 482"/>
+  </g>
+</svg>
