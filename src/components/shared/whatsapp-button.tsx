@@ -9,9 +9,8 @@ export function WhatsAppButton() {
   const href = `${siteConfig.whatsappUrl}${separator}text=${encodeURIComponent(t('contact.whatsappMessage'))}`
 
   return (
-    <a className="whatsapp-float" href={href} target="_blank" rel="noreferrer" aria-label={t('contact.whatsapp')}>
-      <SocialIcon name="whatsapp" size={20} />
-      <span className="hidden sm:inline">{t('contact.whatsapp')}</span>
+    <a className="whatsapp-float" href={href} target="_blank" rel="noopener noreferrer" aria-label={t('contact.whatsapp')} title={t('contact.whatsapp')}>
+      <SocialIcon name="whatsapp" size={28} />
     </a>
   )
 }

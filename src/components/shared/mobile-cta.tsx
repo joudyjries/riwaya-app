@@ -10,7 +10,7 @@ export function MobileCta() {
   if (hidden) return null
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div className="mobile-cta pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <Link className="button button-gold pointer-events-auto w-full shadow-lift" to="/create-invitation">
         {t('navigation.createInvitation')}
         <ArrowUpLeft aria-hidden="true" size={16} />

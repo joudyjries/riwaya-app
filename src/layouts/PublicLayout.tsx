@@ -50,7 +50,7 @@ function FloatingActions({ home }: { home: boolean }) {
   }, [home])
 
   if (!visible) return null
-  return <><WhatsAppButton /><MobileCta /></>
+  return <MobileCta />
 }
 
 export function PublicLayout() {
@@ -78,6 +78,7 @@ export function PublicLayout() {
       </main>
       <SiteFooter />
       <FloatingActions key={location.pathname} home={home} />
+      <WhatsAppButton />
       <ScrollRestoration />
     </div>
   )

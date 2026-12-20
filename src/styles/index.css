@@ -662,20 +662,17 @@ html[data-theme='riwaya'] .button-primary {
 .whatsapp-float {
   position: fixed;
   z-index: 35;
-  right: 1rem;
-  bottom: 1rem;
-  display: inline-flex;
-  min-height: 2.8rem;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.75);
-  border-radius: 999px;
-  padding: 0.65rem 0.85rem;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid #e5c28b99;
+  border-radius: 50%;
   color: #fff;
   background: #218c58;
-  box-shadow: 0 0.75rem 2rem rgb(33 140 88 / 0.2);
-  font-size: 0.75rem;
-  font-weight: 700;
+  box-shadow: 0 0.5rem 1.5rem #0004;
   transition: transform var(--duration-normal) ease, background-color var(--duration-normal) ease;
 }
 
@@ -684,18 +681,14 @@ html[data-theme='riwaya'] .button-primary {
   transform: translateY(-2px);
 }
 
-@media (width < 64rem) {
-  .whatsapp-float {
-    bottom: calc(4.5rem + max(0.75rem, env(safe-area-inset-bottom)));
-  }
+.whatsapp-float:focus-visible {
+  outline: 2px solid #e5c28b;
+  outline-offset: 4px;
 }
 
-@media (max-width: 639px) {
-  .whatsapp-float {
-    width: 2.9rem;
-    height: 2.9rem;
-    justify-content: center;
-    padding: 0;
+@media (width < 64rem) {
+  .mobile-cta + .whatsapp-float {
+    bottom: calc(4.5rem + max(0.75rem, env(safe-area-inset-bottom)));
   }
 }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Globe2, Menu } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -11,6 +11,7 @@ import { MobileNavigation } from './mobile-navigation'
 export function SiteNavbar() {
   const { t } = useTranslation()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const closeMobileMenu = useCallback(() => setMobileOpen(false), [])
   const language = useLocaleStore((state) => state.language)
   const setLanguage = useLocaleStore((state) => state.setLanguage)
   const toggleLanguage = () => setLanguage(language === 'ar' ? 'en' : 'ar')
@@ -52,11 +53,11 @@ export function SiteNavbar() {
           </Link>
         </div>
 
-        <button className="grid h-11 w-12 place-items-center rounded-full lg:hidden" type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-label={t('navigation.openMenu')}>
+        <button className="grid h-11 w-12 place-items-center rounded-full lg:hidden" type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls={mobileOpen ? 'site-mobile-menu' : undefined} aria-haspopup="dialog" aria-label={t('navigation.openMenu')}>
           <Menu aria-hidden="true" size={24} strokeWidth={1.5} />
         </button>
       </div>
-      <MobileNavigation open={mobileOpen} onClose={() => setMobileOpen(false)} items={publicNavigation} />
+      <MobileNavigation open={mobileOpen} onClose={closeMobileMenu} items={publicNavigation} />
     </header>
   )
 }
