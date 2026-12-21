@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import type { MarketingOccasion } from '@/types/marketing'
+import { designCategories } from '@/features/templates/gallery-designs'
 import { occasionArt } from './occasion-art'
 import './occasions-section.css'
 
@@ -96,6 +97,7 @@ export function OccasionsSection({ occasions }: OccasionsSectionProps) {
       >
         {occasions.map((occasion, index) => {
           const art = occasionArt[occasion.id] ?? occasionArt.special
+          const catalogPath = designCategories.some((category) => category === occasion.category) ? '/templates' : '/templates/interactive'
           const note = t(`home.occasionNotes.${occasion.id in occasionArt ? occasion.id : 'special'}`)
           return (
             <motion.li
@@ -108,7 +110,7 @@ export function OccasionsSection({ occasions }: OccasionsSectionProps) {
             >
               <Link
                 className="occasion-cover"
-                to={`/templates?category=${encodeURIComponent(occasion.category)}`}
+                to={catalogPath + '?category=' + encodeURIComponent(occasion.category)}
                 aria-label={`${t(occasion.labelKey)} — ${t('home.occasionsView')}`}
               >
                 <img

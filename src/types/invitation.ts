@@ -43,6 +43,9 @@ export const timelineItemSchema = z.object({
 
 export const eventDetailsDraftSchema = z.object({
   hostNames: z.string(),
+  hostName: z.string().optional(),
+  groomName: z.string().optional(),
+  brideName: z.string().optional(),
   title: z.string(),
   date: z.string(),
   time: z.string(),
@@ -63,6 +66,26 @@ export const eventDetailsSchema = eventDetailsDraftSchema.extend({
   invitationText: z.string().trim().min(10),
   mapUrl: z.string().url().or(z.literal('')),
 })
+
+export function isCoupleOccasion(occasion: TemplateCategory) {
+  return occasion === 'wedding' || occasion === 'engagement'
+}
+
+function validateOccasionPeople(value: { occasionId: TemplateCategory; eventDetails: z.infer<typeof eventDetailsDraftSchema> }, context: z.RefinementCtx) {
+  const details = value.eventDetails
+  if (isCoupleOccasion(value.occasionId) && (details.groomName !== undefined || details.brideName !== undefined)) {
+    for (const field of ['groomName', 'brideName'] as const) {
+      if ((details[field]?.trim().length ?? 0) < 2) context.addIssue({ code: 'custom', message: 'Required', path: ['eventDetails', field] })
+    }
+  } else if (!isCoupleOccasion(value.occasionId) && details.hostName !== undefined && details.hostName.trim().length < 2) {
+    context.addIssue({ code: 'custom', message: 'Required', path: ['eventDetails', 'hostName'] })
+  }
+}
+
+export const eventDetailsStepSchema = z.object({
+  occasionId: templateCategoryIdSchema,
+  eventDetails: eventDetailsSchema,
+}).superRefine(validateOccasionPeople)
 
 export const invitationThemeSchema = z.object({
   colorId: z.string().min(1),
@@ -177,7 +200,7 @@ export const invitationSchema = invitationDraftSchema.extend({
   contact: contactDetailsSchema,
   packageId: z.string().min(1),
   status: invitationStatusSchema.exclude(['draft', 'cancelled']),
-})
+}).superRefine(validateOccasionPeople)
 
 export const orderSchema = z.object({
   id: z.string().min(1),

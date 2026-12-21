@@ -1,0 +1,9 @@
+{
+  "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "geocoderUrl": "https://photon.komoot.io",
+  "center": [
+    34.8,
+    38.9
+  ],
+  "zoom": 6
+}

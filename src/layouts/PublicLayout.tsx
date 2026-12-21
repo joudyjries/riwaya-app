@@ -9,7 +9,7 @@ function FloatingActions({ home }: { home: boolean }) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const selector = home ? '#home-hero, #invitation-experience, #home-features, #home-journey, #site-footer' : '#site-footer'
+    const selector = home ? '#home-hero, #featured-templates, #invitation-experience, #home-features, #home-journey, #site-footer' : '#site-footer'
     const inView = new Set<Element>()
     const observed = new Set<Element>()
     const observer = new IntersectionObserver((entries) => {

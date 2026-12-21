@@ -1,10 +1,10 @@
 import { ArrowUpLeft, ChevronDown } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
 import { HomeHero } from '@/features/marketing/HomeHero'
+import { FeaturedDesigns } from '@/features/marketing/FeaturedDesigns'
 import { OccasionsSection } from '@/features/marketing/OccasionsSection'
 import { InvitationExperience } from '@/features/marketing/InvitationExperience'
 import { LuxuryFeatures } from '@/features/marketing/LuxuryFeatures'
@@ -12,27 +12,13 @@ import { InvitationJourney } from '@/features/marketing/InvitationJourney'
 import { marketingContent } from '@/features/marketing/data'
 import { getMarketingContent } from '@/services/marketing.service'
 import { useAdminStore } from '@/stores/admin.store'
-import { AnimatedSection, SectionHeading, SeoMeta, TemplateCard } from '@/components/shared'
-
-const staggerContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.075 } },
-}
-
-const staggerItem = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
-} as const
+import { AnimatedSection, SectionHeading, SeoMeta } from '@/components/shared'
 
 export default function HomePage() {
   const { t } = useTranslation()
-  const reduceMotion = useReducedMotion()
   const { data: content = marketingContent } = useQuery({ queryKey: ['marketing-content'], queryFn: getMarketingContent, initialData: marketingContent })
   const adminTemplates = useAdminStore((state) => state.templates)
-  const contentSettings = useAdminStore((state) => state.contentSettings)
   const catalog = adminTemplates
-  const preferredFeatured = catalog.filter((template) => contentSettings.featuredTemplateIds.includes(template.id) && template.status !== 'draft' && template.isPublished)
-  const featuredTemplates = (preferredFeatured.length > 0 ? preferredFeatured : catalog.filter((template) => template.isFeatured && template.status !== 'draft' && template.isPublished)).slice(0, 3)
   const readyTemplate = catalog.find((template) => template.status === 'ready' && template.isPublished) ?? catalog[0]
 
   return (
@@ -43,17 +29,7 @@ export default function HomePage() {
 
       <OccasionsSection occasions={content.occasions} />
 
-      <AnimatedSection className="section-shell bg-canvas">
-        <div className="container-shell">
-          <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
-            <SectionHeading eyebrow={t('home.featuredEyebrow')} title={t('home.featuredTitle')} description={t('home.featuredDescription')} />
-            <Link className="button button-outline shrink-0 self-start md:self-end" to="/templates">{t('common.viewAll')}<ArrowUpLeft aria-hidden="true" size={16} /></Link>
-          </div>
-          <motion.div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" variants={staggerContainer} initial={reduceMotion ? false : 'hidden'} whileInView={reduceMotion ? undefined : 'visible'} viewport={{ once: true, amount: 0.12 }}>
-            {featuredTemplates.map((template) => <motion.div key={template.id} variants={staggerItem}><TemplateCard template={template} /></motion.div>)}
-          </motion.div>
-        </div>
-      </AnimatedSection>
+      <FeaturedDesigns />
 
       <InvitationExperience steps={content.experienceSteps} previewHref={readyTemplate?.demoUrl} />
 

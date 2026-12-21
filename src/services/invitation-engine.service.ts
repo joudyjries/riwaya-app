@@ -1,5 +1,5 @@
 import { getTemplateConfiguration } from '@/features/invitations/template-adapter'
-import { templateCatalog } from '@/features/templates/data'
+import { creationTemplateCatalog } from '@/features/invitations/creation-templates'
 import { createId } from '@/lib/id'
 import { useInvitationRuntimeStore } from '@/stores/invitation-runtime.store'
 import { invitationApiErrorSchema, invitationCheckInSchema, invitationGuestbookRequestSchema, invitationGuestbookMessageSchema, invitationRsvpRequestSchema, invitationVisitRequestSchema, type InvitationAccessMode, type InvitationApiError, type InvitationCheckInRequest, type InvitationEvent, type InvitationGuestbookMessage, type InvitationGuestbookRequest, type InvitationGuestView, type InvitationRenderData, type InvitationRsvpRequest, type InvitationVisitRequest } from '@/types/invitation-engine'
@@ -58,7 +58,7 @@ function getSeed(slug: string) {
 }
 
 function getTemplate(templateId: string) {
-  return templateCatalog.find((item) => item.id === templateId)
+  return creationTemplateCatalog.find((item) => item.id === templateId)
 }
 
 function isExpired(expiresAt?: string) {

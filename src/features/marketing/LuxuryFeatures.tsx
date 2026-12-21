@@ -1,5 +1,5 @@
 import { useId, useRef, type CSSProperties, type KeyboardEvent } from 'react'
-import { ArrowUpLeft, Check, Feather, Hourglass, Music2, Pause, Play, RotateCcw, UserRound, Users, type LucideIcon } from 'lucide-react'
+import { ArrowUpLeft, Check, ChevronDown, Feather, Hourglass, Music2, UserRound, Users, type LucideIcon } from 'lucide-react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -12,7 +12,7 @@ import hourglass from '@/assets/features/features-hourglass-720.webp'
 import hourglassSmall from '@/assets/features/features-hourglass-360.webp'
 import { MarketingIcon } from '@/components/shared'
 import type { MarketingFeature } from '@/types/marketing'
-import { useExperienceTimeline } from './use-experience-timeline'
+import { useScrollTimeline } from './use-scroll-timeline'
 import './luxury-features.css'
 
 const featureIcons: Record<string, LucideIcon> = {
@@ -83,16 +83,18 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
   const id = useId()
   const reduced = useReducedMotion()
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
+  const track = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLElement>(null)
+  const anchor = useRef<HTMLDivElement>(null)
+  const caption = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const revealed = useInView(stage, { once: true, amount: 0.45 })
   const visible = useInView(stage, { amount: 0.15 })
-  const inView = useInView(stage, { amount: 0.7, margin: '-112px 0px -24px 0px' })
   const timing = features.map((_, position) => ({ start: position * 4500, end: (position + 1) * 4500 }))
-  const timeline = useExperienceTimeline(inView, reduced, timing)
+  const timeline = useScrollTimeline({ track, content, anchor, frame: stage, resizeTarget: stage, end: caption, stages: timing, reduced })
   const index = Math.min(timeline.active, features.length - 1)
   const current = features[index]
-  const playbackLabel = t('home.experienceDemo.' + (timeline.finished ? 'replay' : timeline.enabled ? 'pauseTimeline' : 'playTimeline'))
-  const PlaybackIcon = timeline.finished ? RotateCcw : timeline.enabled ? Pause : Play
+  const nextLabel = t('home.scrollStory.' + (index === features.length - 1 ? 'continue' : 'next'))
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, from: number) {
     let next: number
@@ -109,7 +111,8 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
   if (!current) return null
 
   return (
-    <section className="luxury-features" id="home-features" aria-labelledby={id + '-title'}>
+    <div className="scroll-story" ref={track}>
+    <section className="luxury-features scroll-story-content" ref={content} id="home-features" aria-labelledby={id + '-title'}>
       <div className="container-shell features-layout">
         <motion.header className="features-heading" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.65 }}>
           <p className="features-eyebrow">{t('home.featuresEyebrow')}</p>
@@ -117,7 +120,7 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
           <p className="features-intro">{t('home.featuresDescription')}</p>
         </motion.header>
 
-        <div className="features-showcase" data-running={timeline.running} data-finished={timeline.finished}>
+        <div className="features-showcase" ref={anchor} data-scroll-driven={timeline.enabled} data-pinned={timeline.pinned} data-finished={timeline.finished}>
           <div className="features-tabs" role="tablist" aria-label={t('home.featuresShowcase.explore')}>
             {features.map((feature, tabIndex) => {
               const Icon = featureIcons[feature.id]
@@ -134,8 +137,8 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
 
           <div className="features-panel" id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + index} data-feature={current.id}>
             <div className="features-stage" ref={stage} data-seen={revealed} data-visible={visible}>
-              <button className="features-playback" type="button" onClick={timeline.toggle} aria-label={playbackLabel} title={playbackLabel}>
-                <PlaybackIcon aria-hidden="true" size={17} strokeWidth={1.4} />
+              <button className="features-playback" type="button" onClick={timeline.next} aria-label={nextLabel} title={nextLabel}>
+                <ChevronDown aria-hidden="true" size={17} strokeWidth={1.4} />
               </button>
               <AnimatePresence initial={false} mode="wait">
                 <motion.div className={'features-art features-art-' + current.id} key={current.id} aria-hidden="true" initial={{ opacity: 0, y: reduced ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.32 }}>
@@ -144,7 +147,7 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
               </AnimatePresence>
             </div>
             <div className="features-copy">
-              <div className="features-caption" aria-live="polite" aria-atomic="true">
+              <div className="features-caption" ref={caption} aria-live="polite" aria-atomic="true">
                 <AnimatePresence initial={false} mode="wait">
                   <motion.div key={current.id} initial={{ opacity: 0, y: reduced ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.23 }}>
                     <span className="features-caption-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}<span />{String(features.length).padStart(2, '0')}</span>
@@ -159,6 +162,7 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
         </div>
       </div>
     </section>
+    </div>
   )
 }
 

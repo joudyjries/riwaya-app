@@ -22,6 +22,7 @@ export const appRouter = createBrowserRouter([
     children: [
       { path: '/', ...lazyPage(() => import('@/pages/public/HomePage')) },
       { path: '/templates', ...lazyPage(() => import('@/pages/public/TemplatesPage')) },
+      { path: '/templates/interactive', ...lazyPage(() => import('@/pages/public/InteractiveTemplatesPage')) },
       { path: '/templates/:slug/preview', ...lazyPage(() => import('@/pages/public/TemplatePreviewPage')) },
       { path: '/templates/:slug', ...lazyPage(() => import('@/pages/public/TemplateDetailPage')) },
       { path: '/create-invitation', ...lazyPage(() => import('@/pages/public/CreateInvitationPage')) },

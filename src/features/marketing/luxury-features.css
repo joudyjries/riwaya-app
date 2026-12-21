@@ -139,6 +139,8 @@
   position: relative;
   isolation: isolate;
   container-type: inline-size;
+  width: 100%;
+  margin-inline: auto;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border: 1px solid #d9b47b73;
@@ -520,6 +522,39 @@
 
   .features-caption-number {
     justify-content: start;
+  }
+}
+
+@media (width < 64rem) and (height <= 42rem) {
+  .features-tabs {
+    margin-bottom: 1rem;
+  }
+
+  .features-tabs button {
+    min-height: 4.25rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .features-copy {
+    padding-top: 0.85rem;
+  }
+
+  .features-caption {
+    min-height: 6.9rem;
+  }
+
+  .features-caption:lang(en) {
+    min-height: 7.6rem;
+  }
+
+  .features-caption p {
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  .features-create {
+    min-height: 2.75rem;
+    margin-top: 0.7rem;
   }
 }
 

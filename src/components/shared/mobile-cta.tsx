@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 export function MobileCta() {
   const { t } = useTranslation()
   const location = useLocation()
-  const hidden = ['/create-invitation', '/login', '/register', '/templates/'].some((path) => location.pathname.startsWith(path))
+  const hidden = ['/create-invitation', '/login', '/register', '/templates'].some((path) => location.pathname.startsWith(path))
 
   if (hidden) return null
 
