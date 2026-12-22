@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { siteConfig } from '@/config/site'
 import { SocialIcon } from '@/components/shared/social-icon'
 import { getLocalizedText } from '@/lib/localization'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
+import { galleryImageSources } from './image-sources'
 import type { GalleryDesign } from './gallery-designs'
 
 interface DesignLightboxProps {
@@ -80,7 +82,7 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
             const y = point.clientY - start.y
             if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.4) move((x < 0) === rtl ? 1 : -1)
           }}>
-            <img key={design.id} src={design.image + '-full.webp'} alt={t('designGallery.imageAlt', { name, category })} width={design.width} height={design.height} decoding="async" />
+            <ResponsiveImage key={design.id} {...galleryImageSources(design, 'full')} sizes="(min-width: 1024px) 70vw, calc(100vw - 3rem)" alt={t('designGallery.imageAlt', { name, category })} width={design.width} height={design.height} defer={false} />
           </figure>
           <div className="design-lightbox-info">
             <div className="design-lightbox-name"><p>{category}</p><h2 id="design-preview-title">{name}</h2></div>

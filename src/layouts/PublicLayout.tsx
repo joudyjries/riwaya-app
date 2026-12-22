@@ -57,6 +57,7 @@ export function PublicLayout() {
   const { t } = useTranslation()
   const location = useLocation()
   const home = location.pathname === '/'
+  const creatingInvitation = location.pathname.startsWith('/create-invitation')
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = 'riwaya'
@@ -64,13 +65,13 @@ export function PublicLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-canvas text-content">
+    <div className="riwaya-site min-h-screen bg-canvas text-content" data-site-page={location.pathname.split('/')[1] || 'home'}>
       <a className="sr-only-focusable fixed start-4 top-4 z-[60] rounded-md bg-brand-gold px-4 py-2 text-sm font-bold text-brand-dark" href="#main-content">
         {t('common.skipToContent')}
       </a>
       <SiteNavbar />
       <main id="main-content">
-        <div key={location.pathname} className={home ? undefined : 'page-transition'}>
+        <div key={location.pathname} className={home || creatingInvitation ? 'site-page' : 'site-page page-transition'}>
           <ErrorBoundary>
             <Outlet />
           </ErrorBoundary>

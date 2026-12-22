@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
-import { AdminLayout, CustomerLayout, InvitationLayout, PublicLayout } from '@/layouts'
+import { PublicLayout } from '@/layouts/PublicLayout'
 import { RouteHydrateFallback } from './route-hydrate-fallback'
 
 type PageModule = { default: ComponentType }
@@ -39,7 +39,7 @@ export const appRouter = createBrowserRouter([
     ],
   },
   {
-    element: <AdminLayout />,
+    lazy: async () => ({ Component: (await import('@/layouts/AdminLayout')).AdminLayout }),
     HydrateFallback: RouteHydrateFallback,
     children: [
       { path: '/admin', ...lazyPage(() => import('@/pages/admin/AdminHomePage')) },
@@ -61,7 +61,7 @@ export const appRouter = createBrowserRouter([
     ],
   },
   {
-    element: <CustomerLayout />,
+    lazy: async () => ({ Component: (await import('@/layouts/CustomerLayout')).CustomerLayout }),
     HydrateFallback: RouteHydrateFallback,
     children: [
       { path: '/dashboard', ...lazyPage(() => import('@/pages/dashboard/DashboardHomePage')) },
@@ -80,7 +80,7 @@ export const appRouter = createBrowserRouter([
     ],
   },
   {
-    element: <InvitationLayout />,
+    lazy: async () => ({ Component: (await import('@/layouts/InvitationLayout')).InvitationLayout }),
     HydrateFallback: RouteHydrateFallback,
     children: [
       { path: '/invite/:slug/preview', ...lazyPage(() => import('@/pages/invitation/InvitationPreviewPage')) },

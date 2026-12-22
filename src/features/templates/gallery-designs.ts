@@ -23,7 +23,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "بوابة الزمرد",
       "en": "Emerald Gate"
     },
-    "image": "/images/gallery/design-14",
+    "image": "/images/gallery/v2/design-14",
     "width": 910,
     "height": 1727,
     "featured": true,
@@ -39,7 +39,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "وعد وردي",
       "en": "Rose Promise"
     },
-    "image": "/images/gallery/design-22",
+    "image": "/images/gallery/v2/design-22",
     "width": 911,
     "height": 1727,
     "featured": true,
@@ -55,7 +55,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "أريج ذهبي",
       "en": "Golden Areej"
     },
-    "image": "/images/gallery/design-26",
+    "image": "/images/gallery/v2/design-26",
     "width": 910,
     "height": 1729,
     "featured": true,
@@ -71,7 +71,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "كرز وشموع",
       "en": "Cherries & Candles"
     },
-    "image": "/images/gallery/design-31",
+    "image": "/images/gallery/v2/design-31",
     "width": 863,
     "height": 1822,
     "featured": false,
@@ -87,7 +87,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "مجد الزمرد",
       "en": "Emerald Honours"
     },
-    "image": "/images/gallery/design-36",
+    "image": "/images/gallery/v2/design-36",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -103,7 +103,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "عهد الزمرد",
       "en": "Emerald Vows"
     },
-    "image": "/images/gallery/design-5",
+    "image": "/images/gallery/v2/design-5",
     "width": 932,
     "height": 1688,
     "featured": false,
@@ -119,7 +119,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "أجنحة الزمرد",
       "en": "Emerald Wings"
     },
-    "image": "/images/gallery/design-24",
+    "image": "/images/gallery/v2/design-24",
     "width": 911,
     "height": 1727,
     "featured": false,
@@ -135,7 +135,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "صباح مييت",
       "en": "Miette Morning"
     },
-    "image": "/images/gallery/design-27",
+    "image": "/images/gallery/v2/design-27",
     "width": 910,
     "height": 1729,
     "featured": false,
@@ -151,7 +151,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "الغابة الساحرة",
       "en": "Enchanted Forest"
     },
-    "image": "/images/gallery/design-34",
+    "image": "/images/gallery/v2/design-34",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -167,7 +167,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "حلم اللافندر",
       "en": "Lavender Dream"
     },
-    "image": "/images/gallery/design-38",
+    "image": "/images/gallery/v2/design-38",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -183,7 +183,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ليلة قمرية",
       "en": "Moonlit Lake"
     },
-    "image": "/images/gallery/design-12",
+    "image": "/images/gallery/v2/design-12",
     "width": 911,
     "height": 1727,
     "featured": false,
@@ -199,7 +199,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "وعد الصحراء",
       "en": "Desert Promise"
     },
-    "image": "/images/gallery/design-25",
+    "image": "/images/gallery/v2/design-25",
     "width": 911,
     "height": 1726,
     "featured": false,
@@ -215,7 +215,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "أتيلييه الحرير",
       "en": "Silk Atelier"
     },
-    "image": "/images/gallery/design-28",
+    "image": "/images/gallery/v2/design-28",
     "width": 911,
     "height": 1727,
     "featured": false,
@@ -231,7 +231,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "الرحلة الأولى",
       "en": "First Flight"
     },
-    "image": "/images/gallery/design-32",
+    "image": "/images/gallery/v2/design-32",
     "width": 862,
     "height": 1825,
     "featured": false,
@@ -247,7 +247,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "أفق جديد",
       "en": "A New Horizon"
     },
-    "image": "/images/gallery/design-37",
+    "image": "/images/gallery/v2/design-37",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -263,7 +263,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ورد المخمل",
       "en": "Velvet Rose"
     },
-    "image": "/images/gallery/design-17",
+    "image": "/images/gallery/v2/design-17",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -279,7 +279,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "وعد ذهبي",
       "en": "Golden Promise"
     },
-    "image": "/images/gallery/design-6",
+    "image": "/images/gallery/v2/design-6",
     "width": 930,
     "height": 1691,
     "featured": false,
@@ -295,7 +295,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ميزون كافيه",
       "en": "Maison Café"
     },
-    "image": "/images/gallery/design-9",
+    "image": "/images/gallery/v2/design-9",
     "width": 899,
     "height": 1750,
     "featured": false,
@@ -311,7 +311,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "صيف الثامنة عشرة",
       "en": "Summer Eighteen"
     },
-    "image": "/images/gallery/design-35",
+    "image": "/images/gallery/v2/design-35",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -327,7 +327,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "بجعة الأحلام",
       "en": "Dream Swan"
     },
-    "image": "/images/gallery/design-7",
+    "image": "/images/gallery/v2/design-7",
     "width": 975,
     "height": 1614,
     "featured": false,
@@ -343,7 +343,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "بتلات عاجية",
       "en": "Ivory Petals"
     },
-    "image": "/images/gallery/design-18",
+    "image": "/images/gallery/v2/design-18",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -359,7 +359,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "حكاية بالأبيض والأسود",
       "en": "Monochrome Love"
     },
-    "image": "/images/gallery/design-23",
+    "image": "/images/gallery/v2/design-23",
     "width": 911,
     "height": 1726,
     "featured": false,
@@ -375,7 +375,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ملاذ الغابة",
       "en": "Forest Retreat"
     },
-    "image": "/images/gallery/design-30",
+    "image": "/images/gallery/v2/design-30",
     "width": 910,
     "height": 1727,
     "featured": false,
@@ -391,7 +391,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "بريق الثلاثين",
       "en": "Disco Thirty"
     },
-    "image": "/images/gallery/design-33",
+    "image": "/images/gallery/v2/design-33",
     "width": 862,
     "height": 1825,
     "featured": false,
@@ -407,7 +407,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "دفعة المستقبل",
       "en": "Class of Tomorrow"
     },
-    "image": "/images/gallery/design-39",
+    "image": "/images/gallery/v2/design-39",
     "width": 862,
     "height": 1825,
     "featured": false,
@@ -423,7 +423,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "قصر الغروب",
       "en": "Sunset Palace"
     },
-    "image": "/images/gallery/design-10",
+    "image": "/images/gallery/v2/design-10",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -440,7 +440,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "لؤلؤ ودانتيل",
       "en": "Pearl & Lace"
     },
-    "image": "/images/gallery/design-11",
+    "image": "/images/gallery/v2/design-11",
     "width": 852,
     "height": 1847,
     "featured": false,
@@ -456,7 +456,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "نسيم البحر",
       "en": "Sea Breeze"
     },
-    "image": "/images/gallery/design-16",
+    "image": "/images/gallery/v2/design-16",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -472,7 +472,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ليلة الثريّا",
       "en": "Chandelier Night"
     },
-    "image": "/images/gallery/design-20",
+    "image": "/images/gallery/v2/design-20",
     "width": 862,
     "height": 1825,
     "featured": false,
@@ -488,7 +488,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "فوق الغيم",
       "en": "Above the Clouds"
     },
-    "image": "/images/gallery/design-21",
+    "image": "/images/gallery/v2/design-21",
     "width": 863,
     "height": 1822,
     "featured": false,
@@ -504,7 +504,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "حرير وردي",
       "en": "Blush Silk"
     },
-    "image": "/images/gallery/design-3",
+    "image": "/images/gallery/v2/design-3",
     "width": 941,
     "height": 1672,
     "featured": false,
@@ -520,7 +520,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "غروب الريفييرا",
       "en": "Riviera Sunset"
     },
-    "image": "/images/gallery/design-4",
+    "image": "/images/gallery/v2/design-4",
     "width": 933,
     "height": 1686,
     "featured": false,
@@ -536,7 +536,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "رقصة وردية",
       "en": "A Blush Waltz"
     },
-    "image": "/images/gallery/design-19",
+    "image": "/images/gallery/v2/design-19",
     "width": 863,
     "height": 1823,
     "featured": false,
@@ -552,7 +552,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ميثاق مخملي",
       "en": "Velvet Vow"
     },
-    "image": "/images/gallery/design-8",
+    "image": "/images/gallery/v2/design-8",
     "width": 917,
     "height": 1716,
     "featured": false,
@@ -568,7 +568,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "ورد وسكر",
       "en": "Rose & Ribbon"
     },
-    "image": "/images/gallery/design-2",
+    "image": "/images/gallery/v2/design-2",
     "width": 941,
     "height": 1672,
     "featured": false,
@@ -584,7 +584,7 @@ export const galleryDesigns: GalleryDesign[] = [
       "ar": "رقصة الضوء",
       "en": "Waltz of Light"
     },
-    "image": "/images/gallery/design-40",
+    "image": "/images/gallery/v2/design-40",
     "width": 928,
     "height": 1694,
     "featured": false,

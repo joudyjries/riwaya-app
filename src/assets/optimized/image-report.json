@@ -1,0 +1,302 @@
+[
+  {
+    "source": "src\\assets\\riwaya-moonlight-1402.webp",
+    "output": "src\\assets\\optimized\\hero",
+    "sourceBytes": 247698,
+    "outputBytes": 419973
+  },
+  {
+    "source": "src\\assets\\occasions\\wedding-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\wedding",
+    "sourceBytes": 68524,
+    "outputBytes": 97432
+  },
+  {
+    "source": "src\\assets\\occasions\\engagement-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\engagement",
+    "sourceBytes": 88002,
+    "outputBytes": 118494
+  },
+  {
+    "source": "src\\assets\\occasions\\graduation-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\graduation",
+    "sourceBytes": 77172,
+    "outputBytes": 107141
+  },
+  {
+    "source": "src\\assets\\occasions\\birth-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\birth",
+    "sourceBytes": 84472,
+    "outputBytes": 119712
+  },
+  {
+    "source": "src\\assets\\occasions\\birthday-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\birthday",
+    "sourceBytes": 76980,
+    "outputBytes": 113074
+  },
+  {
+    "source": "src\\assets\\occasions\\opening-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\opening",
+    "sourceBytes": 128004,
+    "outputBytes": 183958
+  },
+  {
+    "source": "src\\assets\\occasions\\conference-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\conference",
+    "sourceBytes": 70152,
+    "outputBytes": 98362
+  },
+  {
+    "source": "src\\assets\\occasions\\special-720.webp",
+    "output": "src\\assets\\optimized\\occasions\\special",
+    "sourceBytes": 79518,
+    "outputBytes": 112403
+  },
+  {
+    "source": "src\\assets\\experience\\experience-envelope-720.webp",
+    "output": "src\\assets\\optimized\\experience\\experience-envelope",
+    "sourceBytes": 67334,
+    "outputBytes": 85552
+  },
+  {
+    "source": "src\\assets\\experience\\experience-invitation-720.webp",
+    "output": "src\\assets\\optimized\\experience\\experience-invitation",
+    "sourceBytes": 77968,
+    "outputBytes": 82108
+  },
+  {
+    "source": "src\\assets\\features\\features-stationery-720.webp",
+    "output": "src\\assets\\optimized\\features\\features-stationery",
+    "sourceBytes": 69192,
+    "outputBytes": 104256
+  },
+  {
+    "source": "src\\assets\\features\\features-music-720.webp",
+    "output": "src\\assets\\optimized\\features\\features-music",
+    "sourceBytes": 63676,
+    "outputBytes": 102827
+  },
+  {
+    "source": "src\\assets\\features\\features-hourglass-720.webp",
+    "output": "src\\assets\\optimized\\features\\features-hourglass",
+    "sourceBytes": 44738,
+    "outputBytes": 76938
+  },
+  {
+    "source": "public\\images\\22.png",
+    "output": "public\\images\\gallery\\v2\\design-22",
+    "sourceBytes": 2055398,
+    "outputBytes": 355454
+  },
+  {
+    "source": "public\\images\\14.png",
+    "output": "public\\images\\gallery\\v2\\design-14",
+    "sourceBytes": 3213125,
+    "outputBytes": 1263798
+  },
+  {
+    "source": "public\\images\\26.png",
+    "output": "public\\images\\gallery\\v2\\design-26",
+    "sourceBytes": 1974162,
+    "outputBytes": 454866
+  },
+  {
+    "source": "public\\images\\31.png",
+    "output": "public\\images\\gallery\\v2\\design-31",
+    "sourceBytes": 2357767,
+    "outputBytes": 564937
+  },
+  {
+    "source": "public\\images\\36.png",
+    "output": "public\\images\\gallery\\v2\\design-36",
+    "sourceBytes": 2506307,
+    "outputBytes": 701919
+  },
+  {
+    "source": "public\\images\\5.png",
+    "output": "public\\images\\gallery\\v2\\design-5",
+    "sourceBytes": 2500383,
+    "outputBytes": 988340
+  },
+  {
+    "source": "public\\images\\24.png",
+    "output": "public\\images\\gallery\\v2\\design-24",
+    "sourceBytes": 1894301,
+    "outputBytes": 399227
+  },
+  {
+    "source": "public\\images\\27.png",
+    "output": "public\\images\\gallery\\v2\\design-27",
+    "sourceBytes": 3123734,
+    "outputBytes": 1117007
+  },
+  {
+    "source": "public\\images\\34.png",
+    "output": "public\\images\\gallery\\v2\\design-34",
+    "sourceBytes": 2973799,
+    "outputBytes": 1104026
+  },
+  {
+    "source": "public\\images\\38.png",
+    "output": "public\\images\\gallery\\v2\\design-38",
+    "sourceBytes": 2343578,
+    "outputBytes": 377220
+  },
+  {
+    "source": "public\\images\\12.png",
+    "output": "public\\images\\gallery\\v2\\design-12",
+    "sourceBytes": 2552920,
+    "outputBytes": 836062
+  },
+  {
+    "source": "public\\images\\25.png",
+    "output": "public\\images\\gallery\\v2\\design-25",
+    "sourceBytes": 2341775,
+    "outputBytes": 336298
+  },
+  {
+    "source": "public\\images\\28.png",
+    "output": "public\\images\\gallery\\v2\\design-28",
+    "sourceBytes": 2309240,
+    "outputBytes": 432995
+  },
+  {
+    "source": "public\\images\\32.png",
+    "output": "public\\images\\gallery\\v2\\design-32",
+    "sourceBytes": 2078680,
+    "outputBytes": 423092
+  },
+  {
+    "source": "public\\images\\17.png",
+    "output": "public\\images\\gallery\\v2\\design-17",
+    "sourceBytes": 2201127,
+    "outputBytes": 364049
+  },
+  {
+    "source": "public\\images\\37.png",
+    "output": "public\\images\\gallery\\v2\\design-37",
+    "sourceBytes": 3070174,
+    "outputBytes": 851804
+  },
+  {
+    "source": "public\\images\\6.png",
+    "output": "public\\images\\gallery\\v2\\design-6",
+    "sourceBytes": 2239978,
+    "outputBytes": 421586
+  },
+  {
+    "source": "public\\images\\9.png",
+    "output": "public\\images\\gallery\\v2\\design-9",
+    "sourceBytes": 2455241,
+    "outputBytes": 1030558
+  },
+  {
+    "source": "public\\images\\35.png",
+    "output": "public\\images\\gallery\\v2\\design-35",
+    "sourceBytes": 2496357,
+    "outputBytes": 822792
+  },
+  {
+    "source": "public\\images\\7.png",
+    "output": "public\\images\\gallery\\v2\\design-7",
+    "sourceBytes": 2204428,
+    "outputBytes": 567403
+  },
+  {
+    "source": "public\\images\\18.png",
+    "output": "public\\images\\gallery\\v2\\design-18",
+    "sourceBytes": 2738159,
+    "outputBytes": 539252
+  },
+  {
+    "source": "public\\images\\23.png",
+    "output": "public\\images\\gallery\\v2\\design-23",
+    "sourceBytes": 1881614,
+    "outputBytes": 205008
+  },
+  {
+    "source": "public\\images\\30.png",
+    "output": "public\\images\\gallery\\v2\\design-30",
+    "sourceBytes": 2387525,
+    "outputBytes": 628563
+  },
+  {
+    "source": "public\\images\\33.png",
+    "output": "public\\images\\gallery\\v2\\design-33",
+    "sourceBytes": 2540950,
+    "outputBytes": 539764
+  },
+  {
+    "source": "public\\images\\39.png",
+    "output": "public\\images\\gallery\\v2\\design-39",
+    "sourceBytes": 2185628,
+    "outputBytes": 446279
+  },
+  {
+    "source": "public\\images\\10.png",
+    "output": "public\\images\\gallery\\v2\\design-10",
+    "sourceBytes": 2839409,
+    "outputBytes": 931939
+  },
+  {
+    "source": "public\\images\\11.png",
+    "output": "public\\images\\gallery\\v2\\design-11",
+    "sourceBytes": 2274967,
+    "outputBytes": 573257
+  },
+  {
+    "source": "public\\images\\16.png",
+    "output": "public\\images\\gallery\\v2\\design-16",
+    "sourceBytes": 2413633,
+    "outputBytes": 724390
+  },
+  {
+    "source": "public\\images\\20.png",
+    "output": "public\\images\\gallery\\v2\\design-20",
+    "sourceBytes": 2066710,
+    "outputBytes": 588394
+  },
+  {
+    "source": "public\\images\\21.png",
+    "output": "public\\images\\gallery\\v2\\design-21",
+    "sourceBytes": 1759834,
+    "outputBytes": 238028
+  },
+  {
+    "source": "public\\images\\3.png",
+    "output": "public\\images\\gallery\\v2\\design-3",
+    "sourceBytes": 2098514,
+    "outputBytes": 444778
+  },
+  {
+    "source": "public\\images\\4.png",
+    "output": "public\\images\\gallery\\v2\\design-4",
+    "sourceBytes": 2424368,
+    "outputBytes": 860610
+  },
+  {
+    "source": "public\\images\\19.png",
+    "output": "public\\images\\gallery\\v2\\design-19",
+    "sourceBytes": 1950711,
+    "outputBytes": 399034
+  },
+  {
+    "source": "public\\images\\8.png",
+    "output": "public\\images\\gallery\\v2\\design-8",
+    "sourceBytes": 2314579,
+    "outputBytes": 431942
+  },
+  {
+    "source": "public\\images\\2.png",
+    "output": "public\\images\\gallery\\v2\\design-2",
+    "sourceBytes": 2518926,
+    "outputBytes": 904547
+  },
+  {
+    "source": "public\\images\\Untitled.png",
+    "output": "public\\images\\gallery\\v2\\design-40",
+    "sourceBytes": 1778269,
+    "outputBytes": 435626
+  }
+]

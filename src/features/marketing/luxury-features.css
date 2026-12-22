@@ -180,7 +180,7 @@
   place-items: center;
 }
 
-.features-art > img {
+.features-art img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -250,7 +250,7 @@
 
 .features-art-rsvp,
 .features-art-guests {
-  background: linear-gradient(#2414214d, #2414214d), url('../../assets/riwaya-silk.webp') center / cover;
+  background: linear-gradient(#2414214d, #2414214d), var(--riwaya-satin-texture) center / cover;
 }
 
 .features-note {

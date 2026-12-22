@@ -17,7 +17,7 @@
   opacity: 0.75;
   background:
     radial-gradient(ellipse at 50% 50%, #9c483636, transparent 78%),
-    url('../../assets/riwaya-silk.webp') bottom / 100% 100% no-repeat;
+    var(--riwaya-satin-texture) bottom / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent, black 34%, black 82%, transparent);
 }
 

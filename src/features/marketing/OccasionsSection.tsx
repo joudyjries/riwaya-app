@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpLeft } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
 
 import type { MarketingOccasion } from '@/types/marketing'
 import { designCategories } from '@/features/templates/gallery-designs'
@@ -71,7 +72,7 @@ export function OccasionsSection({ occasions }: OccasionsSectionProps) {
   if (!occasions.length) return null
 
   return (
-    <section id="occasions" className="occasions-section" aria-labelledby="occasions-title">
+    <section id="occasions" className="occasions-section satin-accent" aria-labelledby="occasions-title">
       <div className="container-shell occasion-heading">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
@@ -113,9 +114,10 @@ export function OccasionsSection({ occasions }: OccasionsSectionProps) {
                 to={catalogPath + '?category=' + encodeURIComponent(occasion.category)}
                 aria-label={`${t(occasion.labelKey)} — ${t('home.occasionsView')}`}
               >
-                <img
+                <ResponsiveImage
                   src={art.small}
                   srcSet={`${art.small} 360w, ${art.large} 720w`}
+                  avifSrcSet={`${art.avifSmall} 360w, ${art.avifLarge} 720w`}
                   sizes="(min-width: 640px) 312px, 73vw"
                   alt=""
                   width={720}

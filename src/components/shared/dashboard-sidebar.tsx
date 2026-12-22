@@ -14,7 +14,7 @@ export function DashboardSidebar({ items, admin = false }: DashboardSidebarProps
   const { t } = useTranslation()
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-e border-brand-primary/10 bg-brand-dark px-5 py-6 lg:flex">
+    <aside className="dashboard-brand-rail hidden w-64 shrink-0 flex-col border-e border-brand-primary/10 bg-brand-dark px-5 py-6 lg:flex">
       <BrandMark light />
       <div className="mt-12 flex items-center gap-2 border-b border-ivory/10 pb-5 text-xs font-bold text-ivory/45">
         <PanelLeft aria-hidden="true" size={15} />

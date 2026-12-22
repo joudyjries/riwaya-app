@@ -11,15 +11,11 @@ import { LuxuryFeatures } from '@/features/marketing/LuxuryFeatures'
 import { InvitationJourney } from '@/features/marketing/InvitationJourney'
 import { marketingContent } from '@/features/marketing/data'
 import { getMarketingContent } from '@/services/marketing.service'
-import { useAdminStore } from '@/stores/admin.store'
 import { AnimatedSection, SectionHeading, SeoMeta } from '@/components/shared'
 
 export default function HomePage() {
   const { t } = useTranslation()
   const { data: content = marketingContent } = useQuery({ queryKey: ['marketing-content'], queryFn: getMarketingContent, initialData: marketingContent })
-  const adminTemplates = useAdminStore((state) => state.templates)
-  const catalog = adminTemplates
-  const readyTemplate = catalog.find((template) => template.status === 'ready' && template.isPublished) ?? catalog[0]
 
   return (
     <>
@@ -31,7 +27,7 @@ export default function HomePage() {
 
       <FeaturedDesigns />
 
-      <InvitationExperience steps={content.experienceSteps} previewHref={readyTemplate?.demoUrl} />
+      <InvitationExperience steps={content.experienceSteps} previewHref="https://invite-wdding.vercel.app/" />
 
       <LuxuryFeatures features={content.features} />
 

@@ -14,7 +14,7 @@
   pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 55%, #c4985317, transparent 62%),
-    url('../../assets/riwaya-silk.webp') center / 100% 100% no-repeat;
+    var(--riwaya-satin-texture) center / 100% 100% no-repeat;
   opacity: 0.5;
   mask-image: linear-gradient(transparent, black 28% 72%, transparent);
 }
@@ -188,7 +188,7 @@
 
 .experience-paper,
 .experience-envelope,
-.experience-envelope > img {
+.experience-envelope img {
   position: absolute;
   inset: 0;
   display: block;
@@ -197,7 +197,7 @@
 }
 
 .experience-paper,
-.experience-envelope > img {
+.experience-envelope img {
   object-fit: cover;
 }
 

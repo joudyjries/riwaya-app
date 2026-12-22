@@ -5,8 +5,13 @@ import { useInView } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import moonlight from '@/assets/riwaya-moonlight-1402.webp'
-import moonlightSmall from '@/assets/riwaya-moonlight-780.webp'
+import moonlight from '@/assets/optimized/hero-1402.webp'
+import moonlightSmall from '@/assets/optimized/hero-480.webp'
+import moonlightMedium from '@/assets/optimized/hero-800.webp'
+import moonlightAvif from '@/assets/optimized/hero-1402.avif'
+import moonlightSmallAvif from '@/assets/optimized/hero-480.avif'
+import moonlightMediumAvif from '@/assets/optimized/hero-800.avif'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
 import { useGsapEntrance } from '@/hooks/use-gsap-entrance'
 import './home-hero.css'
 
@@ -77,14 +82,20 @@ function InvitationScene({ paused, onToggle }: { paused: boolean; onToggle: () =
   return (
     <div className="hero-art">
       <div className="hero-scene" onPointerEnter={illuminate} onPointerDown={illuminate}>
-        <img
+        <ResponsiveImage
           src={moonlight}
-          srcSet={`${moonlightSmall} 780w, ${moonlight} 1402w`}
+          srcSet={`${moonlightSmall} 480w, ${moonlightMedium} 800w, ${moonlight} 1402w`}
+          avifSrcSet={`${moonlightSmallAvif} 480w, ${moonlightMediumAvif} 800w, ${moonlightAvif} 1402w`}
+          sources={[
+            { media: '(max-width: 767px), (max-height: 480px)', type: 'image/avif', srcSet: `${moonlightSmallAvif} 480w, ${moonlightMediumAvif} 800w` },
+            { media: '(max-width: 767px), (max-height: 480px)', type: 'image/webp', srcSet: `${moonlightSmall} 480w, ${moonlightMedium} 800w` },
+          ]}
           sizes="(max-width: 767px) 100vw, (max-width: 1440px) 57vw, 820px"
           width={1402}
           height={1122}
           alt={t('home.heroImageAlt')}
           fetchPriority="high"
+          defer={false}
         />
         <div className="hero-light" aria-hidden="true" ref={light}>
           <span className="hero-seal" />

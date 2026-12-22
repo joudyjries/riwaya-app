@@ -7,6 +7,7 @@ import type { InvitationWizardValues, TemplateConfiguration } from '@/types/invi
 import type { InvitationTemplate } from '@/types/template'
 import { galleryDesigns } from '@/features/templates/gallery-designs'
 import { supportedFontOptions } from '../data'
+import { GalleryInvitationPreview } from './GalleryInvitationPreview'
 import '../gallery-template-picker.css'
 
 export type PreviewDevice = 'mobile' | 'tablet' | 'desktop'
@@ -16,9 +17,10 @@ interface InvitationPreviewProps {
   configuration: TemplateConfiguration
   values: InvitationWizardValues
   device: PreviewDevice
+  onEditDetails?: () => void
 }
 
-export function InvitationPreview({ template, configuration, values, device }: InvitationPreviewProps) {
+export function InvitationPreview({ template, configuration, values, device, onEditDetails }: InvitationPreviewProps) {
   const { t, i18n } = useTranslation()
   const color = template.colors.find((item) => item.id === values.theme.colorId) ?? template.colors[0]
   const font = supportedFontOptions.find((item) => item.id === values.theme.fontId) ?? supportedFontOptions[0]
@@ -30,12 +32,7 @@ export function InvitationPreview({ template, configuration, values, device }: I
   const design = galleryDesigns.find((item) => item.id === template.id)
 
   if (design) {
-    return (
-      <figure className="wizard-design-preview" data-preview-design={design.id}>
-        <div><span>{t('designGallery.categories.' + design.category)}</span><span dir="ltr">{design.reference}</span></div>
-        <img src={design.image + '-720.webp'} srcSet={design.image + '-720.webp 720w, ' + design.image + '-full.webp ' + design.width + 'w'} sizes="(min-width: 1024px) 480px, 85vw" width={design.width} height={design.height} alt={getLocalizedText(design.name, i18n.language)} decoding="async" />
-      </figure>
-    )
+    return <GalleryInvitationPreview design={design} template={template} values={values} onEditDetails={onEditDetails} />
   }
 
   if (configuration.previewMode === 'concept') {

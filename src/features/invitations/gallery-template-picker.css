@@ -84,7 +84,7 @@
   background: #1b101b;
 }
 
-.wizard-design-art > img {
+.wizard-design-art img {
   display: block;
   width: 100%;
   height: 100%;
@@ -137,7 +137,7 @@
   background: #241421;
 }
 
-.wizard-design-preview > div {
+.wizard-design-preview-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -148,20 +148,9 @@
   font-weight: 300;
 }
 
-.wizard-design-preview > div > span:last-child {
+.wizard-design-preview-meta > span:last-child {
   font: 400 0.7rem/1.5 'Jost', sans-serif;
   color: #bda381;
-}
-
-.wizard-design-preview > img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 70svh;
-  margin-inline: auto;
-  border-radius: 0.6rem;
-  object-fit: contain;
 }
 
 .wizard-design-picker button:focus-visible {

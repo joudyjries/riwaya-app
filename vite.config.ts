@@ -23,17 +23,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) return 'react'
-          if (id.includes('node_modules/@tanstack') || id.includes('node_modules/i18next') || id.includes('node_modules/react-i18next') || id.includes('node_modules/zustand')) return 'data'
-          if (id.includes('node_modules/lucide-react')) return 'icons'
-          if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-')) return 'charts'
-          return undefined
-        },
-      },
-    },
-  },
+  // Keep automatic splitting at route boundaries. Forced vendor groups pulled
+  // chart-only dependencies into the first request for public pages.
 })

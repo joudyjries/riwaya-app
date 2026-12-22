@@ -4,7 +4,9 @@ import { AnimatePresence, motion, useInView, useReducedMotion, useTransform, typ
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import previewPaper from '@/assets/experience/experience-invitation-360.webp'
+import previewPaper from '@/assets/optimized/experience/experience-invitation-360.webp'
+import previewPaperAvif from '@/assets/optimized/experience/experience-invitation-360.avif'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
 import type { MarketingStep } from '@/types/marketing'
 import { useScrollTimeline } from './use-scroll-timeline'
 import './invitation-journey.css'
@@ -59,7 +61,7 @@ function JourneyScene({ step, revealed, reduced }: { step: MarketingStep; reveal
       ) : step.id === 'review' ? (
         <div className="journey-review">
           <motion.div className="journey-preview-paper" {...entry()}>
-            <img src={previewPaper} alt="" width={360} height={360} loading="lazy" decoding="async" />
+            <ResponsiveImage src={previewPaper} avifSrcSet={previewPaperAvif} alt="" width={360} height={360} />
             <span><Feather size={21} strokeWidth={1} />{t('home.journeyDemo.invitation')}</span>
           </motion.div>
           <div className="journey-review-checks">

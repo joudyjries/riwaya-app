@@ -4,10 +4,15 @@ import { AnimatePresence, motion, useInView, useReducedMotion, useTransform, typ
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import envelope from '@/assets/experience/experience-envelope-720.webp'
-import envelopeSmall from '@/assets/experience/experience-envelope-360.webp'
-import invitation from '@/assets/experience/experience-invitation-720.webp'
-import invitationSmall from '@/assets/experience/experience-invitation-360.webp'
+import envelope from '@/assets/optimized/experience/experience-envelope-720.webp'
+import envelopeAvif from '@/assets/optimized/experience/experience-envelope-720.avif'
+import envelopeSmall from '@/assets/optimized/experience/experience-envelope-360.webp'
+import envelopeSmallAvif from '@/assets/optimized/experience/experience-envelope-360.avif'
+import invitation from '@/assets/optimized/experience/experience-invitation-720.webp'
+import invitationAvif from '@/assets/optimized/experience/experience-invitation-720.avif'
+import invitationSmall from '@/assets/optimized/experience/experience-invitation-360.webp'
+import invitationSmallAvif from '@/assets/optimized/experience/experience-invitation-360.avif'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
 import type { MarketingStep } from '@/types/marketing'
 import { experienceStages as stages } from './use-experience-timeline'
 import { useScrollTimeline } from './use-scroll-timeline'
@@ -117,7 +122,7 @@ export function InvitationExperience({ steps, previewHref }: InvitationExperienc
             <button type="button" className="experience-playback" onClick={timeline.next} aria-label={nextLabel} title={nextLabel}>
               <ChevronDown aria-hidden="true" size={17} strokeWidth={1.5} />
             </button>
-            <img className="experience-paper" src={invitation} srcSet={`${invitationSmall} 360w, ${invitation} 720w`} sizes="(min-width: 1024px) 460px, 336px" alt="" width={720} height={720} loading="lazy" decoding="async" />
+            <ResponsiveImage className="experience-paper" src={invitation} srcSet={`${invitationSmall} 360w, ${invitation} 720w`} avifSrcSet={`${invitationSmallAvif} 360w, ${invitationAvif} 720w`} sizes="(min-width: 1024px) 460px, 336px" alt="" width={720} height={720} loading="lazy" decoding="async" />
             <AnimatePresence initial={false} mode="wait">
               {active === 0 ? (
                 <motion.button
@@ -131,7 +136,7 @@ export function InvitationExperience({ steps, previewHref }: InvitationExperienc
                   exit={{ opacity: 0 }}
                   transition={transition}
                 >
-                  <img src={envelope} srcSet={`${envelopeSmall} 360w, ${envelope} 720w`} sizes="(min-width: 1024px) 460px, 336px" alt="" width={720} height={720} loading="lazy" decoding="async" />
+                  <ResponsiveImage src={envelope} srcSet={`${envelopeSmall} 360w, ${envelope} 720w`} avifSrcSet={`${envelopeSmallAvif} 360w, ${envelopeAvif} 720w`} sizes="(min-width: 1024px) 460px, 336px" alt="" width={720} height={720} loading="lazy" decoding="async" />
                   <span className="experience-seal-light" aria-hidden="true" />
                   <span className="experience-open-caption">
                     <span className="experience-tap">{t('home.experienceDemo.touch')}</span>
@@ -171,8 +176,8 @@ export function InvitationExperience({ steps, previewHref }: InvitationExperienc
         </div>
 
         <div className="experience-footer">
-          {previewHref && <Link className="experience-preview-link" to={previewHref}>{t('home.experienceDemo.fullPreview')}<ArrowUpLeft aria-hidden="true" size={17} strokeWidth={1.5} /></Link>}
-          <Link className="experience-learn" to="/how-it-works">{t('common.learnMore')}<ArrowUpLeft aria-hidden="true" size={16} strokeWidth={1.5} /></Link>
+          {previewHref && <a className="experience-preview-link" href={previewHref}>{t('home.experienceDemo.fullPreview')}<ArrowUpLeft aria-hidden="true" size={17} strokeWidth={1.5} /></a>}
+          <Link className="experience-learn" to="/templates">{t('common.learnMore')}<ArrowUpLeft aria-hidden="true" size={16} strokeWidth={1.5} /></Link>
         </div>
       </div>
     </section>

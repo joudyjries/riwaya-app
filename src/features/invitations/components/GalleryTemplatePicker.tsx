@@ -1,4 +1,6 @@
 import { Check } from 'lucide-react'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
+import { galleryImageSources } from '@/features/templates/image-sources'
 import { useTranslation } from 'react-i18next'
 
 import { designCategories, galleryDesigns } from '@/features/templates/gallery-designs'
@@ -37,7 +39,7 @@ export function GalleryTemplatePicker({ occasion, selectedId, templates, onOccas
             return (
               <button className="wizard-design-card" key={template.id} type="button" data-design-id={template.id} onClick={() => onTemplateChange(template.id)} aria-pressed={selected} aria-label={name}>
                 <span className="wizard-design-art">
-                  <img src={design ? design.image + '-360.webp' : template.coverImage} srcSet={design ? design.image + '-360.webp 360w, ' + design.image + '-720.webp 720w' : undefined} sizes="(min-width: 1024px) 300px, (min-width: 640px) 40vw, 42vw" width={design?.width ?? 900} height={design?.height ?? 1700} alt={name} loading="lazy" decoding="async" />
+                  <ResponsiveImage {...(design ? galleryImageSources(design) : { src: template.coverImage })} sizes="(min-width: 1024px) 300px, (min-width: 640px) 40vw, 42vw" width={design?.width ?? 900} height={design?.height ?? 1700} alt={name} />
                   {selected && <span className="wizard-design-check" aria-hidden="true"><Check size={17} strokeWidth={1.6} /></span>}
                 </span>
                 <span className="wizard-design-caption"><span>{design ? t('designGallery.categories.' + design.category) : t('occasions.' + template.categoryIds[0])}</span><strong>{name}</strong></span>

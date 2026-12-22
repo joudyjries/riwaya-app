@@ -4,13 +4,20 @@ import { AnimatePresence, motion, useInView, useReducedMotion, useTransform, typ
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import stationery from '@/assets/features/features-stationery-720.webp'
-import stationerySmall from '@/assets/features/features-stationery-360.webp'
-import music from '@/assets/features/features-music-720.webp'
-import musicSmall from '@/assets/features/features-music-360.webp'
-import hourglass from '@/assets/features/features-hourglass-720.webp'
-import hourglassSmall from '@/assets/features/features-hourglass-360.webp'
+import stationery from '@/assets/optimized/features/features-stationery-720.webp'
+import stationeryAvif from '@/assets/optimized/features/features-stationery-720.avif'
+import stationerySmall from '@/assets/optimized/features/features-stationery-360.webp'
+import stationerySmallAvif from '@/assets/optimized/features/features-stationery-360.avif'
+import music from '@/assets/optimized/features/features-music-720.webp'
+import musicAvif from '@/assets/optimized/features/features-music-720.avif'
+import musicSmall from '@/assets/optimized/features/features-music-360.webp'
+import musicSmallAvif from '@/assets/optimized/features/features-music-360.avif'
+import hourglass from '@/assets/optimized/features/features-hourglass-720.webp'
+import hourglassAvif from '@/assets/optimized/features/features-hourglass-720.avif'
+import hourglassSmall from '@/assets/optimized/features/features-hourglass-360.webp'
+import hourglassSmallAvif from '@/assets/optimized/features/features-hourglass-360.avif'
 import { MarketingIcon } from '@/components/shared'
+import { ResponsiveImage } from '@/components/shared/responsive-image'
 import type { MarketingFeature } from '@/types/marketing'
 import { useScrollTimeline } from './use-scroll-timeline'
 import './luxury-features.css'
@@ -33,7 +40,7 @@ function FeatureArtwork({ feature, revealed, reduced }: { feature: MarketingFeat
   if (feature.id === 'personalization') {
     return (
       <>
-        <img src={stationery} srcSet={stationerySmall + ' 360w, ' + stationery + ' 720w'} sizes="(min-width: 1024px) 520px, 94vw" alt="" width={720} height={720} decoding="async" />
+        <ResponsiveImage src={stationery} srcSet={stationerySmall + ' 360w, ' + stationery + ' 720w'} avifSrcSet={stationerySmallAvif + ' 360w, ' + stationeryAvif + ' 720w'} sizes="(min-width: 1024px) 520px, 94vw" alt="" width={720} height={720} decoding="async" />
         <div className="features-ink">
           <span className="features-ink-brand" lang="en" dir="ltr">RIWAYA</span>
           <motion.p initial={false} animate={{ clipPath: reduced || revealed ? 'inset(0 0 0 0)' : i18n.dir() === 'rtl' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }} transition={{ duration: reduced ? 0 : 1.3, ease: 'easeOut' }}>{t('home.featuresShowcase.sampleTitle')}</motion.p>
@@ -47,7 +54,7 @@ function FeatureArtwork({ feature, revealed, reduced }: { feature: MarketingFeat
     const isMusic = feature.id === 'music'
     return (
       <>
-        <img src={isMusic ? music : hourglass} srcSet={isMusic ? musicSmall + ' 360w, ' + music + ' 720w' : hourglassSmall + ' 360w, ' + hourglass + ' 720w'} sizes="(min-width: 1024px) 520px, 94vw" alt="" width={720} height={480} decoding="async" />
+        <ResponsiveImage src={isMusic ? music : hourglass} srcSet={isMusic ? musicSmall + ' 360w, ' + music + ' 720w' : hourglassSmall + ' 360w, ' + hourglass + ' 720w'} avifSrcSet={isMusic ? musicSmallAvif + ' 360w, ' + musicAvif + ' 720w' : hourglassSmallAvif + ' 360w, ' + hourglassAvif + ' 720w'} sizes="(min-width: 1024px) 520px, 94vw" alt="" width={720} height={480} decoding="async" />
         {isMusic && <div className="features-wave">{Array.from({ length: 13 }, (_, index) => <span key={index} style={{ '--bar': index, '--level': [0.3, 0.5, 0.8, 0.55, 1, 0.7, 0.9, 0.6, 1, 0.5, 0.75, 0.45, 0.25][index] } as CSSProperties} />)}</div>}
       </>
     )
@@ -112,7 +119,7 @@ export function LuxuryFeatures({ features }: { features: MarketingFeature[] }) {
 
   return (
     <div className="scroll-story" ref={track}>
-    <section className="luxury-features scroll-story-content" ref={content} id="home-features" aria-labelledby={id + '-title'}>
+    <section className="luxury-features scroll-story-content satin-accent satin-accent-right" ref={content} id="home-features" aria-labelledby={id + '-title'}>
       <div className="container-shell features-layout">
         <motion.header className="features-heading" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.65 }}>
           <p className="features-eyebrow">{t('home.featuresEyebrow')}</p>
