@@ -5,7 +5,7 @@ import type { EnvBindings, RuntimeConfig } from '@/types/env'
 const environmentSchema = z.object({
   API_VERSION: z.string().trim().min(1).default('v1'),
   ENVIRONMENT: z.string().trim().min(1).default('local'),
-  CORS_ALLOWED_ORIGINS: z.string().default('http://localhost:5173,http://127.0.0.1:5173'),
+  CORS_ALLOWED_ORIGINS: z.string().default('http://localhost:5160,http://127.0.0.1:5160'),
   AUTH_SECRET: z.string().optional(),
   TURNSTILE_SECRET: z.string().optional(),
 })

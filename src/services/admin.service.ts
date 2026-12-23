@@ -1,3 +1,4 @@
+import { SITE_CURRENCY, sumMoney } from '@/config/currency'
 import { adminDashboard } from '@/features/admin/data'
 import { getAdminTemplatesSnapshot, useAdminStore } from '@/stores/admin.store'
 import type { AdminDashboard, AdminInvitationRecord, AdminOrder, AdminPaginated, AdminQuery, AdminTemplateFormValues, Customer, GuestRecord, MediaLibraryAsset } from '@/types/admin'
@@ -19,8 +20,8 @@ function includesSearch(value: string, search?: string) {
 
 export async function getAdminDashboard(range: '7d' | '30d' | '90d' = '30d'): Promise<AdminDashboard> {
   const state = useAdminStore.getState()
-  const revenue = state.payments.filter((payment) => payment.status === 'paid' || payment.status === 'partial').reduce((sum, payment) => sum + payment.amount, 0)
-  const due = state.orders.reduce((sum, order) => sum + order.dueAmount, 0)
+  const revenue = sumMoney(state.payments.filter((payment) => payment.status === 'paid' || payment.status === 'partial').map((payment) => payment.amount))
+  const due = sumMoney(state.orders.map((order) => order.dueAmount))
   const revenueSeries = range === '7d' ? adminDashboard.revenueSeries.slice(-7) : adminDashboard.revenueSeries
   return wait({ ...adminDashboard, dataMode: 'mock', revenueSeries, stats: { ...adminDashboard.stats, customers: state.customers.length, activeOrders: state.orders.filter((order) => !['completed', 'cancelled'].includes(order.status)).length, activeInvitations: state.invitations.filter((item) => item.publicationStatus === 'published' || item.publicationStatus === 'scheduled').length, pendingApproval: state.orders.filter((order) => order.status === 'awaiting_approval' || order.status === 'pending_review').length, revenue, due }, recentOrders: state.orders.slice(0, 5), recentActivity: state.activities.slice(0, 5) })
 }
@@ -75,7 +76,7 @@ export function toInvitationTemplate(values: AdminTemplateFormValues, existing?:
     demoUrl: values.demoUrl || undefined,
     status: values.status,
     price: values.price ? Number(values.price) : undefined,
-    currency: values.currency || undefined,
+    currency: SITE_CURRENCY,
     deliveryTime: values.deliveryValue ? { value: Number(values.deliveryValue), unit: values.deliveryUnit } : undefined,
     features: values.features,
     supportedLanguages: values.supportedLanguages,

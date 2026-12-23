@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SITE_CURRENCY } from '@/config/currency'
 
 import { localizedTextSchema, templateCategoryIdSchema, templateColorSchema, templateLanguageSchema, type TemplateCategory, type TemplateLanguage } from '@/types/template'
 
@@ -140,7 +141,7 @@ export const pricingLineItemSchema = z.object({
 })
 
 export const pricingBreakdownSchema = z.object({
-  currency: z.string().min(1),
+  currency: z.literal(SITE_CURRENCY),
   items: pricingLineItemSchema.array(),
   subtotal: z.number().nonnegative(),
   total: z.number().nonnegative(),
@@ -151,7 +152,7 @@ export const packageSchema = z.object({
   name: localizedTextSchema,
   description: localizedTextSchema,
   price: z.number().nonnegative(),
-  currency: z.string().min(1),
+  currency: z.literal(SITE_CURRENCY),
   includedFeatures: invitationFeatureSchema.array(),
   highlighted: z.boolean(),
 })

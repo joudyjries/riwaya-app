@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
 import { PublicLayout } from '@/layouts/PublicLayout'
@@ -14,6 +14,8 @@ function lazyPage(loader: () => Promise<PageModule>): Pick<RouteObject, 'lazy'> 
     },
   }
 }
+
+function lazyCustomerPage(loader: () => Promise<PageModule>): Pick<RouteObject, 'Component'> { return { Component: lazy(loader) } }
 
 export const appRouter = createBrowserRouter([
   {
@@ -34,12 +36,15 @@ export const appRouter = createBrowserRouter([
       { path: '/privacy', ...lazyPage(() => import('@/pages/public/PrivacyPage')) },
       { path: '/terms', ...lazyPage(() => import('@/pages/public/TermsPage')) },
       { path: '/login', ...lazyPage(() => import('@/pages/auth/LoginPage')) },
+      { path: '/activate-account', ...lazyPage(() => import('@/pages/auth/ActivateAccountPage')) },
+      { path: '/forgot-password', ...lazyPage(() => import('@/pages/auth/ForgotPasswordPage')) },
+      { path: '/reset-password', ...lazyPage(() => import('@/pages/auth/ResetPasswordPage')) },
       { path: '/register', ...lazyPage(() => import('@/pages/auth/RegisterPage')) },
       { path: '*', ...lazyPage(() => import('@/pages/NotFoundPage')) },
     ],
   },
   {
-    lazy: async () => ({ Component: (await import('@/layouts/AdminLayout')).AdminLayout }),
+    lazy: async () => ({ Component: (await import('@/features/auth/AdminAccountLayout')).default }),
     HydrateFallback: RouteHydrateFallback,
     children: [
       { path: '/admin', ...lazyPage(() => import('@/pages/admin/AdminHomePage')) },
@@ -48,7 +53,7 @@ export const appRouter = createBrowserRouter([
       { path: '/admin/categories', ...lazyPage(() => import('@/pages/admin/AdminCategoriesPage')) },
       { path: '/admin/orders', ...lazyPage(() => import('@/pages/admin/AdminOrdersPage')) },
       { path: '/admin/invitations', ...lazyPage(() => import('@/pages/admin/AdminInvitationsPage')) },
-      { path: '/admin/customers', ...lazyPage(() => import('@/pages/admin/AdminCustomersPage')) },
+      { path: '/admin/customers', ...lazyPage(() => import('@/features/auth/AccountCustomersPage')) },
       { path: '/admin/guests', ...lazyPage(() => import('@/pages/admin/AdminGuestsPage')) },
       { path: '/admin/packages', ...lazyPage(() => import('@/pages/admin/AdminPackagesPage')) },
       { path: '/admin/payments', ...lazyPage(() => import('@/pages/admin/AdminPaymentsPage')) },
@@ -61,22 +66,28 @@ export const appRouter = createBrowserRouter([
     ],
   },
   {
-    lazy: async () => ({ Component: (await import('@/layouts/CustomerLayout')).CustomerLayout }),
+    lazy: async () => ({ Component: (await import('@/features/auth/CustomerAccountLayout')).default }),
     HydrateFallback: RouteHydrateFallback,
     children: [
-      { path: '/dashboard', ...lazyPage(() => import('@/pages/dashboard/DashboardHomePage')) },
-      { path: '/dashboard/invitations/:id/guests', ...lazyPage(() => import('@/pages/dashboard/CustomerGuestsPage')) },
-      { path: '/dashboard/invitations/:id/rsvp', ...lazyPage(() => import('@/pages/dashboard/CustomerRsvpPage')) },
-      { path: '/dashboard/invitations/:id/guestbook', ...lazyPage(() => import('@/pages/dashboard/CustomerGuestbookPage')) },
-      { path: '/dashboard/invitations/:id', ...lazyPage(() => import('@/pages/dashboard/CustomerInvitationDetailsPage')) },
-      { path: '/dashboard/invitations', ...lazyPage(() => import('@/pages/dashboard/CustomerInvitationsPage')) },
-      { path: '/dashboard/orders/:id', ...lazyPage(() => import('@/pages/dashboard/CustomerOrderDetailsPage')) },
-      { path: '/dashboard/orders', ...lazyPage(() => import('@/pages/dashboard/CustomerOrdersPage')) },
-      { path: '/dashboard/payments', ...lazyPage(() => import('@/pages/dashboard/CustomerPaymentsPage')) },
-      { path: '/dashboard/profile', ...lazyPage(() => import('@/pages/dashboard/CustomerProfilePage')) },
-      { path: '/dashboard/analytics', ...lazyPage(() => import('@/pages/dashboard/DashboardHomePage')) },
-      { path: '/dashboard/settings', ...lazyPage(() => import('@/pages/dashboard/CustomerProfilePage')) },
-      { path: '/dashboard/*', ...lazyPage(() => import('@/pages/dashboard/DashboardHomePage')) },
+      { path: '/dashboard', ...lazyCustomerPage(() => import('@/pages/dashboard/DashboardHomePage')) },
+      { path: '/dashboard/attendance', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerRsvpPage')) },
+      { path: '/dashboard/wishes', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerGuestbookPage')) },
+      { path: '/dashboard/event', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerInvitationDetailsPage')) },
+      { path: '/dashboard/invitations/:id/guests', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerGuestsPage')) },
+      { path: '/dashboard/invitations/:id/rsvp', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerRsvpPage')) },
+      { path: '/dashboard/invitations/:id/guestbook', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerGuestbookPage')) },
+      { path: '/dashboard/invitations/:id', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerInvitationDetailsPage')) },
+      { path: '/dashboard/invitations', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerInvitationsPage')) },
+      { path: '/dashboard/orders/:id', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerOrderDetailsPage')) },
+      { path: '/dashboard/orders', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerOrdersPage')) },
+      { path: '/dashboard/payments', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerPaymentsPage')) },
+      { path: '/dashboard/profile', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerProfilePage')) },
+      { path: '/dashboard/analytics', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerAnalyticsPage')) },
+      { path: '/dashboard/activity', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerActivityPage')) },
+      { path: '/dashboard/notifications', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerNotificationsPage')) },
+      { path: '/dashboard/support', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerSupportPage')) },
+      { path: '/dashboard/settings', ...lazyCustomerPage(() => import('@/pages/dashboard/CustomerProfilePage')) },
+      { path: '/dashboard/*', ...lazyCustomerPage(() => import('@/pages/dashboard/DashboardHomePage')) },
     ],
   },
   {

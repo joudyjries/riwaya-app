@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { CURRENCY_STORAGE_VERSION } from '@/config/currency'
+import { migrateAdminCurrencyState } from '@/lib/currency-migration'
 
 import { adminActivities, adminCategories, adminContent, adminContentSettings, adminCoupons, adminCustomers, adminGuests, adminInvitations, adminMedia, adminNotifications, adminOrders, adminPackages, adminPayments, adminSettings } from '@/features/admin/data'
 import { templateCatalog } from '@/features/templates/data'
@@ -8,6 +10,7 @@ import type { InvitationTemplate } from '@/types/template'
 import type { AdminActivity, AdminCategoryRecord, AdminContentSettings, AdminCoupon, AdminInvitationRecord, AdminNotification, AdminOrder, AdminPackageRecord, AdminPayment, AdminSettings, Customer, GuestRecord, MediaLibraryAsset } from '@/types/admin'
 
 interface AdminState {
+  currencyVersion: typeof CURRENCY_STORAGE_VERSION
   templates: InvitationTemplate[]
   customers: Customer[]
   orders: AdminOrder[]
@@ -54,6 +57,7 @@ interface AdminState {
 const now = () => new Date().toISOString().slice(0, 10)
 
 export const useAdminStore = create<AdminState>()(persist((set) => ({
+  currencyVersion: CURRENCY_STORAGE_VERSION,
   templates: templateCatalog,
   customers: adminCustomers,
   orders: adminOrders,
@@ -102,7 +106,9 @@ export const useAdminStore = create<AdminState>()(persist((set) => ({
   addActivity: (activity) => set((state) => ({ activities: [activity, ...state.activities].slice(0, 50) })),
 }), {
   name: 'riwaya-admin-mock-data',
-  partialize: (state) => ({ templates: state.templates, customers: state.customers, orders: state.orders, invitations: state.invitations, guests: state.guests, payments: state.payments, coupons: state.coupons, categories: state.categories, packages: state.packages, media: state.media, activities: state.activities, notifications: state.notifications, content: state.content, contentSettings: state.contentSettings, settings: state.settings }),
+  version: 1,
+  migrate: (state) => migrateAdminCurrencyState(state) as AdminState,
+  partialize: (state) => ({ currencyVersion: state.currencyVersion, templates: state.templates, customers: state.customers, orders: state.orders, invitations: state.invitations, guests: state.guests, payments: state.payments, coupons: state.coupons, categories: state.categories, packages: state.packages, media: state.media, activities: state.activities, notifications: state.notifications, content: state.content, contentSettings: state.contentSettings, settings: state.settings }),
 }))
 
 export function getAdminTemplatesSnapshot() {

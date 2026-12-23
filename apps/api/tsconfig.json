@@ -13,6 +13,7 @@
       "@/*": ["src/*"]
     },
     "lib": ["ES2022", "DOM"]
+    ,"types": ["node"]
   },
   "include": ["src/**/*.ts"]
 }

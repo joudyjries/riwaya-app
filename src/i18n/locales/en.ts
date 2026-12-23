@@ -1,3 +1,5 @@
+import { formatMoney, formatMoneyAmount, getCurrencyLabel } from '@/config/currency'
+import { templatePriceBands } from '@/features/templates/price-bands'
 const en = {
   brand: {
     name: 'Riwaya',
@@ -254,8 +256,8 @@ const en = {
       allStyles: 'All styles',
       allStatuses: 'All statuses',
       anyPrice: 'Any price',
-      under200: 'Under 200 SAR',
-      between200500: '200–500 SAR',
+      under200: `Under ${formatMoney(templatePriceBands.budget, 'en')}`,
+      between200500: `${formatMoneyAmount(templatePriceBands.budget, 'en')}–${formatMoney(templatePriceBands.standard, 'en')}`,
       customPrice: 'Custom pricing',
       newest: 'Newest',
       priceLow: 'Price: low to high',
@@ -431,7 +433,7 @@ const en = {
     moveSectionUp: 'Move section up',
     moveSectionDown: 'Move section down',
     featuresTitle: 'Choose what makes it interactive.',
-    featuresDescription: 'Only features supported by both the template and selected plan appear available.',
+    featuresDescription: 'All features are available. Choose what suits your invitation; extras are priced according to your plan.',
     features: { rsvp: 'Guest RSVP', guestbook: 'Guestbook', countdown: 'Countdown', photoGallery: 'Photo gallery', musicPlayer: 'Music player', eventTimeline: 'Event timeline', locationMap: 'Location map', addToCalendar: 'Add to calendar', personalizedLinks: 'Personalised guest links', qrCheckin: 'QR check-in', passwordProtection: 'Password protection', memoryMode: 'Memory mode' },
     featureDescriptions: { rsvp: 'Collect responses in one organised space.', guestbook: 'Give guests a place to leave a note.', countdown: 'Keep the date present before it begins.', photoGallery: 'Show a considered set of photos.', musicPlayer: 'Add an optional note to the scene.', eventTimeline: 'Arrange the occasion’s moments clearly.', locationMap: 'Help guests arrive with confidence.', addToCalendar: 'Let guests save the date in one tap.', personalizedLinks: 'Create a private link for each guest.', qrCheckin: 'Prepare an organised entrance for events.', passwordProtection: 'Add another layer of privacy.', memoryMode: 'Keep a place for the moment after it happens.' },
     included: 'Included',
@@ -467,7 +469,7 @@ const en = {
     description: 'Start simply and grow when you need to — every plan is designed to offer real value.',
     popular: 'Most chosen',
     perInvitation: 'per invitation',
-    currency: 'SAR',
+    currency: getCurrencyLabel('en'),
     customCadence: 'custom pricing',
     freeTitle: 'The beginning',
     freeDescription: 'Discover Riwaya and find your style.',

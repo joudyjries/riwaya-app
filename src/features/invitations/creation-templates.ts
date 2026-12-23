@@ -1,3 +1,4 @@
+import { SITE_CURRENCY } from '@/config/currency'
 import { galleryDesigns } from '@/features/templates/gallery-designs'
 import { templateCatalog, templateColors } from '@/features/templates/data'
 import { invitationTemplateSchema, type InvitationTemplate, type TemplateCategory } from '@/types/template'
@@ -16,6 +17,7 @@ export const galleryInvitationTemplates: InvitationTemplate[] = galleryDesigns.m
   coverImage: design.image + '-720.webp',
   gallery: [design.image + '-full.webp'],
   status: 'on_demand',
+  currency: SITE_CURRENCY,
   features: ['rsvp', 'countdown', 'music', 'gallery'],
   supportedLanguages: ['ar', 'en'],
   isFeatured: design.featured,

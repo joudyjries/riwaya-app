@@ -1,3 +1,4 @@
+import { SITE_CURRENCY, sumMoney } from '@/config/currency'
 import type { InvitationDraft, InvitationFeature, InvitationPackage, Order, PricingBreakdown } from '@/types/invitation'
 import { createId } from '@/lib/id'
 import { invitationFeatureCatalog, invitationPackages } from '@/features/invitations/data'
@@ -18,8 +19,8 @@ export function calculatePricing({ template, package: selectedPackage, enabledFe
       .filter((feature): feature is (typeof invitationFeatureCatalog)[number] => Boolean(feature && feature.price > 0 && !selectedPackage.includedFeatures.includes(feature.id)))
       .map((feature) => ({ id: feature.id, label: { ar: feature.labelKey, en: feature.labelKey }, amount: feature.price })),
   ]
-  const subtotal = items.reduce((sum, item) => sum + item.amount, 0)
-  return { currency: template.currency ?? selectedPackage.currency, items, subtotal, total: subtotal }
+  const subtotal = sumMoney(items.map((item) => item.amount))
+  return { currency: SITE_CURRENCY, items, subtotal, total: subtotal }
 }
 
 export async function createMockOrder(draft: InvitationDraft, pricing: PricingBreakdown): Promise<Order> {

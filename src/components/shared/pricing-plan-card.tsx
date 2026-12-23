@@ -1,3 +1,4 @@
+import { formatMoneyAmount, getCurrencyLabel } from '@/config/currency'
 import { ArrowUpLeft, Check } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -12,17 +13,17 @@ interface PricingPlanCardProps {
 }
 
 export function PricingPlanCard({ plan, compact = false }: PricingPlanCardProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <article className={cn('relative flex flex-col rounded-card border p-6 shadow-sm sm:p-8', plan.featured ? 'border-brand-primary bg-brand-primary text-ivory shadow-lift' : 'border-divider bg-surface', compact && 'p-5 sm:p-6')}>
       {plan.featured && <Badge className="absolute end-6 top-6" tone="gold">{t('pricing.popular')}</Badge>}
       <h3 className={cn('font-display text-3xl', plan.featured ? 'text-ivory' : 'text-heading')}>{t(plan.titleKey)}</h3>
       <p className={cn('mt-3 min-h-14 text-sm leading-6', plan.featured ? 'text-ivory/60' : 'text-muted')}>{t(plan.descriptionKey)}</p>
-      <div className="mt-8 flex items-end gap-2 border-b border-current/10 pb-7">
-        <span className={cn('font-display text-6xl leading-none', plan.featured ? 'text-brand-champagne' : 'text-content')}>{plan.price}</span>
+      <div className="mt-8 flex flex-wrap items-end gap-x-2 gap-y-3 border-b border-current/10 pb-7">
+        <span className={cn('font-display text-6xl leading-none', plan.featured ? 'text-brand-champagne' : 'text-content')}>{plan.price === '—' ? plan.price : formatMoneyAmount(Number(plan.price), i18n.language)}</span>
         <span className={cn('pb-1 text-xs', plan.featured ? 'text-ivory/50' : 'text-muted')}>
-          {plan.price !== '—' ? `${t(plan.currencyKey)} / ${t(plan.cadenceKey)}` : t(plan.cadenceKey)}
+          {plan.price !== '—' ? `${getCurrencyLabel(i18n.language)} / ${t(plan.cadenceKey)}` : t(plan.cadenceKey)}
         </span>
       </div>
       <ul className="mt-7 flex-1 space-y-4">

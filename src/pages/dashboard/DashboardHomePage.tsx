@@ -1,29 +1,57 @@
-import { useEffect, useState } from 'react'
-import { Activity, CalendarDays, CheckCircle2, Clock3, CreditCard, ExternalLink, MessageCircle, Plus, Share2, UsersRound, XCircle } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
+import { ArrowUpLeft, Check, Heart, UsersRound, X } from 'lucide-react'
 import { Link } from 'react-router'
-import { useTranslation } from 'react-i18next'
-
-import { getCustomerDashboard, getCustomerInvitations } from '@/services/customer.service'
-import { getLocalizedValue } from '@/lib/localized'
-import { CustomerPageHeader, CustomerStatCard, CustomerStatusBadge } from '@/components/customer/customer-components'
-import { Button, Card, CardContent, EmptyState, Skeleton } from '@/components/ui'
+import { SeoMeta } from '@/components/shared'
+import { ActivityFeed, AttendanceSummary, WishCard, WishesEmpty } from '@/components/customer/dashboard-cards'
+import { AnimatedNumber, FeaturedInvitation, SectionHeading, WorkspaceState } from '@/components/customer/workspace-ui'
+import { LazyCustomerTrend } from '@/components/customer/LazyCustomerTrend'
+import { useCustomerWorkspace, useDashboardTranslation } from '@/features/customer/use-customer-workspace'
 
 export default function DashboardHomePage() {
-  const { t, i18n } = useTranslation()
-  const { data: dashboard } = useQuery({ queryKey: ['customer-dashboard'], queryFn: getCustomerDashboard })
-  const { data: invitations = [] } = useQuery({ queryKey: ['customer-invitations'], queryFn: getCustomerInvitations })
-  const [now, setNow] = useState<number>()
-  useEffect(() => {
-    const updateNow = () => setNow(Date.now())
-    updateNow()
-    const timer = window.setInterval(updateNow, 60_000)
-    return () => window.clearInterval(timer)
-  }, [])
-  const countdown = dashboard?.upcomingEventDate && now ? Math.max(0, Math.ceil((new Date(dashboard.upcomingEventDate).getTime() - now) / 86400000)) : null
-  const money = (value: number) => new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
+  const { result } = useCustomerWorkspace()
+  const { t, language, number } = useDashboardTranslation()
+  const data = result?.data
+  if (!data) return <WorkspaceState />
+  const base = `/dashboard/invitations/${data.invitation.id}`
+  const stats = [
+    { key: 'expected', value: data.attendance.expected, hint: 'withCompanions', Icon: UsersRound, to: `${base}/rsvp?status=attending` },
+    { key: 'confirmed', value: data.attendance.attending, hint: 'confirmedHint', Icon: Check, to: `${base}/rsvp?status=attending` },
+    { key: 'declined', value: data.attendance.declined, hint: 'declinedHint', Icon: X, to: `${base}/rsvp?status=declined` },
+    { key: 'messageCount', value: data.messages.length, hint: 'wishesHint', Icon: Heart, to: `${base}/guestbook` },
+  ].filter(item => item.key === 'messageCount' ? data.messages.length > 0 || data.invitation.enabledFeatures?.includes('guestbook') : data.invitation.enabledFeatures?.includes('rsvp'))
 
-  if (!dashboard) return <div><CustomerPageHeader title={t('dashboard.welcome')} description={t('dashboard.welcomeDescription')} /><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <Skeleton className="h-32 rounded-card" key={index} />)}</div></div>
-
-  return <div><CustomerPageHeader title={t('dashboard.welcome')} description={t('dashboard.welcomeDescription')} actions={<Link className="button button-gold" to="/create-invitation"><Plus size={17} />{t('dashboard.createNew')}</Link>} /><section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={t('dashboard.summary')}><CustomerStatCard label={t('dashboard.activeInvitations')} value={dashboard.activeInvitations} detail={t('dashboard.activeInvitationsHint')} icon={<CalendarDays size={19} />} /><CustomerStatCard label={t('dashboard.activeOrders')} value={dashboard.activeOrders} detail={t('dashboard.activeOrdersHint')} icon={<Activity size={19} />} tone="gold" /><CustomerStatCard label={t('dashboard.totalGuests')} value={dashboard.rsvp.total} detail={t('dashboard.guestsHint')} icon={<UsersRound size={19} />} /><CustomerStatCard label={t('dashboard.confirmedAttendance')} value={dashboard.rsvp.attending} detail={`${dashboard.rsvp.expectedPeople} ${t('dashboard.expectedPeople')}`} icon={<CheckCircle2 size={19} />} tone="success" /><CustomerStatCard label={t('dashboard.declinedAttendance')} value={dashboard.rsvp.declined} icon={<XCircle size={19} />} /><CustomerStatCard label={t('dashboard.waitingForReply')} value={dashboard.rsvp.pending} icon={<Clock3 size={19} />} tone="gold" /><CustomerStatCard label={t('dashboard.paidAmount')} value={money(dashboard.paidAmount)} detail={t('dashboard.paymentRecorded')} icon={<CreditCard size={19} />} tone="success" /><CustomerStatCard label={t('dashboard.outstandingAmount')} value={money(dashboard.outstandingAmount)} detail={t('dashboard.paymentOutstanding')} icon={<CreditCard size={19} />} tone="gold" /></section><section className="mt-8 grid gap-5 xl:grid-cols-[1.25fr_0.75fr]"><Card className="overflow-hidden bg-brand-dark text-ivory"><CardContent className="relative p-6 sm:p-8"><div className="absolute -end-10 -top-14 size-48 rounded-full bg-brand-gold/15 blur-3xl" /><div className="relative"><p className="eyebrow">{t('dashboard.nextChapter')}</p>{dashboard.upcomingEventTitle ? <><h2 className="mt-4 font-display text-4xl text-ivory">{dashboard.upcomingEventTitle}</h2><p className="mt-3 flex items-center gap-2 text-sm text-ivory/60"><CalendarDays size={15} />{dashboard.upcomingEventDate} · {dashboard.upcomingEventVenue}</p><div className="mt-7 flex items-end gap-3"><span className="font-display text-6xl text-brand-champagne">{countdown}</span><span className="pb-2 text-sm text-ivory/60">{t('dashboard.daysToEvent')}</span></div><Link className="button button-gold mt-6" to={`/dashboard/invitations/${dashboard.upcomingInvitationId}`}>{t('dashboard.manageInvitation')}</Link></> : <EmptyState title={t('dashboard.noUpcoming')} description={t('dashboard.noUpcomingDescription')} action={<Link className="button button-gold" to="/dashboard/invitations">{t('dashboard.viewInvitations')}</Link>} />}</div></CardContent></Card><Card><CardContent><h2 className="font-display text-2xl text-brand-dark">{t('dashboard.quickActions')}</h2><div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1"><Link className="group flex items-center gap-3 rounded-card border border-line p-4 transition hover:border-brand-champagne hover:bg-brand-champagne/10" to="/dashboard/invitations"><CalendarDays className="text-brand-gold" size={19} /><span className="flex-1 text-sm font-bold">{t('dashboard.manageInvitations')}</span><ExternalLink className="text-brand-primary/35 transition group-hover:text-brand-primary" size={15} /></Link><Link className="group flex items-center gap-3 rounded-card border border-line p-4 transition hover:border-brand-champagne hover:bg-brand-champagne/10" to={`/dashboard/invitations/${dashboard.upcomingInvitationId ?? 'invitation-01'}/guests`}><UsersRound className="text-brand-gold" size={19} /><span className="flex-1 text-sm font-bold">{t('dashboard.manageGuests')}</span><ExternalLink className="text-brand-primary/35 transition group-hover:text-brand-primary" size={15} /></Link><Link className="group flex items-center gap-3 rounded-card border border-line p-4 transition hover:border-brand-champagne hover:bg-brand-champagne/10" to="/dashboard/payments"><CreditCard className="text-brand-gold" size={19} /><span className="flex-1 text-sm font-bold">{t('dashboard.viewPayments')}</span><ExternalLink className="text-brand-primary/35 transition group-hover:text-brand-primary" size={15} /></Link></div></CardContent></Card></section><section className="mt-8 grid gap-5 xl:grid-cols-[1.15fr_0.85fr]"><Card><CardContent><div className="mb-5 flex items-center justify-between gap-3"><h2 className="font-display text-2xl text-brand-dark">{t('dashboard.myInvitations')}</h2><Link className="button button-ghost button-sm" to="/dashboard/invitations">{t('common.viewAll')}</Link></div>{invitations.length === 0 ? <EmptyState title={t('dashboard.emptyTitle')} description={t('dashboard.emptyDescription')} action={<Link className="button button-primary" to="/templates">{t('home.secondaryCta')}</Link>} /> : <div className="space-y-3">{invitations.slice(0, 3).map((invitation) => <Link className="flex items-center gap-3 rounded-card border border-line p-3 transition hover:border-brand-champagne" to={`/dashboard/invitations/${invitation.id}`} key={invitation.id}><div className="size-16 shrink-0 overflow-hidden rounded-md bg-brand-primary/10"><img className="size-full object-cover" src={`/templates/${invitation.templateId === 'template-01' ? 'noor-01.svg' : 'safha-01.svg'}`} alt="" /></div><div className="min-w-0 flex-1"><p className="truncate font-bold text-brand-dark">{invitation.eventTitle ?? getLocalizedValue(invitation.templateName, i18n.language)}</p><p className="mt-1 text-xs text-brand-primary/55">{invitation.eventDate ?? '—'} · {invitation.rsvpCount} {t('dashboard.responses')}</p></div><CustomerStatusBadge status={invitation.publicationStatus} /></Link>)}</div>}</CardContent></Card><Card><CardContent><div className="mb-5 flex items-center justify-between gap-3"><h2 className="font-display text-2xl text-brand-dark">{t('dashboard.recentWishes')}</h2><MessageCircle className="text-brand-gold" size={19} /></div>{dashboard.recentGuestbook.length === 0 ? <p className="text-sm text-brand-primary/55">{t('dashboard.noWishes')}</p> : <div className="space-y-4">{dashboard.recentGuestbook.map((message) => <div className="border-s border-brand-champagne ps-4" key={message.id}><p className="text-sm leading-6 text-brand-primary/75">“{message.message}”</p><p className="mt-2 text-xs font-bold text-brand-primary/45">{message.guestName}</p></div>)}</div>}</CardContent></Card></section><div className="mt-6 flex flex-wrap gap-2"><Button variant="outline" onClick={() => navigator.share?.({ title: t('brand.name'), text: t('dashboard.shareHint') })} leadingIcon={<Share2 size={15} />}>{t('dashboard.shareHint')}</Button></div></div>
+  return <div className="cw-home">
+    <SeoMeta title={`${t('home')} | RIWAYA`} description={t('greetingHint')} />
+    <header className="cw-home-heading"><div><h1>{t('greeting', { name: result.customer.name[language].split(' ')[0] })}<span className="cw-greeting-star" aria-hidden="true">✦</span></h1><p>{t('greetingHint')}</p></div><span className="cw-home-date">{t('workspace')}</span></header>
+    <FeaturedInvitation invitation={data.invitation} />
+    {stats.length > 0 && <section className="cw-numbers-section">
+      <SectionHeading title={t('numbers')} />
+      <div className="cw-stats">{stats.map(({ key, value, hint, Icon, to }) => <Link className={`cw-stat${key === 'expected' ? ' cw-stat--featured' : ''}`} to={to} key={key} data-stat={key}>
+        <span className="cw-stat-top"><span>{t(key)}</span><Icon size={18} strokeWidth={1.4} /></span>
+        <AnimatedNumber value={value} />
+        <span className="cw-stat-bottom"><small>{t(hint)}</small><ArrowUpLeft className="cw-directional" size={14} strokeWidth={1.4} /></span>
+      </Link>)}</div>
+    </section>}
+    <div className="cw-overview-grid">
+      {data.invitation.enabledFeatures?.includes('rsvp') && <AttendanceSummary summary={data.attendance} invitationId={data.invitation.id} />}
+      <section className="cw-panel cw-views">
+        <SectionHeading title={t('engagement')} to="/dashboard/analytics" label={t('allAnalytics')} />
+        <div className="cw-view-stats">
+          <div><Link to="/dashboard/analytics" className="cw-number">{number(data.analytics.visits)}</Link><span>{t('visits')}</span></div>
+          <div><strong className="cw-number">{number(data.analytics.estimatedUnique)}</strong><span>{t('unique')}</span></div>
+        </div>
+        <LazyCustomerTrend data={data.analytics.daily.slice(-7)} compact />
+        <div className="cw-chart-caption"><span>{t('lastSeven')}</span><strong>{number(data.analytics.lastSevenDays)} <span>{t('visits')}</span></strong></div>
+      </section>
+    </div>
+    <div className="cw-overview-grid cw-overview-grid--lower">
+      <section className="cw-panel cw-activity-panel">
+        <SectionHeading title={t('activity')} to="/dashboard/activity" label={t('allActivity')} />
+        <ActivityFeed activities={data.activity.slice(0, 4)} />
+      </section>
+      <section className="cw-words-preview">
+        <SectionHeading title={t('words')} to={`${base}/guestbook`} label={t('allWishes')} />
+        {data.messages.length ? <div className="cw-wishes-list">{data.messages.slice(0, 2).map(message => <WishCard key={message.id} message={message} compact />)}</div> : <WishesEmpty />}
+      </section>
+    </div>
+  </div>
 }

@@ -1,3 +1,4 @@
+import { SITE_CURRENCY, convertLegacyMoney } from '@/config/currency'
 import { invitationTemplateSchema, type InvitationTemplate } from '@/types/template'
 
 export const templateCategories = [
@@ -38,7 +39,7 @@ export const templateFeatures = [
   { id: 'gallery', labelKey: 'templates.featureLabels.gallery' },
 ] as const
 
-const rawTemplates: InvitationTemplate[] = [
+const rawTemplates: Array<Omit<InvitationTemplate, 'currency'> & { currency?: string }> = [
   {
     id: 'template-01', slug: 'noor-wedding',
     name: { ar: 'نور / زفاف', en: 'Noor / Wedding' },
@@ -146,4 +147,8 @@ const rawTemplates: InvitationTemplate[] = [
   },
 ]
 
-export const templateCatalog = invitationTemplateSchema.array().parse(rawTemplates)
+export const templateCatalog = invitationTemplateSchema.array().parse(rawTemplates.map((template) => ({
+  ...template,
+  price: template.price === undefined ? undefined : convertLegacyMoney(template.price, template.currency ?? 'SAR'),
+  currency: SITE_CURRENCY,
+})))

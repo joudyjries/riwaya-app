@@ -1,19 +1,21 @@
+import { sumMoney } from '@/config/currency'
 import { getAdminSnapshot } from '@/services/admin.service'
 import { useAdminStore } from '@/stores/admin.store'
 import { useCustomerStore } from '@/stores/customer.store'
 import { useInvitationRuntimeStore } from '@/stores/invitation-runtime.store'
-import { customerId } from '@/features/customer/data'
+import { useCustomerDashboardStore } from '@/stores/customer-dashboard.store'
 import type { AdminInvitationRecord, AdminPayment, GuestRecord } from '@/types/admin'
 import type { CustomerDashboardData, CustomerGuestbookMessage, CustomerSupportRequest } from '@/types/customer'
 
 const wait = <T>(value: T) => Promise.resolve(value)
+const currentCustomerId = () => useCustomerDashboardStore.getState().demoCustomerId
 
 function customerInvitations() {
-  return getAdminSnapshot().invitations.filter((item) => item.customerId === customerId)
+  return getAdminSnapshot().invitations.filter((item) => item.customerId === currentCustomerId())
 }
 
 function customerOrders() {
-  return getAdminSnapshot().orders.filter((item) => item.customerId === customerId)
+  return getAdminSnapshot().orders.filter((item) => item.customerId === currentCustomerId())
 }
 
 function customerGuests(invitations: AdminInvitationRecord[]) {
@@ -42,6 +44,7 @@ function assertOrder(id: string) {
 }
 
 export async function getCustomerDashboard(): Promise<CustomerDashboardData> {
+  const customerId = currentCustomerId()
   const state = getAdminSnapshot()
   const invitations = state.invitations.filter((item) => item.customerId === customerId)
   const orders = state.orders.filter((item) => item.customerId === customerId)
@@ -58,7 +61,7 @@ export async function getCustomerDashboard(): Promise<CustomerDashboardData> {
   const upcoming = invitations.filter((item) => item.eventDate && new Date(item.eventDate).getTime() >= Date.now()).sort((first, second) => (first.eventDate ?? '').localeCompare(second.eventDate ?? ''))[0]
   const payments = state.payments.filter((item) => orders.some((order) => order.id === item.orderId))
   const recentGuestbook = useCustomerStore.getState().guestbook.filter((item) => invitationIds.has(item.invitationId) && !item.isArchived).slice(0, 3)
-  return wait({ invitationsCount: invitations.length, activeInvitations: invitations.filter((item) => !['archived', 'expired'].includes(item.publicationStatus)).length, activeOrders: orders.filter((item) => !['completed', 'cancelled'].includes(item.status)).length, totalGuests: guests.length, rsvp, upcomingInvitationId: upcoming?.id, upcomingEventTitle: upcoming?.eventTitle, upcomingEventDate: upcoming?.eventDate, upcomingEventVenue: upcoming?.eventVenue, recentGuestbook, outstandingAmount: orders.reduce((sum, item) => sum + item.dueAmount, 0), paidAmount: payments.filter((item) => ['paid', 'partial'].includes(item.status)).reduce((sum, item) => sum + item.amount, 0) })
+  return wait({ invitationsCount: invitations.length, activeInvitations: invitations.filter((item) => !['archived', 'expired'].includes(item.publicationStatus)).length, activeOrders: orders.filter((item) => !['completed', 'cancelled'].includes(item.status)).length, totalGuests: guests.length, rsvp, upcomingInvitationId: upcoming?.id, upcomingEventTitle: upcoming?.eventTitle, upcomingEventDate: upcoming?.eventDate, upcomingEventVenue: upcoming?.eventVenue, recentGuestbook, outstandingAmount: sumMoney(orders.map((item) => item.dueAmount)), paidAmount: sumMoney(payments.filter((item) => ['paid', 'partial'].includes(item.status)).map((item) => item.amount)) })
 }
 
 export async function getCustomerInvitations() {
@@ -89,14 +92,14 @@ export async function getCustomerPayments() {
 
 export async function requestInvitationEdit(invitationId: string, subject: string, message: string) {
   assertInvitation(invitationId)
-  const request: CustomerSupportRequest = { id: `support-${Date.now()}`, customerId, invitationId, subject, message, status: 'open', createdAt: new Date().toISOString() }
+  const request: CustomerSupportRequest = { id: `support-${Date.now()}`, customerId: currentCustomerId(), invitationId, subject, message, status: 'open', createdAt: new Date().toISOString() }
   useCustomerStore.getState().addSupportRequest(request)
   return wait(request)
 }
 
 export async function requestOrderSupport(orderId: string, subject: string, message: string) {
   assertOrder(orderId)
-  const request: CustomerSupportRequest = { id: `support-${Date.now()}`, customerId, orderId, subject, message, status: 'open', createdAt: new Date().toISOString() }
+  const request: CustomerSupportRequest = { id: `support-${Date.now()}`, customerId: currentCustomerId(), orderId, subject, message, status: 'open', createdAt: new Date().toISOString() }
   useCustomerStore.getState().addSupportRequest(request)
   return wait(request)
 }

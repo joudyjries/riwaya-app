@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
+import { trackInvitationEvent } from '@/services/mock-interactions.service'
 
 import { loadTemplateAdapter } from '@/features/invitations/registry'
 import { useQuery } from '@tanstack/react-query'
@@ -20,6 +21,7 @@ function RenderError() {
 }
 
 export function InvitationRenderer({ data, token, preview = false }: InvitationRendererProps) {
+  useEffect(() => { if (!preview && (data.theme.openingEffect === 'none' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) void trackInvitationEvent(data.id, 'invitation_opened', { once: true, mode: data.accessMode }) }, [data.id, data.accessMode, data.theme.openingEffect, preview])
   const { data: adapter, isLoading } = useQuery({ queryKey: ['invitation-template-adapter', data.template.id], queryFn: () => loadTemplateAdapter(data.template) })
   const tokens = adapter?.getVisualTokens(data.template) ?? data.visual
   const featureSet = useMemo(() => new Set<InvitationFeature>(data.enabledFeatures.filter((feature) => invitationFeatureSchema.safeParse(feature).success)), [data.enabledFeatures])
@@ -33,23 +35,23 @@ export function InvitationRenderer({ data, token, preview = false }: InvitationR
     fontFamily: language === 'ar' ? '"Marhey", sans-serif' : undefined,
   } as React.CSSProperties
   return <div className={`${tokens.shellClass} min-h-screen overflow-x-hidden ${tokens.bodyClass}`} style={style} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {!preview && data.theme.openingEffect !== 'none' && <OpeningExperience data={data} tokens={tokens} onOpen={() => undefined} />}
+    {!preview && data.theme.openingEffect !== 'none' && <OpeningExperience data={data} tokens={tokens} preview={preview} onOpen={() => void trackInvitationEvent(data.id, 'invitation_opened', { once: true, preview, mode: data.accessMode })} />}
     <div className="transition-opacity duration-700">
-      <EventHero data={data} tokens={tokens} guest={data.guest} />
-      <MemoryBanner data={data} tokens={tokens} />
-      {visible('story') && <InvitationMessage data={data} tokens={tokens} />}
-      {visible('details') && <EventDetails data={data} tokens={tokens} />}
-      {featureSet.has('countdown') && data.lifecycleStatus !== 'memory_mode' && <CountdownTimer data={data} tokens={tokens} />}
-      {visible('timeline') && featureSet.has('event_timeline') && <EventTimeline data={data} tokens={tokens} />}
-      {visible('gallery') && featureSet.has('photo_gallery') && <PhotoGallery data={data} tokens={tokens} />}
-      <VideoSection data={data} tokens={tokens} />
-      {featureSet.has('music_player') && <MusicPlayer data={data} tokens={tokens} />}
-      {visible('location') && featureSet.has('location_map') && <LocationMap data={data} tokens={tokens} />}
-      {featureSet.has('add_to_calendar') && data.lifecycleStatus !== 'memory_mode' && <AddToCalendar data={data} tokens={tokens} />}
-      {visible('rsvp') && featureSet.has('rsvp') && data.lifecycleStatus !== 'memory_mode' && <RsvpForm data={data} tokens={tokens} guest={data.guest} token={token} preview={preview} />}
-      {data.allowGuestbook && featureSet.has('guestbook') && <Guestbook data={data} tokens={tokens} guest={data.guest} token={token} preview={preview} />}
-      <SharingActions data={data} tokens={tokens} token={token} />
-      {visible('footer') && <InvitationFooter data={data} tokens={tokens} />}
+      <EventHero data={data} tokens={tokens} preview={preview} guest={data.guest} />
+      <MemoryBanner data={data} tokens={tokens} preview={preview} />
+      {visible('story') && <InvitationMessage data={data} tokens={tokens} preview={preview} />}
+      {visible('details') && <EventDetails data={data} tokens={tokens} preview={preview} />}
+      {featureSet.has('countdown') && data.lifecycleStatus !== 'memory_mode' && <CountdownTimer data={data} tokens={tokens} preview={preview} />}
+      {visible('timeline') && featureSet.has('event_timeline') && <EventTimeline data={data} tokens={tokens} preview={preview} />}
+      {visible('gallery') && featureSet.has('photo_gallery') && <PhotoGallery data={data} tokens={tokens} preview={preview} />}
+      <VideoSection data={data} tokens={tokens} preview={preview} />
+      {featureSet.has('music_player') && <MusicPlayer data={data} tokens={tokens} preview={preview} />}
+      {visible('location') && featureSet.has('location_map') && <LocationMap data={data} tokens={tokens} preview={preview} />}
+      {featureSet.has('add_to_calendar') && data.lifecycleStatus !== 'memory_mode' && <AddToCalendar data={data} tokens={tokens} preview={preview} />}
+      {visible('rsvp') && featureSet.has('rsvp') && data.lifecycleStatus !== 'memory_mode' && <RsvpForm data={data} tokens={tokens} preview={preview} guest={data.guest} token={token} />}
+      {data.allowGuestbook && featureSet.has('guestbook') && <Guestbook data={data} tokens={tokens} preview={preview} guest={data.guest} token={token} />}
+      <SharingActions data={data} tokens={tokens} preview={preview} token={token} />
+      {visible('footer') && <InvitationFooter data={data} tokens={tokens} preview={preview} />}
     </div>
   </div>
 }

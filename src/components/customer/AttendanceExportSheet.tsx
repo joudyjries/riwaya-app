@@ -1,0 +1,15 @@
+import { useState } from 'react'
+import type { CustomerEvent, GuestMessage, GuestResponse } from '@/features/customer/dashboard-types'
+import { createGuestCsv, defaultGuestExportColumns, guestExportColumns, type GuestExportColumn } from '@/features/customer/exports/guest-export'
+import { downloadBlob, safeFilename } from '@/features/customer/exports/download'
+import { useCustomerAction, useDashboardTranslation } from '@/features/customer/use-customer-workspace'
+
+export function AttendanceExportSheet({ invitation, guests, filtered, messages }: { invitation: CustomerEvent; guests: GuestResponse[]; filtered: GuestResponse[]; messages: GuestMessage[] }) {
+  const { t, language } = useDashboardTranslation(), run = useCustomerAction()
+  const [scope, setScope] = useState('filtered')
+  const [columns, setColumns] = useState<GuestExportColumn[]>(defaultGuestExportColumns)
+  const [includePrivate, setIncludePrivate] = useState(false)
+  const items = (scope === 'filtered' ? filtered : guests).filter((guest) => scope === 'companions' ? guest.response === 'attending' && guest.companions.some((companion) => companion.confirmed) : scope === 'attending' ? guest.response === 'attending' : scope === 'declined' ? guest.response === 'declined' : scope === 'pending' ? guest.response === 'pending' && guest.registered : true)
+  const download = () => run(() => { const csv = createGuestCsv(items, columns, language, { invitationId: invitation.id, messages, includePrivate }); downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), safeFilename(`${language === 'ar' ? 'حضور' : 'Attendance'}-${invitation.event.title[language]}-${invitation.event.date}`) + '.csv') }, 'p2.downloaded')
+  return <div className="cw-form"><label>{t('p2.exportScope')}<select value={scope} onChange={(event) => setScope(event.target.value)}>{[{ value: 'all', key: 'exportAll' }, { value: 'attending', key: 'exportAttending' }, { value: 'declined', key: 'exportDeclined' }, { value: 'pending', key: 'exportPending' }, { value: 'companions', key: 'exportCompanions' }, { value: 'filtered', key: 'exportFiltered' }].map((item) => <option value={item.value} key={item.value}>{t(`p2.${item.key}`)}</option>)}</select></label><p className="cw-note">{t('p2.exportCount', { count: items.length })}</p><fieldset><legend>{t('p2.exportColumns')}</legend><div className="cw-export-columns">{(Object.keys(guestExportColumns) as GuestExportColumn[]).map((column) => <label className="cw-check-row" key={column}><input type="checkbox" checked={columns.includes(column)} onChange={(event) => setColumns(event.target.checked ? [...columns, column] : columns.filter((item) => item !== column))} />{guestExportColumns[column][language]}</label>)}</div></fieldset><label className="cw-check-row"><input type="checkbox" checked={includePrivate} onChange={(event) => setIncludePrivate(event.target.checked)} />{t('p2.includePrivate')}</label><p className="cw-note">{t('p2.privateExportNote')}</p><button className="cw-button cw-button--gold" disabled={!items.length || !columns.length} type="button" onClick={() => void download()}>{t('p2.downloadCsv')}</button></div>
+}

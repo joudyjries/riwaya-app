@@ -1,0 +1,24 @@
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { z } from 'zod'
+import { authApi } from './auth-api'
+import { authKey, useChangePassword, useCurrentUser, useLogoutAll, useSessions } from './auth-hooks'
+import { passwordFormSchema } from './auth-schemas'
+import { AuthError, PasswordInput } from './auth-ui'
+import { dashboardLocale } from '@/features/customer/dashboard-format'
+
+const schema = passwordFormSchema.safeExtend({ currentPassword: z.string().min(1, 'required') })
+export default function AccountSecurity() {
+  const { t, i18n } = useTranslation('accountAuth'), user = useCurrentUser().data?.user, sessions = useSessions(), change = useChangePassword(), logoutAll = useLogoutAll(), navigate = useNavigate(), client = useQueryClient()
+  const [confirm, setConfirm] = useState(false), [error, setError] = useState<unknown>(), [busy, setBusy] = useState(false), [saved, setSaved] = useState(false)
+  const form = useForm({ resolver: zodResolver(schema), defaultValues: { currentPassword: '', password: '', confirmation: '' } })
+  const date = (value: string | null | undefined) => value ? new Date(value).toLocaleString(dashboardLocale(i18n.language), { timeZone: 'Asia/Damascus' }) : '—'
+  const submit = form.handleSubmit(async (input) => { setSaved(false); setError(undefined); try { const fresh = await authApi.reauthenticate(input.currentPassword); client.setQueryData(authKey, fresh); await change.mutateAsync({ currentPassword: input.currentPassword, password: input.password }); form.reset(); change.reset(); setSaved(true) } catch (reason) { setError(reason) } })
+  const revoke = async (id: string) => { setBusy(true); setError(undefined); try { const result = await authApi.revokeSession(id); if (result.current) { client.clear(); navigate('/login', { replace: true }) } else await client.invalidateQueries({ queryKey: ['auth', user?.id, 'sessions'] }) } catch (reason) { setError(reason) } finally { setBusy(false) } }
+  if (!user) return null
+  return <div><h1>{t('accountSecurity')}</h1><section className="cw-panel"><dl className="cw-detail-list">{[{ key: 'displayName', value: user.displayName }, { key: 'accountStatus', value: t(`status.${user.status}`) }, { key: 'email', value: user.email }, { key: 'phone', value: user.phone }, { key: 'lastLogin', value: date(user.lastLoginAt) }].map((item) => <div key={item.key}><dt>{t(item.key)}</dt><dd dir="auto">{item.value || '—'}</dd></div>)}</dl></section><section className="cw-panel"><h2>{t('changePassword')}</h2><form className="ra-panel-form" onSubmit={(event) => void submit(event)}><PasswordInput id="security-current" label={t('currentPassword')} autoComplete="current-password" {...form.register('currentPassword')} error={form.formState.errors.currentPassword ? t('required') : undefined} /><PasswordInput id="security-new" label={t('newPassword')} autoComplete="new-password" {...form.register('password')} error={form.formState.errors.password ? t('passwordPolicy') : undefined} /><PasswordInput id="security-confirm" label={t('confirmation')} autoComplete="new-password" {...form.register('confirmation')} error={form.formState.errors.confirmation ? t('passwordMatch') : undefined} /><p className="ra-note">{t('passwordPolicy')}</p><button className="ra-button" type="submit" disabled={change.isPending || form.formState.isSubmitting}>{t('save')}</button></form>{saved && <p className="ra-alert ra-success" role="status">{t('passwordChanged')}</p>}</section><section className="cw-panel"><h2>{t('sessions')}</h2><AuthError error={sessions.error || error} />{sessions.isPending ? <p role="status">{t('waiting')}</p> : sessions.data?.map((session) => <div className="ra-session" key={session.id}><strong>{session.current ? t('currentSession') : date(session.createdAt)}</strong><p>{t('lastUsed')}: {date(session.lastUsedAt)}<br />{t('expires')}: {date(session.expiresAt)}</p>{!session.current && <button className="cw-text-link" type="button" disabled={busy} onClick={() => void revoke(session.id)}>{t('revoke')}</button>}</div>)}{confirm ? <div className="ra-alert"><p>{t('confirmLogoutAll')}</p><div className="ra-actions"><button className="ra-button" type="button" disabled={logoutAll.isPending} onClick={() => logoutAll.mutate(undefined, { onSuccess: () => navigate('/login', { replace: true }) })}>{t('confirm')}</button><button className="ra-button ra-button--outline" type="button" onClick={() => setConfirm(false)}>{t('cancel')}</button></div><AuthError error={logoutAll.error} /></div> : <button className="cw-text-link" type="button" onClick={() => setConfirm(true)}>{t('logoutAll')}</button>}</section></div>
+}

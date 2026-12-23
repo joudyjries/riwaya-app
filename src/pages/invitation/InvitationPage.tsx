@@ -9,6 +9,7 @@ import { getPersonalInvitation, getPublicInvitation, recordInvitationVisit } fro
 import { SeoMeta } from '@/components/shared'
 import { Button } from '@/components/ui'
 import type { InvitationResolution } from '@/services/invitation-engine.service'
+import { useInvitationDataStore } from '@/stores/invitation-data.store'
 
 function AccessState({ resolution }: { resolution: Exclude<InvitationResolution, { kind: 'ready' }> }) {
   const { t } = useTranslation()
@@ -21,9 +22,10 @@ function AccessState({ resolution }: { resolution: Exclude<InvitationResolution,
 export default function InvitationPage() {
   const { slug, token } = useParams()
   const personal = Boolean(token)
-  const { data: resolution, isLoading } = useQuery({ queryKey: ['central-invitation', slug, token], queryFn: () => personal ? getPersonalInvitation(slug ?? '', token ?? '') : getPublicInvitation(slug ?? ''), enabled: Boolean(slug) })
+  const revision = useInvitationDataStore((state) => state.revision)
+  const { data: resolution, isLoading } = useQuery({ queryKey: ['central-invitation', slug, token, revision], queryFn: () => personal ? getPersonalInvitation(slug ?? '', token ?? '') : getPublicInvitation(slug ?? ''), enabled: Boolean(slug), placeholderData: (previous) => previous })
   useEffect(() => {
-    if (resolution?.kind === 'ready' && !personal) void recordInvitationVisit({ invitationId: resolution.data.id })
+    if (resolution?.kind === 'ready') void recordInvitationVisit({ invitationId: resolution.data.id, mode: personal ? 'personal' : 'public', guestId: personal ? resolution.data.guest?.id : undefined })
   }, [personal, resolution])
   if (isLoading || !resolution) return <InvitationLoading />
   if (resolution.kind !== 'ready') return <AccessState resolution={resolution} />

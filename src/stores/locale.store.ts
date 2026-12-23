@@ -15,7 +15,7 @@ export const useLocaleStore = create<LocaleState>((set) => ({
   setLanguage: (language) => {
     void i18n.changeLanguage(language)
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem(languageStorageKey, language)
+      try { window.localStorage.setItem(languageStorageKey, language) } catch { /* The current tab still changes language. */ }
       document.documentElement.lang = language
       document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     }

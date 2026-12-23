@@ -10,7 +10,7 @@
   "scripts": {
     "optimize:images": "node tools/optimize-images.mjs",
     "dev": "npm run dev:web",
-    "dev:web": "vite --host 127.0.0.1 --port 5173",
+    "dev:web": "vite --host 127.0.0.1 --port 5160",
     "dev:api": "npm --workspace @riwaya/api run dev",
     "dev:all": "node tools/dev-all.mjs",
     "build": "npm run build:web && npm run build:api",
@@ -22,7 +22,15 @@
     "typecheck:web": "tsc -b",
     "typecheck:api": "npm --workspace @riwaya/api run typecheck",
     "test:api": "npm --workspace @riwaya/api run test",
-    "db:migrate:local": "npm --workspace @riwaya/api run db:migrate:local"
+    "test:currency": "node --test tools/tests/currency.test.mjs",
+    "db:migrate:local": "npm --workspace @riwaya/api run db:migrate:local",
+    "auth:bootstrap-admin:local": "tsx tools/auth-bootstrap.ts",
+    "auth:test": "tsx --test apps/api/test/auth.test.ts",
+    "auth:benchmark": "node tools/auth-benchmark.mjs",
+    "auth:verify": "npm run typecheck && npm run lint && npm run auth:test && npm run test:domain && npm run auth:db:validate && npm run test:api && npm run build",
+    "auth:db:validate": "tsx tools/auth-validate.ts",
+    "auth:cleanup:local": "tsx tools/auth-cleanup.ts",
+    "test:domain": "node --test tools/tests/currency.test.mjs tools/tests/customer-dashboard.test.mjs tools/tests/customer-phase2.test.mjs tools/tests/auth-safety.test.mjs tools/tests/customer-preview.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
@@ -34,6 +42,7 @@
     "leaflet": "^1.9.4",
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",

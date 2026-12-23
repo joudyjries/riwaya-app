@@ -2,11 +2,12 @@ import { cors } from 'hono/cors'
 
 export const corsMiddleware = cors({
   origin: (origin, c) => {
-    if (!origin) return '*'
+    if (!origin) return undefined
     const allowed = c.get('runtimeConfig').allowedOrigins
-    return allowed.includes('*') || allowed.includes(origin) ? origin : undefined
+    return allowed.includes(origin) || c.env.APP_ORIGIN === origin ? origin : undefined
   },
-  allowHeaders: ['Content-Type', 'Authorization', 'X-Request-ID', 'X-Client'],
+  allowHeaders: ['Content-Type', 'X-Riwaya-CSRF', 'X-Request-ID', 'X-Client'],
+  credentials: true,
   exposeHeaders: ['X-Request-ID'],
   allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   maxAge: 600,

@@ -1,10 +1,13 @@
 export interface D1PreparedStatementBinding {
+  bind(...values: unknown[]): D1PreparedStatementBinding
   first<T = unknown>(columnName?: string): Promise<T | null>
-  run(): Promise<{ success: boolean; meta?: Record<string, unknown> }>
+  all<T = unknown>(): Promise<{ success: boolean; results: T[]; meta?: Record<string, unknown> }>
+  run(): Promise<{ success: boolean; meta?: { changes?: number; [key: string]: unknown } }>
 }
 
 export interface D1DatabaseBinding {
   prepare(query: string): D1PreparedStatementBinding
+  batch(statements: D1PreparedStatementBinding[]): Promise<{ success: boolean; results?: unknown[]; meta?: { changes?: number; [key: string]: unknown } }[]>
 }
 
 export interface R2BucketBinding {
@@ -19,6 +22,18 @@ export interface EnvBindings {
   CORS_ALLOWED_ORIGINS?: string
   AUTH_SECRET?: string
   TURNSTILE_SECRET?: string
+  APP_ORIGIN?: string
+  AUTH_SESSION_DAYS?: string
+  AUTH_REMEMBER_DAYS?: string
+  AUTH_ADMIN_HOURS?: string
+  AUTH_ADMIN_IDLE_MINUTES?: string
+  AUTH_RECENT_MINUTES?: string
+  AUTH_ACTIVATION_HOURS?: string
+  AUTH_RESET_MINUTES?: string
+  AUTH_RATE_LIMIT?: string
+  AUTH_RATE_WINDOW_SECONDS?: string
+  PASSWORD_ITERATIONS?: string
+  AUTH_WORKER_PASSWORD_PRODUCTION_APPROVED?: string
 }
 
 export interface RuntimeConfig {
@@ -41,4 +56,9 @@ export interface ApiEnv {
 export interface AuthState {
   subjectId: string
   roles: string[]
+  user: import('../../../../packages/shared/src/auth').AuthUser
+  sessionId: string
+  authenticatedAt: string
+  csrfToken: string
+  authVersion: number
 }

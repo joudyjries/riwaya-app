@@ -1,0 +1,5 @@
+import i18n from '@/i18n'
+const ar = { saved: 'حُفظ ردّك محلياً في هذا المتصفح، ويظهر في لوحة المناسبة ضمن الوضع التجريبي.', savedMemory: 'تم التحديث مؤقتاً في هذا التبويب. التخزين المحلي غير متاح؛ لن يبقى الرد بعد إغلاقه.', edit: 'تعديل إجابتي', saveError: 'تعذّر حفظ البيانات. راجع الاسم وعدد المرافقين وحاول مرة أخرى.', messageSaved: 'حُفظت رسالتك محلياً. الرسائل الخاصة تبقى لصاحب المناسبة فقط.', copyError: 'تعذّر النسخ أو المشاركة. حاول مرة أخرى.', image: 'عرض الصورة' }
+const en = { saved: 'Your response is saved locally in this browser and appears in the occasion dashboard in demo mode.', savedMemory: 'Updated for this tab only. Local storage is unavailable, so the response will not survive closing it.', edit: 'Edit my response', saveError: 'Could not save. Check the name and companion count, then try again.', messageSaved: 'Your message is saved locally. Private messages remain for the occasion owner only.', copyError: 'Could not copy or share. Please try again.', image: 'Open image' }
+i18n.addResourceBundle('ar', 'invitationInteractions', ar, true, true)
+i18n.addResourceBundle('en', 'invitationInteractions', en, true, true)

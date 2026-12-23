@@ -2,8 +2,9 @@ import { getTemplateConfiguration } from '@/features/invitations/template-adapte
 import { creationTemplateCatalog } from '@/features/invitations/creation-templates'
 import { createId } from '@/lib/id'
 import { useInvitationRuntimeStore } from '@/stores/invitation-runtime.store'
-import { invitationApiErrorSchema, invitationCheckInSchema, invitationGuestbookRequestSchema, invitationGuestbookMessageSchema, invitationRsvpRequestSchema, invitationVisitRequestSchema, type InvitationAccessMode, type InvitationApiError, type InvitationCheckInRequest, type InvitationEvent, type InvitationGuestbookMessage, type InvitationGuestbookRequest, type InvitationGuestView, type InvitationRenderData, type InvitationRsvpRequest, type InvitationVisitRequest } from '@/types/invitation-engine'
-import type { GuestRecord } from '@/types/admin'
+import { useInvitationDataStore } from '@/stores/invitation-data.store'
+import { invitationApiErrorSchema, invitationCheckInSchema, invitationGuestbookRequestSchema, invitationRsvpRequestSchema, invitationVisitRequestSchema, type InvitationAccessMode, type InvitationApiError, type InvitationCheckInRequest, type InvitationEvent, type InvitationGuestbookMessage, type InvitationGuestbookRequest, type InvitationGuestView, type InvitationRenderData, type InvitationRsvpRequest, type InvitationVisitRequest } from '@/types/invitation-engine'
+import { rememberedGuestToken, submitUnifiedRsvp, submitUnifiedGuestbook, trackInvitationEvent } from '@/services/mock-interactions.service'
 
 export type InvitationResolution =
   | { kind: 'ready'; data: InvitationRenderData }
@@ -54,7 +55,7 @@ function apiError(code: InvitationApiError['code'], message: string, status: num
 }
 
 function getSeed(slug: string) {
-  return useInvitationRuntimeStore.getState().invitations.find((item) => item.slug === slug)
+  return Object.values(useInvitationDataStore.getState().data.invitations).find((item) => item.slug === slug || item.aliases?.includes(slug))
 }
 
 function getTemplate(templateId: string) {
@@ -92,8 +93,8 @@ function toGuestView(guest: ReturnType<typeof getGuest>): InvitationGuestView | 
   }
 }
 
-function getVisibleGuestbook(invitationId: string, guestId?: string) {
-  return useInvitationRuntimeStore.getState().guestbook.filter((message) => message.invitationId === invitationId && message.isApproved && message.isVisible && (!message.isPrivate || message.guestId === guestId))
+function getVisibleGuestbook(invitationId: string) {
+  return useInvitationRuntimeStore.getState().guestbook.filter((message) => message.invitationId === invitationId && message.isApproved && message.isVisible && !message.isPrivate)
 }
 
 function buildRenderData(seed: NonNullable<ReturnType<typeof getSeed>>, mode: InvitationAccessMode, guest?: InvitationGuestView): InvitationRenderData | null {
@@ -116,11 +117,11 @@ function buildRenderData(seed: NonNullable<ReturnType<typeof getSeed>>, mode: In
     media: seed.media,
     visual: defaultVisual,
     guest,
-    guestbook: getVisibleGuestbook(seed.id, guest?.id),
+    guestbook: getVisibleGuestbook(seed.id),
     isPasswordProtected: seed.isPasswordProtected,
     guestbookRequiresApproval: seed.guestbookRequiresApproval,
     allowGuestbook: seed.allowGuestbook,
-    maxCompanions: seed.maxCompanions,
+    maxCompanions: guest ? Math.min(seed.maxCompanions, guest.plusOneAllowed) : seed.maxCompanions,
     expiresAt: seed.expiresAt,
     memoryMessage: seed.memoryMessage,
     viewCount: seed.viewCount,
@@ -137,7 +138,8 @@ export async function resolveInvitation(slug: string, options: { mode?: Invitati
   if (!seed) return { kind: 'not_found', message: 'invitation.access.notFound' }
   if (mode === 'preview' && options.previewKey !== 'riwaya-demo-preview') return { kind: 'preview_protected', message: 'invitation.access.previewProtected' }
   const lifecycle = resolveLifecycle(seed) ?? seed.lifecycleStatus
-  const guest = mode === 'personal' ? getGuest(seed.id, options.token) : undefined
+  if (mode === 'personal' && !seed.enabledFeatures.includes('personalized_links')) return { kind: 'invalid_token', message: 'invitation.access.invalidToken' }
+  const guest = mode === 'personal' ? getGuest(seed.id, options.token) : mode === 'public' ? getGuest(seed.id, rememberedGuestToken(seed.id)) : undefined
   if (mode === 'personal' && !guest) return { kind: 'invalid_token', message: 'invitation.access.invalidToken' }
   if (mode !== 'preview' && !['published', 'memory_mode'].includes(lifecycle)) return { kind: 'unavailable', status: lifecycle, message: unavailableMessage(lifecycle) }
   if (lifecycle === 'expired') return { kind: 'unavailable', status: lifecycle, message: unavailableMessage(lifecycle) }
@@ -164,110 +166,42 @@ export async function getInvitationMedia(invitationId: string) {
   return seed?.media ?? []
 }
 
-async function syncGuestToSharedStores(seedId: string, guest: InvitationGuestView, congratulations?: string) {
-  const seed = useInvitationRuntimeStore.getState().invitations.find((item) => item.id === seedId)
-  if (!seed) return
-  const adminModule = await import('@/stores/admin.store')
-  const adminInvitation = adminModule.useAdminStore.getState().invitations.find((item) => item.slug === seed.slug)
-  if (adminInvitation) {
-    const state = adminModule.useAdminStore.getState()
-    const existing = state.guests.find((item) => item.invitationId === adminInvitation.id && (item.email === guest.email || item.name === guest.name))
-    const adminGuest: GuestRecord = {
-      id: existing?.id ?? createId('guest'), invitationId: adminInvitation.id, invitationSlug: adminInvitation.slug, name: guest.name, email: guest.email, phone: guest.phone,
-      response: guest.response === 'attending' || guest.response === 'declined' || guest.response === 'maybe' ? guest.response : 'pending', plusOne: guest.companionNames.length > 0, message: guest.message, respondedAt: new Date().toISOString().slice(0, 10), group: existing?.group, personalToken: guest.personalToken, checkedIn: guest.checkedIn, createdAt: existing?.createdAt ?? new Date().toISOString().slice(0, 10),
-    }
-    if (existing) state.updateGuest(existing.id, adminGuest)
-    else state.addGuest(adminGuest)
-    const updatedGuests = adminModule.useAdminStore.getState().guests
-    adminModule.useAdminStore.getState().updateInvitation(adminInvitation.id, { rsvpCount: updatedGuests.filter((item) => item.invitationId === adminInvitation.id && item.response === 'attending').length, updatedAt: new Date().toISOString().slice(0, 10) })
-  }
-  if (congratulations?.trim()) {
-    const customerModule = await import('@/stores/customer.store')
-    if (seed.ownerCustomerId === customerModule.useCustomerStore.getState().customerId) {
-      const current = customerModule.useCustomerStore.getState().guestbook
-      if (!current.some((item) => item.guestName === guest.name && item.message === congratulations.trim())) {
-        customerModule.useCustomerStore.getState().addGuestbookMessage({ id: createId('guestbook'), invitationId: seed.id, guestName: guest.name, message: congratulations.trim(), isVisible: !seed.guestbookRequiresApproval, isFavorite: false, isArchived: false, createdAt: new Date().toISOString() })
-      }
-    }
-  }
-}
-
 export async function submitInvitationRsvp(input: InvitationRsvpRequest): Promise<InvitationRsvpResult> {
   const parsed = invitationRsvpRequestSchema.safeParse(input)
   if (!parsed.success) throw apiError('VALIDATION_ERROR', 'invitation.rsvp.validationError', 422)
-  const request = parsed.data
-  const seed = useInvitationRuntimeStore.getState().invitations.find((item) => item.id === request.invitationId)
-  if (!seed) throw apiError('NOT_FOUND', 'invitation.access.notFound', 404)
-  const lifecycle = resolveLifecycle(seed)
-  if (!lifecycle || !['published', 'memory_mode'].includes(lifecycle) || lifecycle === 'memory_mode') throw apiError('UNAVAILABLE', 'invitation.rsvp.unavailable', 409)
-  const tokenGuest = getGuest(seed.id, request.guestToken)
-  if (request.guestToken && !tokenGuest) throw apiError('INVALID_TOKEN', 'invitation.access.invalidToken', 401)
-  if (request.companionCount > seed.maxCompanions) throw apiError('VALIDATION_ERROR', 'invitation.rsvp.companionsLimit', 422)
-  const current = tokenGuest
-  const guest: InvitationGuestView = {
-    id: current?.id ?? createId('guest'), name: request.guestName, email: current?.email ?? '', phone: current?.phone ?? '', response: request.response, plusOneAllowed: current?.plusOneAllowed ?? seed.maxCompanions, companionNames: request.companionNames.slice(0, request.companionCount), personalToken: current?.personalToken ?? `rwy_${createId('token')}`, message: request.note, checkedIn: current?.checkedIn ?? false,
-  }
-  useInvitationRuntimeStore.getState().upsertGuest({ ...guest, invitationId: seed.id })
-  await syncGuestToSharedStores(seed.id, guest, request.congratulations)
-  return { guest, updated: Boolean(current) }
-}
-
-function containsUnsafeContent(value: string) {
-  return /<script|javascript:|onerror\s*=|onload\s*=/i.test(value)
+  const result = await submitUnifiedRsvp(parsed.data)
+  const guest = useInvitationRuntimeStore.getState().guests.find((item) => item.id === result.guest.id)
+  return { guest: toGuestView(guest)!, updated: result.updated }
 }
 
 export async function submitInvitationGuestbook(input: InvitationGuestbookRequest): Promise<InvitationGuestbookResult> {
   const parsed = invitationGuestbookRequestSchema.safeParse(input)
-  if (!parsed.success || containsUnsafeContent(input.message)) throw apiError('VALIDATION_ERROR', 'invitation.guestbook.validationError', 422)
-  const request = parsed.data
-  const seed = useInvitationRuntimeStore.getState().invitations.find((item) => item.id === request.invitationId)
-  if (!seed) throw apiError('NOT_FOUND', 'invitation.access.notFound', 404)
-  if (!seed.allowGuestbook || ['expired', 'archived'].includes(resolveLifecycle(seed) ?? seed.lifecycleStatus)) throw apiError('UNAVAILABLE', 'invitation.guestbook.unavailable', 409)
-  const guest = getGuest(seed.id, request.guestToken)
-  if (request.guestToken && !guest) throw apiError('INVALID_TOKEN', 'invitation.access.invalidToken', 401)
-  const message = invitationGuestbookMessageSchema.parse({ id: createId('message'), invitationId: seed.id, guestId: guest?.id, guestName: request.guestName, message: request.message, isPrivate: request.isPrivate, isVisible: !seed.guestbookRequiresApproval && !request.isPrivate, isApproved: !seed.guestbookRequiresApproval, createdAt: new Date().toISOString() })
-  useInvitationRuntimeStore.getState().addGuestbookMessage(message)
-  if (seed.ownerCustomerId === 'customer-01') {
-    const customerModule = await import('@/stores/customer.store')
-    customerModule.useCustomerStore.getState().addGuestbookMessage({ id: message.id, invitationId: seed.id, guestName: message.guestName, message: message.message, isVisible: message.isVisible, isFavorite: false, isArchived: false, createdAt: message.createdAt })
-  }
-  return { message, moderationRequired: seed.guestbookRequiresApproval }
+  if (!parsed.success) throw apiError('VALIDATION_ERROR', 'invitation.guestbook.validationError', 422)
+  const result = await submitUnifiedGuestbook(parsed.data)
+  return { message: result.message, moderationRequired: result.moderationRequired }
 }
 
 export async function checkInInvitationGuest(input: InvitationCheckInRequest): Promise<InvitationCheckInResult> {
   const parsed = invitationCheckInSchema.safeParse(input)
   if (!parsed.success) throw apiError('VALIDATION_ERROR', 'invitation.checkIn.invalidRequest', 422)
   const request = parsed.data
-  const seed = useInvitationRuntimeStore.getState().invitations.find((item) => item.id === request.invitationId)
-  if (!seed) throw apiError('NOT_FOUND', 'invitation.access.notFound', 404)
   const runtime = useInvitationRuntimeStore.getState()
-  const guest = request.personalToken ? runtime.guests.find((item) => item.invitationId === seed.id && item.personalToken === request.personalToken) : request.guestId ? runtime.guests.find((item) => item.invitationId === seed.id && item.id === request.guestId) : runtime.guests.find((item) => item.invitationId === seed.id && item.name.toLowerCase() === request.manualName?.toLowerCase())
-  if (!guest) throw apiError('INVALID_TOKEN', 'invitation.checkIn.guestNotFound', 404)
-  if (guest.checkedIn || runtime.checkIns.some((item) => item.guestId === guest.id)) return { guest: toGuestView(guest)!, checkedInAt: runtime.checkIns.find((item) => item.guestId === guest.id)?.checkedInAt ?? '', alreadyCheckedIn: true }
+  const matches = runtime.guests.filter((item) => item.invitationId === request.invitationId && (request.personalToken ? item.personalToken === request.personalToken : request.guestId ? item.id === request.guestId : item.name.toLowerCase() === request.manualName?.trim().toLowerCase()))
+  if (matches.length !== 1) throw apiError('INVALID_TOKEN', 'invitation.checkIn.guestNotFound', 404)
+  const guest = matches[0]
+  if (guest.response !== 'attending') throw apiError('VALIDATION_ERROR', 'invitation.checkIn.invalidRequest', 409)
+  const previous = runtime.checkIns.find((item) => item.guestId === guest.id && item.invitationId === request.invitationId)
+  if (previous) return { guest, checkedInAt: previous.checkedInAt, alreadyCheckedIn: true }
   const checkedInAt = new Date().toISOString()
-  runtime.addCheckIn({ id: createId('checkin'), invitationId: seed.id, guestId: guest.id, checkedInAt })
-  await syncGuestToSharedStores(seed.id, { ...toGuestView(guest)!, checkedIn: true })
-  return { guest: { ...toGuestView(guest)!, checkedIn: true }, checkedInAt, alreadyCheckedIn: false }
+  runtime.addCheckIn({ id: createId('checkin'), invitationId: guest.invitationId, guestId: guest.id, checkedInAt })
+  return { guest: { ...guest, checkedIn: true }, checkedInAt, alreadyCheckedIn: false }
 }
 
-export async function recordInvitationVisit(input: InvitationVisitRequest) {
+export async function recordInvitationVisit(input: InvitationVisitRequest & { mode?: 'public' | 'personal' | 'preview'; guestId?: string }) {
   const parsed = invitationVisitRequestSchema.safeParse(input)
   if (!parsed.success) return false
-  const request = parsed.data
-  const key = `riwaya:visit:${request.invitationId}:${request.visitorKey ?? 'anonymous'}`
-  if (typeof window !== 'undefined') {
-    try {
-      const previous = Number(window.localStorage.getItem(key) ?? 0)
-      if (previous && Date.now() - previous < 60 * 60 * 1000) return false
-      window.localStorage.setItem(key, String(Date.now()))
-    } catch {
-      // Local storage is an optional privacy-friendly de-duplication aid.
-    }
-  }
-  useInvitationRuntimeStore.getState().addVisit({ invitationId: request.invitationId, visitorKey: request.visitorKey, visitedAt: new Date().toISOString() })
-  return true
+  return trackInvitationEvent(parsed.data.invitationId, 'invitation_viewed', { once: true, mode: input.mode, guestId: input.guestId })
 }
-
 export function getInvitationById(id: string) {
   return useInvitationRuntimeStore.getState().invitations.find((item) => item.id === id)
 }

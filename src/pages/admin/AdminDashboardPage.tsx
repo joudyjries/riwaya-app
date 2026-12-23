@@ -1,5 +1,6 @@
+import { formatMoney as formatSiteMoney } from '@/config/currency'
 import { useState } from 'react'
-import { Activity, CalendarDays, CircleDollarSign, ClipboardList, CreditCard, Users, UserRoundCheck, WalletCards } from 'lucide-react'
+import { Activity, CalendarDays, Banknote, ClipboardList, CreditCard, Users, UserRoundCheck, WalletCards } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -17,7 +18,7 @@ export default function AdminDashboardPage() {
   const { data } = useQuery({ queryKey: ['admin-dashboard', range], queryFn: () => getAdminDashboard(range as '7d' | '30d' | '90d') })
   const localized = (value: { ar: string; en: string }) => getLocalizedValue(value, i18n.language)
   const dashboard = data
-  const formatMoney = (value: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
+  const formatMoney = (value: number) => formatSiteMoney(value, i18n.language)
 
   if (!dashboard) return <div className="space-y-6"><AdminPageHeader titleKey="admin.dashboard" descriptionKey="admin.dashboardDescription" /><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <div className="skeleton h-32 rounded-card" key={index} />)}</div></div>
 
@@ -30,7 +31,7 @@ export default function AdminDashboardPage() {
         <AdminStatCard label={t('admin.metrics.activeOrders')} value={dashboard.stats.activeOrders} detail={t('admin.metrics.needsFollowUp')} icon={<Activity size={19} />} />
         <AdminStatCard label={t('admin.metrics.activeInvitations')} value={dashboard.stats.activeInvitations} detail={t('admin.metrics.publishedOrScheduled')} icon={<CalendarDays size={19} />} tone="success" />
         <AdminStatCard label={t('admin.metrics.pendingApproval')} value={dashboard.stats.pendingApproval} detail={t('admin.metrics.reviewQueue')} icon={<UserRoundCheck size={19} />} tone="gold" />
-        <AdminStatCard label={t('admin.metrics.revenue')} value={formatMoney(dashboard.stats.revenue)} detail={t('admin.metrics.mockRevenue')} icon={<CircleDollarSign size={19} />} tone="success" />
+        <AdminStatCard label={t('admin.metrics.revenue')} value={formatMoney(dashboard.stats.revenue)} detail={t('admin.metrics.mockRevenue')} icon={<Banknote size={19} />} tone="success" />
         <AdminStatCard label={t('admin.metrics.due')} value={formatMoney(dashboard.stats.due)} detail={t('admin.metrics.outstanding')} icon={<WalletCards size={19} />} tone="gold" />
         <AdminStatCard label={t('admin.metrics.rsvp')} value={dashboard.stats.rsvpConfirmed} detail={t('admin.metrics.confirmedResponses')} icon={<CreditCard size={19} />} />
       </section>
@@ -43,7 +44,7 @@ export default function AdminDashboardPage() {
         <Card><CardContent><AdminSectionTitle title={t('admin.upcomingEvents')} /><div className="space-y-3">{dashboard.upcomingEvents.map((event) => <div className="flex items-center justify-between gap-3 rounded-card border border-line bg-ivory/50 p-4" key={event.id}><div><p className="font-bold text-brand-dark">{event.title}</p><p className="mt-1 text-xs text-brand-primary/55">{event.date}</p></div><Button variant="ghost" size="sm" onClick={() => window.location.assign('/admin/invitations')}>{t('admin.view')}</Button></div>)}</div></CardContent></Card>
       </section>
       <section className="mt-5 grid gap-5 xl:grid-cols-[1.35fr_1fr]">
-        <Card><CardContent><AdminSectionTitle title={t('admin.recentOrders')} /><AdminTable headers={[t('admin.order'), t('admin.customer'), t('admin.status'), t('admin.total')]}>{dashboard.recentOrders.map((order) => <tr key={order.id}><AdminTableCell><span className="font-bold">#{order.id.replace('order-', '')}</span><span className="mt-1 block text-xs text-brand-primary/45">{order.createdAt}</span></AdminTableCell><AdminTableCell>{order.customerName}</AdminTableCell><AdminTableCell><AdminStatusBadge status={order.status} /></AdminTableCell><AdminTableCell>{order.total} {order.currency}</AdminTableCell></tr>)}</AdminTable></CardContent></Card>
+        <Card><CardContent><AdminSectionTitle title={t('admin.recentOrders')} /><AdminTable headers={[t('admin.order'), t('admin.customer'), t('admin.status'), t('admin.total')]}>{dashboard.recentOrders.map((order) => <tr key={order.id}><AdminTableCell><span className="font-bold">#{order.id.replace('order-', '')}</span><span className="mt-1 block text-xs text-brand-primary/45">{order.createdAt}</span></AdminTableCell><AdminTableCell>{order.customerName}</AdminTableCell><AdminTableCell><AdminStatusBadge status={order.status} /></AdminTableCell><AdminTableCell>{formatSiteMoney(order.total, i18n.language)}</AdminTableCell></tr>)}</AdminTable></CardContent></Card>
         <Card><CardContent><AdminSectionTitle title={t('admin.recentActivity')} /><div className="space-y-4">{dashboard.recentActivity.map((item) => <div className="flex gap-3" key={item.id}><span className="mt-1 size-2 shrink-0 rounded-full bg-brand-gold" /><div><p className="text-sm font-bold text-brand-dark">{localized(item.title)}</p><p className="mt-1 text-xs leading-5 text-brand-primary/55">{localized(item.description)}</p><p className="mt-1 text-[0.65rem] text-brand-primary/40">{item.createdAt.replace('T', ' ').replace('Z', '')}</p></div></div>)}</div></CardContent></Card>
       </section>
     </div>

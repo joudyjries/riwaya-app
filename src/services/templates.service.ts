@@ -1,3 +1,4 @@
+import { templatePriceBands } from '@/features/templates/price-bands'
 import { getAdminTemplatesSnapshot } from '@/stores/admin.store'
 import type { InvitationTemplate, TemplateCategory, TemplateStatus, TemplateStyle } from '@/types/template'
 
@@ -29,7 +30,7 @@ function matchesPrice(template: InvitationTemplate, filter: TemplatePriceFilter)
   if (filter === 'any') return true
   if (filter === 'custom') return template.price === undefined
   if (template.price === undefined) return false
-  return filter === 'under_200' ? template.price < 200 : template.price >= 200 && template.price <= 500
+  return filter === 'under_200' ? template.price < templatePriceBands.budget : template.price >= templatePriceBands.budget && template.price <= templatePriceBands.standard
 }
 
 export async function getTemplates(query: TemplateQuery = {}): Promise<PaginatedTemplates> {

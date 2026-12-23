@@ -1,3 +1,4 @@
+import { formatMoney } from '@/config/currency'
 import { useState } from 'react'
 import { ArrowUpLeft, Check, Clock3, ExternalLink, Heart, Languages, Share2, Star } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
@@ -117,7 +118,7 @@ export default function TemplateDetailPage() {
               <div className="mt-10 grid gap-4 border-y border-divider py-6 sm:grid-cols-2">
                 <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-champagne/25 text-content"><Clock3 aria-hidden="true" size={17} /></span><div><p className="text-xs font-bold text-muted">{t('templates.deliveryTime')}</p><p className="mt-1 text-sm font-bold text-heading">{deliveryLabel}</p></div></div>
                 <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-champagne/25 text-content"><Languages aria-hidden="true" size={17} /></span><div><p className="text-xs font-bold text-muted">{t('templates.supportedLanguages')}</p><p className="mt-1 text-sm font-bold text-heading">{template.supportedLanguages.map((language) => t(language === 'ar' ? 'common.arabic' : 'common.english')).join(' / ')}</p></div></div>
-                <div className="flex items-start gap-3 sm:col-span-2"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-champagne/25 text-content"><Heart aria-hidden="true" size={17} /></span><div><p className="text-xs font-bold text-muted">{t('templates.price')}</p><p className="mt-1 font-display text-3xl text-heading">{template.price !== undefined ? `${template.price} ${template.currency ?? ''}` : t('templates.customPrice')}</p></div></div>
+                <div className="flex items-start gap-3 sm:col-span-2"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-champagne/25 text-content"><Heart aria-hidden="true" size={17} /></span><div><p className="text-xs font-bold text-muted">{t('templates.price')}</p><p className="mt-1 font-display text-3xl text-heading">{template.price !== undefined ? formatMoney(template.price, i18n.language) : t('templates.customPrice')}</p></div></div>
               </div>
 
               <div className="mt-9 grid gap-8 sm:grid-cols-2">

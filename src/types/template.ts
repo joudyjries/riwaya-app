@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SITE_CURRENCY } from '@/config/currency'
 
 export const localizedTextSchema = z.object({
   ar: z.string().min(1),
@@ -36,7 +37,7 @@ export const invitationTemplateSchema = z.object({
   demoUrl: z.string().min(1).optional(),
   status: templateStatusSchema,
   price: z.number().nonnegative().optional(),
-  currency: z.string().min(1).optional(),
+  currency: z.literal(SITE_CURRENCY).optional(),
   deliveryTime: templateDeliveryTimeSchema.optional(),
   features: z.string().min(1).array(),
   supportedLanguages: templateLanguageSchema.array().min(1),

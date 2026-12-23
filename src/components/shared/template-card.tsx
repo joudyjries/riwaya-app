@@ -1,3 +1,4 @@
+import { formatMoney } from '@/config/currency'
 import { useState, type MouseEvent } from 'react'
 import { ArrowUpLeft, Check, Share2, Star } from 'lucide-react'
 import { Link } from 'react-router'
@@ -80,7 +81,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
         <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">{description}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-[0.68rem] font-bold text-muted">
           {template.styles.slice(0, 2).map((style) => <span key={style}>{t(`templates.styles.${style}`)}</span>)}
-          {template.price !== undefined && <span className="ms-auto text-content">{template.price} {template.currency}</span>}
+          {template.price !== undefined && <span className="ms-auto text-content">{formatMoney(template.price, i18n.language)}</span>}
         </div>
       </div>
     </article>

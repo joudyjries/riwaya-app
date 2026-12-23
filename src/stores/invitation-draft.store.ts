@@ -1,9 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { CURRENCY_STORAGE_VERSION } from '@/config/currency'
+import { migrateInvitationDraftCurrencyState } from '@/lib/currency-migration'
 
 import { invitationDraftSchema, type InvitationDraft } from '@/types/invitation'
 
 interface InvitationDraftState {
+  currencyVersion: typeof CURRENCY_STORAGE_VERSION
   drafts: InvitationDraft[]
   saveDraft: (draft: InvitationDraft) => void
   deleteDraft: (draftId: string) => void
@@ -12,6 +15,7 @@ interface InvitationDraftState {
 export const useInvitationDraftStore = create<InvitationDraftState>()(
   persist(
     (set) => ({
+      currencyVersion: CURRENCY_STORAGE_VERSION,
       drafts: [],
       saveDraft: (draft) => {
         const validDraft = invitationDraftSchema.parse(draft)
@@ -21,6 +25,6 @@ export const useInvitationDraftStore = create<InvitationDraftState>()(
       },
       deleteDraft: (draftId) => set((state) => ({ drafts: state.drafts.filter((draft) => draft.id !== draftId) })),
     }),
-    { name: 'riwaya-invitation-drafts' },
+    { name: 'riwaya-invitation-drafts', version: 1, migrate: (state) => migrateInvitationDraftCurrencyState(state) as InvitationDraftState },
   ),
 )

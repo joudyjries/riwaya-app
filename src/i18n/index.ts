@@ -6,7 +6,8 @@ import en from './locales/en'
 
 export const languageStorageKey = 'riwaya-language'
 
-const storedLanguage = typeof window !== 'undefined' ? window.localStorage.getItem(languageStorageKey) : null
+let storedLanguage: string | null = null
+try { if (typeof window !== 'undefined') storedLanguage = window.localStorage.getItem(languageStorageKey) } catch { /* Language remains usable when browser storage is blocked. */ }
 const initialLanguage = storedLanguage === 'en' ? 'en' : 'ar'
 
 void i18n.use(initReactI18next).init({

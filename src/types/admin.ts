@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SITE_CURRENCY } from '@/config/currency'
 
 import { localizedTextSchema, templateCategoryIdSchema, templateColorSchema, templateStatusSchema, templateStyleSchema, type InvitationTemplate, type LocalizedText } from '@/types/template'
 import { invitationFeatureSchema, invitationStatusSchema, packageSchema, type InvitationPackage } from '@/types/invitation'
@@ -24,7 +25,7 @@ export const customerSchema = z.object({
   invitationsCount: z.number().int().nonnegative(),
   ordersCount: z.number().int().nonnegative(),
   totalSpend: z.number().nonnegative(),
-  currency: z.string().min(1),
+  currency: z.literal(SITE_CURRENCY),
   lastActivityAt: dateSchema,
   createdAt: dateSchema,
   adminNotes: z.string(),
@@ -39,7 +40,7 @@ export const adminOrderSchema = z.object({
   invitationId: z.string().min(1),
   status: adminOrderStatusSchema,
   paymentStatus: adminPaymentStatusSchema,
-  currency: z.string().min(1),
+  currency: z.literal(SITE_CURRENCY),
   subtotal: z.number().nonnegative(),
   addOnsTotal: z.number().nonnegative(),
   total: z.number().nonnegative(),
@@ -95,7 +96,7 @@ export const adminPaymentSchema = z.object({
   customerId: z.string().min(1),
   customerName: z.string().min(1),
   amount: z.number().positive(),
-  currency: z.enum(['SYP', 'USD', 'SAR']),
+  currency: z.literal(SITE_CURRENCY),
   method: adminPaymentMethodSchema,
   status: adminPaymentStatusSchema,
   receiptUrl: z.string().optional(),
@@ -130,7 +131,7 @@ export const adminCategorySchema = z.object({
 
 export const adminPackageSchema = packageSchema.extend({
   slug: z.string().min(1),
-  currency: z.enum(['SYP', 'USD', 'SAR']),
+  currency: z.literal(SITE_CURRENCY),
   includedFeatures: invitationFeatureSchema.array(),
   addOnPrices: z.record(z.string(), z.number().nonnegative()),
   hostingMonths: z.number().int().nonnegative(),
@@ -183,7 +184,7 @@ export const adminDashboardSchema = z.object({
 export const adminSettingsSchema = z.object({
   projectName: z.string().min(1),
   projectNameAr: z.string().min(1),
-  defaultCurrency: z.enum(['SYP', 'USD', 'SAR']),
+  defaultCurrency: z.literal(SITE_CURRENCY),
   enabledLanguages: z.enum(['ar', 'en']).array().min(1),
   defaultHostingMonths: z.number().int().positive(),
   notificationChannels: adminNotificationChannelSchema.array(),
@@ -252,7 +253,7 @@ export interface AdminTemplateFormValues {
   slug: string
   status: z.infer<typeof templateStatusSchema>
   price: string
-  currency: string
+  currency: typeof SITE_CURRENCY
   deliveryValue: string
   deliveryUnit: 'days' | 'weeks'
   isFeatured: boolean

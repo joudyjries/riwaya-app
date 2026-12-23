@@ -30,7 +30,7 @@ The copied `.dev.vars` file is local-only and is ignored by Git. Replace placeho
 
 ## Development commands
 
-Run the frontend on port `5173`:
+Run the frontend on port `5160`:
 
 ```powershell
 npm run dev:web

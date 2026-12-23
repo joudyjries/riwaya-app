@@ -1,3 +1,4 @@
+import { convertLegacyMoney } from '@/config/currency'
 import type { MarketingContent } from '@/types/marketing'
 
 export const marketingContent: MarketingContent = {
@@ -35,7 +36,7 @@ export const marketingContent: MarketingContent = {
       id: 'beginning',
       titleKey: 'pricing.freeTitle',
       descriptionKey: 'pricing.freeDescription',
-      price: '0',
+      price: String(convertLegacyMoney(0, 'SAR')),
       currencyKey: 'pricing.currency',
       cadenceKey: 'pricing.perInvitation',
       featureKeys: ['pricing.featureTemplates', 'pricing.featureCustomization'],
@@ -46,7 +47,7 @@ export const marketingContent: MarketingContent = {
       id: 'full-chapter',
       titleKey: 'pricing.standardTitle',
       descriptionKey: 'pricing.standardDescription',
-      price: '149',
+      price: String(convertLegacyMoney(149, 'SAR')),
       currencyKey: 'pricing.currency',
       cadenceKey: 'pricing.perInvitation',
       featureKeys: ['pricing.featureTemplates', 'pricing.featureCustomization', 'pricing.featureRsvp', 'pricing.featureAnalytics'],

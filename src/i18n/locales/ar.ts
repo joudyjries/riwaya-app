@@ -1,3 +1,5 @@
+import { formatMoney, formatMoneyAmount, getCurrencyLabel } from '@/config/currency'
+import { templatePriceBands } from '@/features/templates/price-bands'
 const ar = {
   brand: {
     name: 'رِواية',
@@ -257,8 +259,8 @@ const ar = {
       allStyles: 'كل الأنماط',
       allStatuses: 'كل الحالات',
       anyPrice: 'كل الأسعار',
-      under200: 'أقل من 200 ر.س',
-      between200500: 'من 200 إلى 500 ر.س',
+      under200: `أقل من ${formatMoney(templatePriceBands.budget, 'ar')}`,
+      between200500: `من ${formatMoneyAmount(templatePriceBands.budget, 'ar')} إلى ${formatMoney(templatePriceBands.standard, 'ar')}`,
       customPrice: 'تسعير مخصص',
       newest: 'الأحدث',
       priceLow: 'السعر: الأقل أولاً',
@@ -453,7 +455,7 @@ const ar = {
     moveSectionUp: 'تحريك القسم إلى الأعلى',
     moveSectionDown: 'تحريك القسم إلى الأسفل',
     featuresTitle: 'اختر ما يجعل الدعوة تفاعلية.',
-    featuresDescription: 'تظهر هنا المميزات التي يدعمها القالب والباقة المختارة فقط.',
+    featuresDescription: 'كل المميزات متاحة للاختيار. أضف ما يناسب دعوتك، وتُحتسب الإضافات بحسب الباقة.',
     features: {
       rsvp: 'تأكيد الحضور', guestbook: 'دفتر تهنئة', countdown: 'عدّ تنازلي', photoGallery: 'معرض صور', musicPlayer: 'مشغل موسيقى', eventTimeline: 'برنامج المناسبة', locationMap: 'خريطة الموقع', addToCalendar: 'إضافة إلى التقويم', personalizedLinks: 'روابط مدعوين مخصصة', qrCheckin: 'تسجيل دخول عبر QR', passwordProtection: 'حماية بكلمة مرور', memoryMode: 'وضع الذكريات',
     },
@@ -495,7 +497,7 @@ const ar = {
     description: 'ابدأ ببساطة، وتوسع عندما تحتاج — كل باقة مصممة لتمنحك قيمة حقيقية.',
     popular: 'الأكثر اختياراً',
     perInvitation: 'للدعوة الواحدة',
-    currency: 'ر.س',
+    currency: getCurrencyLabel('ar'),
     customCadence: 'تسعير مخصص',
     freeTitle: 'البداية',
     freeDescription: 'لتجربة رِواية واكتشاف الأسلوب المناسب.',

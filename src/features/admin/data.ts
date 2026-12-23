@@ -1,3 +1,4 @@
+import { SITE_CURRENCY, convertLegacyMoney, convertLegacyPriceList } from '@/config/currency'
 import { templateCatalog, templateCategories, templateColors, templateStyles } from '@/features/templates/data'
 import { marketingContent } from '@/features/marketing/data'
 import type { MarketingContent } from '@/types/marketing'
@@ -6,17 +7,17 @@ import { adminActivitySchema, adminCategorySchema, adminCouponSchema, adminDashb
 const localized = (ar: string, en: string) => ({ ar, en })
 
 export const adminCustomers: Customer[] = [
-  { id: 'customer-01', name: localized('ليان العبدالله', 'Layan Alabdullah'), email: 'layan@example.com', phone: '+963 944 100 201', accountStatus: 'active', invitationsCount: 2, ordersCount: 2, totalSpend: 348, currency: 'USD', lastActivityAt: '2026-12-18', createdAt: '2026-10-12', adminNotes: 'Prefers Arabic-first communication.' },
-  { id: 'customer-02', name: localized('آدم منصور', 'Adam Mansour'), email: 'adam@example.com', phone: '+963 944 100 202', accountStatus: 'active', invitationsCount: 1, ordersCount: 1, totalSpend: 129, currency: 'USD', lastActivityAt: '2026-12-17', createdAt: '2026-11-03', adminNotes: '' },
-  { id: 'customer-03', name: localized('سارة ناصر', 'Sarah Nasser'), email: 'sarah@example.com', phone: '+963 944 100 203', accountStatus: 'invited', invitationsCount: 0, ordersCount: 0, totalSpend: 0, currency: 'USD', lastActivityAt: '2026-12-15', createdAt: '2026-12-15', adminNotes: 'Waiting for first brief.' },
-  { id: 'customer-04', name: localized('شركة مدار', 'Madar Studio'), email: 'hello@madar.example', phone: '+963 944 100 204', accountStatus: 'active', invitationsCount: 3, ordersCount: 4, totalSpend: 890, currency: 'USD', lastActivityAt: '2026-12-11', createdAt: '2026-09-04', adminNotes: 'Business customer.' },
+  { id: 'customer-01', name: localized('ليان العبدالله', 'Layan Alabdullah'), email: 'layan@example.com', phone: '+963 944 100 201', accountStatus: 'active', invitationsCount: 2, ordersCount: 2, totalSpend: convertLegacyMoney(348, 'USD'), currency: SITE_CURRENCY, lastActivityAt: '2026-12-18', createdAt: '2026-10-12', adminNotes: 'Prefers Arabic-first communication.' },
+  { id: 'customer-02', name: localized('آدم منصور', 'Adam Mansour'), email: 'adam@example.com', phone: '+963 944 100 202', accountStatus: 'active', invitationsCount: 1, ordersCount: 1, totalSpend: convertLegacyMoney(129, 'USD'), currency: SITE_CURRENCY, lastActivityAt: '2026-12-17', createdAt: '2026-11-03', adminNotes: '' },
+  { id: 'customer-03', name: localized('سارة ناصر', 'Sarah Nasser'), email: 'sarah@example.com', phone: '+963 944 100 203', accountStatus: 'invited', invitationsCount: 0, ordersCount: 0, totalSpend: convertLegacyMoney(0, 'USD'), currency: SITE_CURRENCY, lastActivityAt: '2026-12-15', createdAt: '2026-12-15', adminNotes: 'Waiting for first brief.' },
+  { id: 'customer-04', name: localized('شركة مدار', 'Madar Studio'), email: 'hello@madar.example', phone: '+963 944 100 204', accountStatus: 'active', invitationsCount: 3, ordersCount: 4, totalSpend: convertLegacyMoney(890, 'USD'), currency: SITE_CURRENCY, lastActivityAt: '2026-12-11', createdAt: '2026-09-04', adminNotes: 'Business customer.' },
 ]
 
 export const adminOrders: AdminOrder[] = [
-  { id: 'order-1001', customerId: 'customer-01', customerName: 'Layan Alabdullah', templateId: 'template-01', templateName: localized('نور / زفاف', 'Noor / Wedding'), invitationId: 'invitation-01', status: 'awaiting_approval', paymentStatus: 'partial', currency: 'USD', subtotal: 149, addOnsTotal: 20, total: 169, dueAmount: 69, deliveryDate: '2026-12-22', createdAt: '2026-12-18', adminNotes: 'Waiting for final copy approval.', statusHistory: [{ status: 'pending_review', at: '2026-12-18', note: 'Order received' }, { status: 'awaiting_approval', at: '2026-12-19', note: 'Preview sent' }] },
-  { id: 'order-1002', customerId: 'customer-02', customerName: 'Adam Mansour', templateId: 'template-02', templateName: localized('صفحة / تخرج', 'Safha / Graduation'), invitationId: 'invitation-02', status: 'in_progress', paymentStatus: 'paid', currency: 'USD', subtotal: 129, addOnsTotal: 0, total: 129, dueAmount: 0, deliveryDate: '2026-12-20', createdAt: '2026-12-17', adminNotes: '', statusHistory: [{ status: 'in_progress', at: '2026-12-17', note: 'Build started' }] },
-  { id: 'order-1003', customerId: 'customer-04', customerName: 'Madar Studio', templateId: 'template-14', templateName: localized('أتوليه / افتتاح', 'Atelier / Opening'), invitationId: 'invitation-03', status: 'completed', paymentStatus: 'paid', currency: 'USD', subtotal: 179, addOnsTotal: 35, total: 214, dueAmount: 0, deliveryDate: '2026-12-10', createdAt: '2026-12-05', adminNotes: 'Delivered.', statusHistory: [{ status: 'completed', at: '2026-12-10', note: 'Invitation published' }] },
-  { id: 'order-1004', customerId: 'customer-04', customerName: 'Madar Studio', templateId: 'template-15', templateName: localized('فوروم / مؤتمر', 'Forum / Conference'), invitationId: 'invitation-04', status: 'pending_review', paymentStatus: 'unpaid', currency: 'USD', subtotal: 249, addOnsTotal: 0, total: 249, dueAmount: 249, deliveryDate: '2026-12-28', createdAt: '2026-12-19', adminNotes: '', statusHistory: [{ status: 'pending_review', at: '2026-12-19', note: 'Manual order created' }] },
+  { id: 'order-1001', customerId: 'customer-01', customerName: 'Layan Alabdullah', templateId: 'template-01', templateName: localized('نور / زفاف', 'Noor / Wedding'), invitationId: 'invitation-01', status: 'awaiting_approval', paymentStatus: 'partial', currency: SITE_CURRENCY, subtotal: convertLegacyMoney(149, 'USD'), addOnsTotal: convertLegacyMoney(20, 'USD'), total: convertLegacyMoney(169, 'USD'), dueAmount: convertLegacyMoney(69, 'USD'), deliveryDate: '2026-12-22', createdAt: '2026-12-18', adminNotes: 'Waiting for final copy approval.', statusHistory: [{ status: 'pending_review', at: '2026-12-18', note: 'Order received' }, { status: 'awaiting_approval', at: '2026-12-19', note: 'Preview sent' }] },
+  { id: 'order-1002', customerId: 'customer-02', customerName: 'Adam Mansour', templateId: 'template-02', templateName: localized('صفحة / تخرج', 'Safha / Graduation'), invitationId: 'invitation-02', status: 'in_progress', paymentStatus: 'paid', currency: SITE_CURRENCY, subtotal: convertLegacyMoney(129, 'USD'), addOnsTotal: convertLegacyMoney(0, 'USD'), total: convertLegacyMoney(129, 'USD'), dueAmount: convertLegacyMoney(0, 'USD'), deliveryDate: '2026-12-20', createdAt: '2026-12-17', adminNotes: '', statusHistory: [{ status: 'in_progress', at: '2026-12-17', note: 'Build started' }] },
+  { id: 'order-1003', customerId: 'customer-04', customerName: 'Madar Studio', templateId: 'template-14', templateName: localized('أتوليه / افتتاح', 'Atelier / Opening'), invitationId: 'invitation-03', status: 'completed', paymentStatus: 'paid', currency: SITE_CURRENCY, subtotal: convertLegacyMoney(179, 'USD'), addOnsTotal: convertLegacyMoney(35, 'USD'), total: convertLegacyMoney(214, 'USD'), dueAmount: convertLegacyMoney(0, 'USD'), deliveryDate: '2026-12-10', createdAt: '2026-12-05', adminNotes: 'Delivered.', statusHistory: [{ status: 'completed', at: '2026-12-10', note: 'Invitation published' }] },
+  { id: 'order-1004', customerId: 'customer-04', customerName: 'Madar Studio', templateId: 'template-15', templateName: localized('فوروم / مؤتمر', 'Forum / Conference'), invitationId: 'invitation-04', status: 'pending_review', paymentStatus: 'unpaid', currency: SITE_CURRENCY, subtotal: convertLegacyMoney(249, 'USD'), addOnsTotal: convertLegacyMoney(0, 'USD'), total: convertLegacyMoney(249, 'USD'), dueAmount: convertLegacyMoney(249, 'USD'), deliveryDate: '2026-12-28', createdAt: '2026-12-19', adminNotes: '', statusHistory: [{ status: 'pending_review', at: '2026-12-19', note: 'Manual order created' }] },
 ]
 
 export const adminInvitations: AdminInvitationRecord[] = [
@@ -34,14 +35,14 @@ export const adminGuests: GuestRecord[] = [
 ]
 
 export const adminPayments: AdminPayment[] = [
-  { id: 'payment-01', orderId: 'order-1001', customerId: 'customer-01', customerName: 'Layan Alabdullah', amount: 100, currency: 'USD', method: 'bank_transfer', status: 'partial', paidAt: '2026-12-18', receiptUrl: '/receipts/payment-01.pdf', note: 'Deposit', createdAt: '2026-12-18' },
-  { id: 'payment-02', orderId: 'order-1002', customerId: 'customer-02', customerName: 'Adam Mansour', amount: 129, currency: 'USD', method: 'manual', status: 'paid', paidAt: '2026-12-17', note: 'Manual confirmation', createdAt: '2026-12-17' },
-  { id: 'payment-03', orderId: 'order-1003', customerId: 'customer-04', customerName: 'Madar Studio', amount: 214, currency: 'USD', method: 'cash', status: 'paid', paidAt: '2026-12-06', note: '', createdAt: '2026-12-06' },
+  { id: 'payment-01', orderId: 'order-1001', customerId: 'customer-01', customerName: 'Layan Alabdullah', amount: convertLegacyMoney(100, 'USD'), currency: SITE_CURRENCY, method: 'bank_transfer', status: 'partial', paidAt: '2026-12-18', receiptUrl: '/receipts/payment-01.pdf', note: 'Deposit', createdAt: '2026-12-18' },
+  { id: 'payment-02', orderId: 'order-1002', customerId: 'customer-02', customerName: 'Adam Mansour', amount: convertLegacyMoney(129, 'USD'), currency: SITE_CURRENCY, method: 'manual', status: 'paid', paidAt: '2026-12-17', note: 'Manual confirmation', createdAt: '2026-12-17' },
+  { id: 'payment-03', orderId: 'order-1003', customerId: 'customer-04', customerName: 'Madar Studio', amount: convertLegacyMoney(214, 'USD'), currency: SITE_CURRENCY, method: 'cash', status: 'paid', paidAt: '2026-12-06', note: '', createdAt: '2026-12-06' },
 ]
 
 export const adminCoupons: AdminCoupon[] = [
   { id: 'coupon-01', code: 'WELCOME10', type: 'percentage', value: 10, expiresAt: '2027-02-01', usageLimit: 50, usedCount: 8, packageIds: [], isActive: true },
-  { id: 'coupon-02', code: 'CHAPTER25', type: 'fixed', value: 25, expiresAt: '2027-01-10', usageLimit: 20, usedCount: 3, packageIds: ['full-chapter'], isActive: true },
+  { id: 'coupon-02', code: 'CHAPTER25', type: 'fixed', value: convertLegacyMoney(25, 'USD'), expiresAt: '2027-01-10', usageLimit: 20, usedCount: 3, packageIds: ['full-chapter'], isActive: true },
 ]
 
 export const adminCategories: AdminCategoryRecord[] = [
@@ -51,9 +52,9 @@ export const adminCategories: AdminCategoryRecord[] = [
 ]
 
 export const adminPackages: AdminPackageRecord[] = [
-  { id: 'beginning', slug: 'beginning', name: localized('البداية', 'The beginning'), description: localized('للتجربة الأولى.', 'A simple starting point.'), price: 0, currency: 'USD', includedFeatures: [], highlighted: false, addOnPrices: { rsvp: 10, music_player: 8 }, hostingMonths: 1, guestLimit: 50, editLimit: 1, isFeatured: false, isVisible: true },
-  { id: 'full-chapter', slug: 'full-chapter', name: localized('الفصل الكامل', 'The full chapter'), description: localized('دعوة أنيقة جاهزة للمشاركة.', 'A refined invitation ready to share.'), price: 149, currency: 'USD', includedFeatures: ['rsvp', 'countdown', 'music_player', 'photo_gallery'], highlighted: true, addOnPrices: { guestbook: 12, personalized_links: 18 }, hostingMonths: 12, guestLimit: 300, editLimit: 5, isFeatured: true, isVisible: true },
-  { id: 'bespoke', slug: 'bespoke', name: localized('حكاية خاصة', 'A story of your own'), description: localized('تجربة مصممة حولك.', 'A bespoke experience shaped around you.'), price: 850, currency: 'USD', includedFeatures: ['rsvp', 'guestbook', 'countdown', 'photo_gallery', 'music_player', 'event_timeline', 'location_map'], highlighted: false, addOnPrices: {}, hostingMonths: 12, guestLimit: 1000, editLimit: 10, isFeatured: false, isVisible: true },
+  { id: 'beginning', slug: 'beginning', name: localized('البداية', 'The beginning'), description: localized('للتجربة الأولى.', 'A simple starting point.'), price: convertLegacyMoney(0, 'USD'), currency: SITE_CURRENCY, includedFeatures: [], highlighted: false, addOnPrices: convertLegacyPriceList({ rsvp: 10, music_player: 8 }, 'USD'), hostingMonths: 1, guestLimit: 50, editLimit: 1, isFeatured: false, isVisible: true },
+  { id: 'full-chapter', slug: 'full-chapter', name: localized('الفصل الكامل', 'The full chapter'), description: localized('دعوة أنيقة جاهزة للمشاركة.', 'A refined invitation ready to share.'), price: convertLegacyMoney(149, 'USD'), currency: SITE_CURRENCY, includedFeatures: ['rsvp', 'countdown', 'music_player', 'photo_gallery'], highlighted: true, addOnPrices: convertLegacyPriceList({ guestbook: 12, personalized_links: 18 }, 'USD'), hostingMonths: 12, guestLimit: 300, editLimit: 5, isFeatured: true, isVisible: true },
+  { id: 'bespoke', slug: 'bespoke', name: localized('حكاية خاصة', 'A story of your own'), description: localized('تجربة مصممة حولك.', 'A bespoke experience shaped around you.'), price: convertLegacyMoney(850, 'USD'), currency: SITE_CURRENCY, includedFeatures: ['rsvp', 'guestbook', 'countdown', 'photo_gallery', 'music_player', 'event_timeline', 'location_map'], highlighted: false, addOnPrices: convertLegacyPriceList({}, 'USD'), hostingMonths: 12, guestLimit: 1000, editLimit: 10, isFeatured: false, isVisible: true },
 ]
 
 export const adminMedia: MediaLibraryAsset[] = [
@@ -68,7 +69,7 @@ export const adminActivities: AdminActivity[] = [
   { id: 'activity-03', type: 'payment', title: localized('دفعة مسجلة', 'Payment recorded'), description: localized('تم تسجيل دفعة جزئية للطلب 1001.', 'A partial payment was recorded for order 1001.'), createdAt: '2026-12-18T13:40:00Z' },
 ]
 
-export const adminSettings: AdminSettings = adminSettingsSchema.parse({ projectName: 'RIWAYA', projectNameAr: 'رِواية', defaultCurrency: 'USD', enabledLanguages: ['ar', 'en'], defaultHostingMonths: 12, notificationChannels: ['email', 'whatsapp'], telegramConfigured: false })
+export const adminSettings: AdminSettings = adminSettingsSchema.parse({ projectName: 'RIWAYA', projectNameAr: 'رِواية', defaultCurrency: SITE_CURRENCY, enabledLanguages: ['ar', 'en'], defaultHostingMonths: 12, notificationChannels: ['email', 'whatsapp'], telegramConfigured: false })
 
 export const adminContent: MarketingContent = marketingContent
 
@@ -88,9 +89,9 @@ export const adminNotifications = [
 
 const dashboard = adminDashboardSchema.parse({
   dataMode: 'mock',
-  stats: { customers: adminCustomers.length, newOrders: 2, activeOrders: 2, activeInvitations: 3, pendingApproval: 1, revenue: 443, due: 318, rsvpConfirmed: 166 },
+  stats: { customers: adminCustomers.length, newOrders: 2, activeOrders: 2, activeInvitations: 3, pendingApproval: 1, revenue: convertLegacyMoney(443, 'USD'), due: convertLegacyMoney(318, 'USD'), rsvpConfirmed: 166 },
   revenueSeries: [
-    { date: '12/13', revenue: 0, orders: 0 }, { date: '12/14', revenue: 149, orders: 1 }, { date: '12/15', revenue: 0, orders: 0 }, { date: '12/16', revenue: 129, orders: 1 }, { date: '12/17', revenue: 0, orders: 0 }, { date: '12/18', revenue: 100, orders: 1 }, { date: '12/19', revenue: 65, orders: 1 },
+    { date: '12/13', revenue: convertLegacyMoney(0, 'USD'), orders: 0 }, { date: '12/14', revenue: convertLegacyMoney(149, 'USD'), orders: 1 }, { date: '12/15', revenue: convertLegacyMoney(0, 'USD'), orders: 0 }, { date: '12/16', revenue: convertLegacyMoney(129, 'USD'), orders: 1 }, { date: '12/17', revenue: convertLegacyMoney(0, 'USD'), orders: 0 }, { date: '12/18', revenue: convertLegacyMoney(100, 'USD'), orders: 1 }, { date: '12/19', revenue: convertLegacyMoney(65, 'USD'), orders: 1 },
   ],
   occasionDistribution: [
     { categoryId: 'wedding', value: 1 }, { categoryId: 'graduation', value: 1 }, { categoryId: 'opening', value: 1 }, { categoryId: 'conference', value: 1 },
