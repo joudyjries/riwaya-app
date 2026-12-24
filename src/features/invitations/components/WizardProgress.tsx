@@ -26,7 +26,7 @@ export function WizardProgress({ currentStep, onSelect }: WizardProgressProps) {
                 disabled={step > currentStep}
                 aria-current={active ? 'step' : undefined}
               >
-                <span className={`grid size-8 place-items-center rounded-full border text-xs transition-colors sm:size-9 ${active ? 'border-brand-primary bg-brand-primary text-ivory' : complete ? 'border-brand-gold bg-brand-champagne/30 text-content' : 'border-divider bg-surface text-muted'}`}>
+                <span className={`grid size-8 place-items-center rounded-full border text-xs transition-colors sm:size-9 ${active ? 'border-brand-champagne bg-brand-champagne text-brand-primary shadow-sm' : complete ? 'border-brand-gold bg-brand-champagne/25 text-brand-champagne' : 'border-divider bg-surface text-muted'}`}>
                   {complete ? <Check aria-hidden="true" size={14} /> : step}
                 </span>
                 <span className="hidden max-w-20 leading-4 sm:block">{t(`wizard.steps.step${step}`)}</span>

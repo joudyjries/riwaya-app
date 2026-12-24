@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="156 156 712 712" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <radialGradient id="velvet" cx=".49" cy=".18" r=".86">
-      <stop stop-color="#462350"/>
-      <stop offset="1" stop-color="#170b21"/>
+      <stop stop-color="#392047"/>
+      <stop offset=".55" stop-color="#241230"/>
+      <stop offset="1" stop-color="#170a21"/>
     </radialGradient>
     <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="415" y1="170" x2="564" y2="840">
-      <stop stop-color="#ffe9ad"/>
-      <stop offset=".34" stop-color="#e7b770"/>
-      <stop offset=".55" stop-color="#fff1c6"/>
-      <stop offset="1" stop-color="#c59250"/>
+      <stop stop-color="#fceac7"/>
+      <stop offset=".34" stop-color="#f4d9a4"/>
+      <stop offset=".55" stop-color="#fceac7"/>
+      <stop offset="1" stop-color="#b9985e"/>
     </linearGradient>
     <g id="vine">
       <path d="M512 209Q498 193 512 174Q526 193 512 209ZM517 237C557 237 551 195 530 201C519 204 522 219 531 216M560 233Q570 215 580 210Q579 227 560 233Z"/>

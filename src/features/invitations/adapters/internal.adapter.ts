@@ -12,10 +12,10 @@ export interface CentralTemplateAdapter {
 }
 
 const visualByTemplate: Record<string, InvitationVisualTokens> = {
-  'template-01': { shellClass: 'bg-[#21192D] text-[#F8F4EE]', surfaceClass: 'bg-[#3D2B49]', accentHex: '#C6A66B', accentSoftHex: '#E5CFA3', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'frame' },
+  'template-01': { shellClass: 'bg-[#241230] text-[#FFF7EA]', surfaceClass: 'bg-[#392047]', accentHex: '#B9985E', accentSoftHex: '#F4D9A4', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'frame' },
   'template-02': { shellClass: 'bg-[#F8F4EE] text-[#21192D]', surfaceClass: 'bg-[#E8EDF0]', accentHex: '#8D9A9D', accentSoftHex: '#DDE5E7', headingClass: 'font-sans', bodyClass: 'font-sans', ornament: 'grid' },
   'template-09': { shellClass: 'bg-[#3D2B49] text-[#F8F4EE]', surfaceClass: 'bg-[#573B55]', accentHex: '#D6B8A7', accentSoftHex: '#F0DED3', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'petal' },
-  'template-10': { shellClass: 'bg-[#21192D] text-[#F8F4EE]', surfaceClass: 'bg-[#3D2B49]', accentHex: '#C6A66B', accentSoftHex: '#E5CFA3', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'halo' },
+  'template-10': { shellClass: 'bg-[#241230] text-[#FFF7EA]', surfaceClass: 'bg-[#392047]', accentHex: '#B9985E', accentSoftHex: '#F4D9A4', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'halo' },
   'template-11': { shellClass: 'bg-[#F8F4EE] text-[#21192D]', surfaceClass: 'bg-[#EEF0F0]', accentHex: '#8D9A9D', accentSoftHex: '#D7DFE1', headingClass: 'font-sans', bodyClass: 'font-sans', ornament: 'grid' },
   'template-12': { shellClass: 'bg-[#FFF8F3] text-[#21192D]', surfaceClass: 'bg-[#F4E1DA]', accentHex: '#D6B8A7', accentSoftHex: '#F3D8CF', headingClass: 'font-display', bodyClass: 'font-sans', ornament: 'petal' },
   'template-13': { shellClass: 'bg-[#3D2B49] text-[#F8F4EE]', surfaceClass: 'bg-[#4B3E59]', accentHex: '#D6B8A7', accentSoftHex: '#F0DED3', headingClass: 'font-sans', bodyClass: 'font-sans', ornament: 'halo' },

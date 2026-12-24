@@ -23,14 +23,14 @@ export function InvitationFeaturePicker({ enabledFeatures, selectedPackage, onTo
         return (
           <button
             key={feature.id}
-            className={`rounded-card border p-4 text-start transition ${active ? 'border-brand-primary bg-brand-primary text-ivory' : 'border-divider bg-surface hover:border-brand-gold'}`}
+            className={`rounded-card border p-4 text-start transition ${active ? 'border-brand-champagne bg-brand-primary text-ivory shadow-card' : 'border-divider bg-surface hover:border-brand-champagne/60'}`}
             type="button"
             data-feature-id={feature.id}
             onClick={() => onToggle(feature.id)}
             aria-pressed={active}
           >
             <span className="flex items-start gap-3">
-              <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full ${active ? 'bg-brand-gold text-heading' : 'bg-brand-champagne/30 text-content'}`}>
+              <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full ${active ? 'bg-brand-champagne text-brand-primary' : 'bg-brand-champagne/25 text-brand-champagne'}`}>
                 {active ? <Check aria-hidden="true" size={14} /> : <span className="size-2 rounded-full bg-current" />}
               </span>
               <span className="min-w-0 flex-1">

@@ -1,4 +1,4 @@
-import { ArrowUpLeft, Check, Heart, UsersRound, X } from 'lucide-react'
+import { ArrowUpLeft, Check, Eye, Heart, UserRound, UsersRound, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { SeoMeta } from '@/components/shared'
 import { ActivityFeed, AttendanceSummary, WishCard, WishesEmpty } from '@/components/customer/dashboard-cards'
@@ -21,36 +21,35 @@ export default function DashboardHomePage() {
 
   return <div className="cw-home">
     <SeoMeta title={`${t('home')} | RIWAYA`} description={t('greetingHint')} />
-    <header className="cw-home-heading"><div><h1>{t('greeting', { name: result.customer.name[language].split(' ')[0] })}<span className="cw-greeting-star" aria-hidden="true">✦</span></h1><p>{t('greetingHint')}</p></div><span className="cw-home-date">{t('workspace')}</span></header>
+    <header className="cw-home-heading"><div><h1>{t('greeting', { name: result.customer.name[language].split(' ')[0] })}<span className="cw-greeting-star" aria-hidden="true">✦</span></h1><p>{t('greetingHint')}</p></div></header>
     <FeaturedInvitation invitation={data.invitation} />
-    {stats.length > 0 && <section className="cw-numbers-section">
-      <SectionHeading title={t('numbers')} />
+    {stats.length > 0 && <section className="cw-numbers-section" aria-label={t('numbers')}>
       <div className="cw-stats">{stats.map(({ key, value, hint, Icon, to }) => <Link className={`cw-stat${key === 'expected' ? ' cw-stat--featured' : ''}`} to={to} key={key} data-stat={key}>
-        <span className="cw-stat-top"><span>{t(key)}</span><Icon size={18} strokeWidth={1.4} /></span>
+        <span className="cw-stat-top"><span>{t(key)}</span><Icon size={17} strokeWidth={1.6} /></span>
         <AnimatedNumber value={value} />
-        <span className="cw-stat-bottom"><small>{t(hint)}</small><ArrowUpLeft className="cw-directional" size={14} strokeWidth={1.4} /></span>
+        <span className="cw-stat-bottom"><small>{t(hint)}</small><ArrowUpLeft className="cw-directional" size={13} strokeWidth={1.5} /></span>
       </Link>)}</div>
     </section>}
-    <div className="cw-overview-grid">
+    <div className="cw-overview-grid cw-overview-grid--triple">
       {data.invitation.enabledFeatures?.includes('rsvp') && <AttendanceSummary summary={data.attendance} invitationId={data.invitation.id} />}
       <section className="cw-panel cw-views">
         <SectionHeading title={t('engagement')} to="/dashboard/analytics" label={t('allAnalytics')} />
         <div className="cw-view-stats">
-          <div><Link to="/dashboard/analytics" className="cw-number">{number(data.analytics.visits)}</Link><span>{t('visits')}</span></div>
-          <div><strong className="cw-number">{number(data.analytics.estimatedUnique)}</strong><span>{t('unique')}</span></div>
+          <div><span className="cw-view-badge" aria-hidden="true"><Eye size={16} strokeWidth={1.6} /></span><div className="cw-view-copy"><Link to="/dashboard/analytics" className="cw-number">{number(data.analytics.visits)}</Link><span>{t('visits')}</span></div></div>
+          <div><span className="cw-view-badge" aria-hidden="true"><UserRound size={16} strokeWidth={1.6} /></span><div className="cw-view-copy"><strong className="cw-number">{number(data.analytics.estimatedUnique)}</strong><span>{t('unique')}</span></div></div>
         </div>
         <LazyCustomerTrend data={data.analytics.daily.slice(-7)} compact />
         <div className="cw-chart-caption"><span>{t('lastSeven')}</span><strong>{number(data.analytics.lastSevenDays)} <span>{t('visits')}</span></strong></div>
       </section>
-    </div>
-    <div className="cw-overview-grid cw-overview-grid--lower">
       <section className="cw-panel cw-activity-panel">
         <SectionHeading title={t('activity')} to="/dashboard/activity" label={t('allActivity')} />
-        <ActivityFeed activities={data.activity.slice(0, 4)} />
+        <ActivityFeed activities={data.activity.slice(0, 3)} />
       </section>
+    </div>
+    <div className="cw-overview-grid cw-overview-grid--wishes">
       <section className="cw-words-preview">
         <SectionHeading title={t('words')} to={`${base}/guestbook`} label={t('allWishes')} />
-        {data.messages.length ? <div className="cw-wishes-list">{data.messages.slice(0, 2).map(message => <WishCard key={message.id} message={message} compact />)}</div> : <WishesEmpty />}
+        {data.messages.length ? <div className="cw-wishes-list cw-wishes-list--horizontal">{data.messages.slice(0, 2).map(message => <WishCard key={message.id} message={message} compact />)}</div> : <WishesEmpty />}
       </section>
     </div>
   </div>

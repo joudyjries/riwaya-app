@@ -4,6 +4,11 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { Link } from 'react-router'
 import { ResponsiveImage } from '@/components/shared/responsive-image'
 import { SeoMeta } from '@/components/shared'
+import envelopeLarge from '@/assets/optimized/experience/experience-envelope-720.webp'
+import envelopeLargeAvif from '@/assets/optimized/experience/experience-envelope-720.avif'
+import envelopeSmall from '@/assets/optimized/experience/experience-envelope-360.webp'
+import envelopeSmallAvif from '@/assets/optimized/experience/experience-envelope-360.avif'
+import { occasionArt } from '@/features/marketing/occasion-art'
 import { galleryDesigns } from '@/features/templates/gallery-designs'
 import { galleryImageSources } from '@/features/templates/image-sources'
 import { canShareInvitation, daysToEvent } from '@/features/customer/dashboard-calculations'
@@ -47,8 +52,14 @@ export function CustomerSheet({ open, onClose, title, children }: { open: boolea
 export function PageHeading({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return <><SeoMeta title={`${title} | RIWAYA`} description={description ?? title} /><div className="cw-page-heading"><div><p className="cw-eyebrow">RIWAYA <span>/</span> <span className="cw-eyebrow-label">{title}</span></p><h1>{title}</h1>{description && <p>{description}</p>}</div>{actions && <div className="cw-actions">{actions}</div>}</div></>
 }
-export function SectionHeading({ title, to, label }: { title: string; to?: string; label?: string }) {
-  return <div className="cw-section-heading"><h2>{title}</h2>{to && <Link className="cw-text-link" to={to}>{label}<ChevronLeft size={14} className="cw-directional" /></Link>}</div>
+export function SectionHeading({ title, to, label, ornament = false }: { title: string; to?: string; label?: string; ornament?: boolean }) {
+  return <div className="cw-section-heading"><div className="cw-section-title-group"><h2>{title}</h2>{ornament && <span className="cw-heading-ornament" aria-hidden="true"><svg width="46" height="12" viewBox="0 0 46 12" fill="none"><path d="M1 6H18" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity=".55" /><path d="M23 1.5L25.2 4.8L28.5 6L25.2 7.2L23 10.5L20.8 7.2L17.5 6L20.8 4.8L23 1.5Z" fill="currentColor" /><path d="M28 6H45" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity=".55" /></svg></span>}</div>{to && <Link className="cw-text-link" to={to}>{label}<ChevronLeft size={14} className="cw-directional" /></Link>}</div>
+}
+export function SidebarOrnament() {
+  return <svg width="112" height="22" viewBox="0 0 112 22" fill="none" aria-hidden="true"><path d="M4 13C15 13 21 5 31 5C39 5 44 12 56 12C68 12 73 5 81 5C91 5 97 13 108 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /><path d="M18 16C26 16 32 10 41 10C47 10 51 15 56 19C61 15 65 10 71 10C80 10 86 16 94 16" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity=".68" /><circle cx="56" cy="6" r="2.2" fill="currentColor" /></svg>
+}
+export function EnvelopeFlap({ compact = false }: { compact?: boolean }) {
+  return <span className={`cw-envelope-chrome${compact ? ' cw-envelope-chrome--compact' : ''}`} aria-hidden="true"><svg className="cw-envelope-flap" viewBox="0 0 100 36" preserveAspectRatio="none"><polygon className="cw-envelope-flap-fill" points="0,0 100,0 50,32" /><polyline className="cw-envelope-flap-shadow" points="0,1.5 50,33.5 100,1.5" fill="none" vectorEffect="non-scaling-stroke" /><polyline className="cw-envelope-flap-line" points="0,0 50,32 100,0" fill="none" vectorEffect="non-scaling-stroke" /></svg><span className="cw-envelope-seal" /></span>
 }
 export function EmptyState({ title, description, children, icon }: { title: string; description?: string; children?: ReactNode; icon?: ReactNode }) {
   return <div className="cw-empty"><span className="cw-empty-icon">{icon ?? <Feather size={25} strokeWidth={1.2} />}</span><h2>{title}</h2>{description && <p>{description}</p>}{children}</div>
@@ -114,23 +125,60 @@ export function FeaturedInvitation({ invitation }: { invitation: CustomerEvent }
   const now = useOccasionClock()
   const days = daysToEvent(invitation.event.date, new Date(now))
   const upcoming = days >= 0 && invitation.status !== 'archived'
-  return <section className="cw-featured" aria-label={invitation.event.title[language]}>
-    <EventCover invitation={invitation} eager sizes="(min-width: 640px) 174px, 108px" />
-    <div className="cw-featured-shade" />
-    <div className="cw-featured-content">
-      <div className="cw-featured-top">
-        <span className="cw-eyebrow"><CalendarHeart size={14} strokeWidth={1.3} />{t(`category.${invitation.category}`)}</span>
-        <StatusBadge status={invitation.status} />
+  const bannerArt = invitation.category === 'wedding'
+    ? { small: envelopeSmall, large: envelopeLarge, avifSmall: envelopeSmallAvif, avifLarge: envelopeLargeAvif }
+    : occasionArt[invitation.category] ?? { small: envelopeSmall, large: envelopeLarge, avifSmall: envelopeSmallAvif, avifLarge: envelopeLargeAvif }
+  const ringRadius = 56
+  const ringCircumference = 2 * Math.PI * ringRadius
+  const progressRatio = !upcoming ? 0 : days === 0 ? 1 : Math.max(0.18, Math.min(0.88, 1 - Math.min(days, 90) / 105))
+  const strokeDashoffset = ringCircumference * (1 - progressRatio)
+  const countdownCaption = !upcoming ? t('pastEvent') : days === 0 ? (language === 'ar' ? 'اليوم موعد مناسبتك' : 'Event day') : t('daysLabel')
+
+  return <div className="cw-hero-row">
+    <section className="cw-featured" aria-label={invitation.event.title[language]}>
+      <div className="cw-featured-art" aria-hidden="true">
+        <ResponsiveImage
+          src={bannerArt.small}
+          srcSet={`${bannerArt.small} 360w, ${bannerArt.large} 720w`}
+          avifSrcSet={`${bannerArt.avifSmall} 360w, ${bannerArt.avifLarge} 720w`}
+          sizes="(min-width: 1024px) 270px, (min-width: 640px) 210px, 100vw"
+          width={720}
+          height={720}
+          alt=""
+        />
       </div>
-      <div className="cw-featured-details">
-        <h2>{invitation.event.title[language]}</h2>
-        <p className="cw-featured-date">{date(invitation.event.date, { weekday: 'long', year: undefined })}</p>
-        <p className="cw-featured-countdown">{upcoming && <span className="cw-countdown-line" aria-hidden="true" />}<span>{upcoming ? t('days', { count: days }) : t('pastEvent')}</span></p>
+      <div className="cw-featured-content">
+        <div className="cw-featured-top">
+          <StatusBadge status={invitation.status} />
+          <span className="cw-eyebrow"><CalendarHeart size={13} strokeWidth={1.5} />{t(`category.${invitation.category}`)}</span>
+        </div>
+        <div className="cw-featured-details">
+          <h2>{invitation.event.title[language]}</h2>
+          <p className="cw-featured-date"><CalendarHeart size={14} strokeWidth={1.5} aria-hidden="true" /><span>{date(invitation.event.date, { weekday: 'long', year: undefined })}</span></p>
+        </div>
+        <InvitationActions invitation={invitation} compact />
       </div>
-      <InvitationActions invitation={invitation} compact />
-    </div>
-    {upcoming && <div className="cw-featured-count" aria-hidden="true"><strong className="cw-number">{number(days)}</strong><span>{t('daysLabel')}</span></div>}
-  </section>
+    </section>
+    <aside className="cw-countdown-card" aria-label={upcoming ? t('days', { count: days }) : t('pastEvent')}>
+      <div className="cw-countdown-ring">
+        <svg viewBox="0 0 132 132" aria-hidden="true">
+          <defs>
+            <linearGradient id="cwCountdownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FCEAC7" />
+              <stop offset="55%" stopColor="#F4D9A4" />
+              <stop offset="100%" stopColor="#C5A16A" />
+            </linearGradient>
+          </defs>
+          <circle className="cw-countdown-track" cx="66" cy="66" r={ringRadius} />
+          {upcoming && <circle className="cw-countdown-progress" cx="66" cy="66" r={ringRadius} strokeDasharray={ringCircumference} strokeDashoffset={strokeDashoffset} />}
+        </svg>
+        <div className="cw-countdown-center">
+          <strong className="cw-number">{upcoming ? number(days) : '—'}</strong>
+          <span>{countdownCaption}</span>
+        </div>
+      </div>
+    </aside>
+  </div>
 }
 
 export function StationeryDetail() { return <span className="cw-stationery-detail" aria-hidden="true"><span /><Sparkles size={13} strokeWidth={1} /><span /></span> }

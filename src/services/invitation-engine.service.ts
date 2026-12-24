@@ -41,10 +41,10 @@ export class InvitationEngineError extends Error {
 }
 
 const defaultVisual = {
-  shellClass: 'bg-[#21192D] text-[#F8F4EE]',
-  surfaceClass: 'bg-[#3D2B49]',
-  accentHex: '#C6A66B',
-  accentSoftHex: '#E5CFA3',
+  shellClass: 'bg-[#241230] text-[#FFF7EA]',
+  surfaceClass: 'bg-[#392047]',
+  accentHex: '#B9985E',
+  accentSoftHex: '#F4D9A4',
   headingClass: 'font-display',
   bodyClass: 'font-sans',
   ornament: 'frame' as const,

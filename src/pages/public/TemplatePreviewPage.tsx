@@ -44,7 +44,7 @@ export default function TemplatePreviewPage() {
   return (
     <>
       <SeoMeta title={`${t('templates.previewTemplate')}: ${title}`} description={getLocalizedText(template.description, i18n.language)} image={`${window.location.origin}${template.coverImage}`} />
-      <section className="min-h-[calc(100vh-9.5rem)] bg-brand-dark pb-28 pt-10 text-ivory lg:pb-12">
+      <section className="riwaya-dark-section min-h-[calc(100vh-9.5rem)] bg-brand-dark pb-28 pt-10 text-ivory lg:pb-12">
         <div className="container-shell">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div><Link className="inline-flex items-center gap-2 text-sm font-bold text-ivory/55 transition-colors hover:text-brand-champagne" to={`/templates/${template.slug}`}><ArrowLeft aria-hidden="true" size={16} />{t('templates.backToDetails')}</Link><h1 className="mt-5 font-display text-4xl text-ivory sm:text-5xl">{title}</h1></div>

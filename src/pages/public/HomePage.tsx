@@ -23,9 +23,17 @@ export default function HomePage() {
 
       <HomeHero />
 
-      <OccasionsSection occasions={content.occasions} />
+      <div className="riwaya-section-ornament" aria-hidden="true">
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><path d="M13 1L15.4 7.2L22 9L15.4 10.8L13 17L10.6 10.8L4 9L10.6 7.2L13 1Z" fill="currentColor" opacity=".88" /></svg>
+      </div>
+
+      <OccasionsSection />
 
       <FeaturedDesigns />
+
+      <div className="riwaya-section-ornament" aria-hidden="true">
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><path d="M13 1L15.4 7.2L22 9L15.4 10.8L13 17L10.6 10.8L4 9L10.6 7.2L13 1Z" fill="currentColor" opacity=".88" /></svg>
+      </div>
 
       <InvitationExperience steps={content.experienceSteps} previewHref="https://invite-wdding.vercel.app/" />
 

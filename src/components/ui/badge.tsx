@@ -11,10 +11,10 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, tone = 'gold', children, ...props }: BadgeProps) {
   const tones: Record<BadgeTone, string> = {
-    gold: 'border-brand-champagne bg-brand-champagne/25 text-heading',
-    plum: 'border-divider bg-brand-gold/10 text-content',
-    muted: 'border-divider bg-canvas text-muted',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    gold: 'border-[#e6c68a] bg-[#fceac7] text-[#241230]',
+    plum: 'border-brand-champagne/35 bg-[#41274f] text-[#fff7ea]',
+    muted: 'border-divider bg-surface text-muted',
+    success: 'border-[#a7c496] bg-[#e6efdf] text-[#2e4a24]',
   }
 
   return (

@@ -1,24 +1,29 @@
 .home-hero {
-  --pearl: var(--color-heading);
-  --gold: var(--color-brand-gold);
+  --pearl: #fff7ea;
+  --gold: #f4d9a4;
+  --color-canvas: transparent;
+  --color-surface: #41274f;
+  --color-heading: #fff7ea;
+  --color-content: #f1e6f7;
+  --color-muted: #e4d6ed;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   color: var(--pearl);
   text-align: center;
-  background: var(--color-canvas);
+  background: linear-gradient(180deg, #241230 0%, #321a42 54%, transparent 100%);
 }
 
 .home-hero::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 20% 0 0;
-  opacity: 0.75;
+  inset: 14% 0 -8%;
+  opacity: 0.72;
   background:
-    radial-gradient(ellipse at 50% 50%, #9c483636, transparent 78%),
-    var(--riwaya-satin-texture) bottom / 100% 100% no-repeat;
-  mask-image: linear-gradient(transparent, black 34%, black 82%, transparent);
+    radial-gradient(ellipse 68% 54% at 24% 64%, rgb(145 116 159 / 34%), transparent 74%),
+    var(--riwaya-luminous-satin) bottom center / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 28%, black 76%, transparent);
 }
 
 .home-hero::after {
@@ -27,14 +32,13 @@
   z-index: -1;
   inset: 0;
   background:
-    radial-gradient(ellipse 48% 32% at 102% 51%, #ffcc7136, transparent 92%),
-    radial-gradient(ellipse 49% 39% at -8% 94%, #ffd06754, transparent 95%),
-    linear-gradient(145deg, transparent 38%, #e1a4590a 72%, #ffbf6021);
-  mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+    radial-gradient(ellipse 46% 36% at 100% 34%, rgb(36 18 48 / 55%), transparent 80%),
+    radial-gradient(ellipse 48% 36% at 18% 92%, rgb(244 217 164 / 16%), transparent 88%);
+  mask-image: linear-gradient(transparent, black 16%, black 80%, transparent);
 }
 
 .home-hero:lang(en) {
-  font-family: "Jost", sans-serif;
+  font-family: "El Messiri", sans-serif;
 }
 
 .hero-layout {
@@ -47,9 +51,9 @@
 
 .hero-art {
   position: relative;
-  width: min(100%, 58svh, 38rem);
+  width: min(100%, 58svh, 39rem);
   overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 7%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(transparent, #000 7%, #000 74%, transparent 100%);
 }
 
 .hero-scene {
@@ -67,8 +71,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 7% 36%, #ffbd5b29, transparent 44%),
-    radial-gradient(ellipse at 90% 86%, #ffba4421, transparent 37%);
+    radial-gradient(ellipse at 7% 36%, rgb(244 217 164 / 16%), transparent 44%),
+    radial-gradient(ellipse at 90% 86%, rgb(252 234 199 / 14%), transparent 37%);
   mix-blend-mode: screen;
 }
 
@@ -94,7 +98,7 @@
     bottom: 10%;
     width: 2.75rem;
     height: 2.75rem;
-    color: #ffebbf;
+    color: #fceac7;
     border-radius: 50%;
   }
 
@@ -102,8 +106,8 @@
     content: '';
     position: absolute;
     inset: 0.42rem;
-    background: #261125ba;
-    border: 1px solid #ffdc948c;
+    background: rgb(36 18 48 / 78%);
+    border: 1px solid rgb(244 217 164 / 55%);
     border-radius: inherit;
   }
 
@@ -135,7 +139,7 @@
     content: '';
     display: block;
     height: 100%;
-    background: linear-gradient(112deg, transparent 26%, #ffcf7838 42%, #fff0bdbc 50%, #ffdc9140 57%, transparent 68%);
+    background: linear-gradient(112deg, transparent 26%, rgb(244 217 164 / 22%) 42%, rgb(252 234 199 / 72%) 50%, rgb(244 217 164 / 25%) 57%, transparent 68%);
     animation: seal-light 8s 0.48s ease-in-out infinite both;
   }
 
@@ -143,10 +147,10 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 67.5% 25.7%, #ffe98d, #ffab4b99 2%, transparent 7%),
-      radial-gradient(circle at 60.5% 34%, #ffdc75, #ffab4b88 2%, transparent 6%),
-      radial-gradient(circle at 75.5% 34%, #ffe799, #ffab4b77 2%, transparent 7%),
-      radial-gradient(circle at 76% 28%, #ffe5b780, transparent 12%);
+      radial-gradient(circle at 67.5% 25.7%, #fceac7, rgb(244 217 164 / 58%) 2%, transparent 7%),
+      radial-gradient(circle at 60.5% 34%, #f4d9a4, rgb(185 152 94 / 52%) 2%, transparent 6%),
+      radial-gradient(circle at 75.5% 34%, #fceac7, rgb(185 152 94 / 48%) 2%, transparent 7%),
+      radial-gradient(circle at 76% 28%, rgb(252 234 199 / 45%), transparent 12%);
     animation: lantern-light 4.2s ease-in-out infinite both;
   }
 
@@ -165,7 +169,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(126deg, transparent 29%, #fff5d633 46%, #ffe1a15e 49%, transparent 58%);
+    background: linear-gradient(126deg, transparent 29%, rgb(255 247 234 / 20%) 46%, rgb(244 217 164 / 36%) 49%, transparent 58%);
     animation: glass-light 8s 1.4s ease-in-out infinite both;
     animation-play-state: inherit;
   }
@@ -177,7 +181,7 @@
     width: 12%;
     aspect-ratio: 1;
     translate: -50% -50%;
-    background: radial-gradient(circle, #fff 2%, #ffe6af99 10%, transparent 60%);
+    background: radial-gradient(circle, #fff 2%, rgb(252 234 199 / 60%) 10%, transparent 60%);
     animation: gold-glint 8s 0.3s ease-in-out infinite both;
   }
 
@@ -185,7 +189,7 @@
     position: absolute;
     inset: 0;
     content: '';
-    background: #fff3cc;
+    background: #fceac7;
     clip-path: polygon(50% 0, 53% 44%, 90% 50%, 53% 55%, 50% 100%, 47% 55%, 10% 50%, 47% 44%);
   }
 
@@ -203,7 +207,7 @@
     width: 0.48cqw;
     aspect-ratio: 1;
     border-radius: 50%;
-    color: #ffe2a1;
+    color: #f4d9a4;
     box-shadow:
       6cqw 43cqw 1px, 13cqw 38cqw 2px, 17cqw 52cqw 0, 27cqw 27cqw 1px,
       38cqw 23cqw 1px, 43cqw 45cqw 0, 25cqw 50cqw 2px, 35cqw 52cqw 1px,
@@ -228,9 +232,9 @@
 
 @keyframes lantern-light {
   0%, 100% { opacity: 0.08; }
-  43% { opacity: 0.78; }
-  60% { opacity: 0.42; }
-  72% { opacity: 0.6; }
+  43% { opacity: 0.72; }
+  60% { opacity: 0.38; }
+  72% { opacity: 0.55; }
 }
 
 @keyframes gold-glint {
@@ -240,7 +244,7 @@
 
 @keyframes rising-dust {
   0% { opacity: 0; }
-  28% { opacity: 0.95; }
+  28% { opacity: 0.85; }
   100% { opacity: 0; transform: translate(3cqw, -13cqw); }
 }
 
@@ -268,7 +272,7 @@
 .hero-eyebrow svg {
   width: min(16vw, 4.75rem);
   flex-shrink: 1;
-  color: #d3a868;
+  color: #f4d9a4;
 }
 
 .hero-eyebrow:dir(rtl) svg:first-child,
@@ -279,16 +283,16 @@
 .hero-title {
   margin-block: clamp(0.8rem, 2svh, 1.5rem) 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.2rem, 11.6vw, 3.35rem);
-  line-height: 1.32;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 11vw, 3.35rem);
+  line-height: 1.3;
 }
 
 .hero-title:lang(en) {
-  font-size: clamp(2.5rem, 12.6vw, 4rem);
+  font-size: clamp(2.45rem, 11.8vw, 4rem);
   font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .hero-line {
@@ -313,7 +317,7 @@
 
 .hero-line:last-child .hero-ink {
   color: var(--gold);
-  background: linear-gradient(108deg, #eab96f 10%, #fff0c1 43%, #e9b86c 68%, #ffe1a5 90%);
+  background: linear-gradient(108deg, #d8b578 10%, #fceac7 45%, #f4d9a4 72%, #fceac7 94%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -325,23 +329,23 @@
   inset-inline-end: -0.26em;
   width: 0.15em;
   aspect-ratio: 1;
-  background: #ffe4a0;
+  background: #fceac7;
   rotate: 45deg;
-  box-shadow: 0 0 0.27em 0.06em #ffc466ad;
+  box-shadow: 0 0 0.27em 0.06em rgb(244 217 164 / 65%);
 }
 
 .hero-intro {
   max-width: 24em;
   margin: clamp(0.75rem, 1.8svh, 1.4rem) auto 0;
   font-size: clamp(0.92rem, 3.9vw, 1.05rem);
-  font-weight: 300;
-  color: var(--color-content);
-  line-height: 1.95;
+  font-weight: 400;
+  color: var(--color-muted);
+  line-height: 1.9;
   text-wrap: balance;
 }
 
 .hero-intro:lang(en) {
-  line-height: 1.55;
+  line-height: 1.6;
   font-weight: 400;
 }
 
@@ -357,31 +361,31 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.35rem, 1.6vw, 0.7rem);
-  min-height: 3.25rem;
+  min-height: 3.15rem;
   border: 1px solid;
   border-radius: var(--radius-pill);
-  padding: 0.7rem 0.5rem;
-  font-size: clamp(0.83rem, 3.65vw, 1rem);
-  font-weight: 500;
+  padding: 0.7rem 0.65rem;
+  font-size: clamp(0.84rem, 3.5vw, 0.98rem);
+  font-weight: 600;
   line-height: 1.5;
-  transition: background-color 300ms, box-shadow 300ms, transform 300ms;
+  transition: background-color 240ms, box-shadow 240ms, transform 240ms;
 }
 
 .hero-actions .hero-create {
   flex: 1;
   max-width: 12.5rem;
   background: var(--brand-gold-gradient);
-  box-shadow: inset 0 0 0 2px #f4d197, inset 0 0 0 3px #8e603754, 0 0.4rem 1.8rem #c68e4726;
-  border-color: #ffe9bb;
-  color: var(--color-brand-dark);
+  box-shadow: inset 0 0 0 1px rgb(252 234 199 / 68%), 0 0.45rem 1.8rem rgb(185 152 94 / 24%);
+  border-color: #fceac7;
+  color: #241230;
 }
 
 .hero-actions .hero-browse {
   flex: 1.08;
   max-width: 13.5rem;
-  border-color: #f5ca85b3;
-  background-color: #3419213b;
-  color: #ffe7bc;
+  border-color: rgb(244 217 164 / 58%);
+  background-color: rgb(65 39 79 / 52%);
+  color: #fff7ea;
 }
 
 .hero-browse:lang(en) svg {
@@ -402,11 +406,11 @@
 @media (hover: hover) {
   .hero-actions a:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.4rem 1.8rem #e2ac603b;
+    box-shadow: 0 0.5rem 1.9rem rgb(244 217 164 / 26%);
   }
 
   .hero-browse:hover {
-    background-color: #edbe8420;
+    background-color: rgb(115 84 129 / 64%);
   }
 }
 
@@ -425,7 +429,7 @@
 .hero-next::after {
   width: 3.6rem;
   height: 1px;
-  background: linear-gradient(to right, transparent, #eac489a1);
+  background: linear-gradient(to right, transparent, rgb(244 217 164 / 65%));
   content: '';
 }
 
@@ -444,7 +448,7 @@
   .home-hero {
     display: flex;
     flex-direction: column;
-    min-height: min(54rem, 100svh - var(--home-header-height));
+    min-height: min(52rem, 100svh - var(--home-header-height));
   }
 
   .hero-layout {
@@ -489,7 +493,7 @@
 
 @media (width >= 32rem) {
   .hero-scene {
-    mask-image: linear-gradient(to right, transparent, #000 9%, #000 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 84%, transparent);
   }
 
   .hero-motion {
@@ -499,10 +503,10 @@
 
 @media (width >= 48rem), (width >= 35rem) and (height <= 30rem) {
   .home-hero::before {
-    inset: 0;
+    inset: 0 0 -10%;
     background-size: cover, 118% 115%;
     background-position: center;
-    mask-image: linear-gradient(transparent, black 16%, black 78%, transparent);
+    mask-image: linear-gradient(transparent, black 16%, black 76%, transparent);
   }
 
   .hero-layout {
@@ -542,7 +546,7 @@
   }
 
   .hero-actions a {
-    font-size: clamp(0.825rem, 1.3vw, 1rem);
+    font-size: clamp(0.84rem, 1.28vw, 0.98rem);
   }
 
   .hero-next {

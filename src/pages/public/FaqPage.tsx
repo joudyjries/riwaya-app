@@ -46,7 +46,7 @@ export default function FaqPage() {
             </label>
             <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t('faq.allCategories')}>
               {categories.map((item) => (
-                <button key={item.id} className={`whitespace-nowrap rounded-pill border px-4 py-2 text-xs font-bold transition-colors ${category === item.id ? 'border-brand-primary bg-brand-primary text-ivory' : 'border-divider bg-canvas text-muted hover:border-brand-champagne'}`} type="button" role="tab" aria-selected={category === item.id} onClick={() => setCategory(item.id)}>
+                <button key={item.id} className={`whitespace-nowrap rounded-pill border px-4 py-2 text-xs font-bold transition-colors ${category === item.id ? 'border-brand-champagne bg-brand-champagne text-brand-primary shadow-sm' : 'border-divider bg-surface/60 text-muted hover:border-brand-champagne'}`} type="button" role="tab" aria-selected={category === item.id} onClick={() => setCategory(item.id)}>
                   {t(item.labelKey)}
                 </button>
               ))}

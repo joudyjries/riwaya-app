@@ -2,6 +2,7 @@ import { apiClient } from '@/services/api/client'
 import type { AccountInvitation, AuthResult, AuthSession, ManagedCustomer, RecoveryRequest } from '../../../packages/shared/src/auth'
 
 let csrfToken = ''
+export const getCsrfToken = () => csrfToken
 export const clearAuthMemory = () => { csrfToken = '' }
 export const acceptAuth = (result: AuthResult) => { csrfToken = result.csrfToken; return result }
 async function get<T>(path: string, signal?: AbortSignal) { return (await apiClient.get<{ data: T }>(path, { withCredentials: true, signal })).data.data }

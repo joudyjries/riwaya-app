@@ -17,17 +17,22 @@ export function AdminPageHeader({ title, description, eyebrow, actions, titleKey
   return (
     <>
       <SeoMeta title={resolvedTitle} description={resolvedDescription} />
-      <div className="mb-8 flex flex-col gap-5 border-b border-line pb-7 xl:flex-row xl:items-end xl:justify-between">
-        <div>
-          <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand-primary/45">
+      <div className="aw-page-head">
+        <div className="min-w-0">
+          <div className="cw-eyebrow flex flex-wrap items-center gap-1.5">
             <span>RIWAYA</span>
-            {crumbs.slice(1).map((crumb, index) => <span className="inline-flex items-center gap-1.5" key={`${crumb}-${index}`}><ChevronLeft aria-hidden="true" size={12} />{crumb.replaceAll('-', ' ')}</span>)}
+            {crumbs.slice(1).map((crumb, index) => (
+              <span className="inline-flex items-center gap-1.5" key={`${crumb}-${index}`}>
+                <ChevronLeft aria-hidden="true" size={12} />
+                {crumb.replaceAll('-', ' ')}
+              </span>
+            ))}
           </div>
-          {eyebrow && <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">{eyebrow}</p>}
-          <h1 className="font-display text-4xl text-brand-dark sm:text-5xl">{resolvedTitle}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-brand-primary/60">{resolvedDescription}</p>
+          {eyebrow && <p className="mt-1 text-xs font-bold text-[#8f6a35]">{eyebrow}</p>}
+          <h1>{resolvedTitle}</h1>
+          <p className="aw-page-head-desc">{resolvedDescription}</p>
         </div>
-        {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
     </>
   )
@@ -58,8 +63,8 @@ export function AdminStatCard({ label, value, detail, icon, tone = 'plum' }: { l
 export function AdminToolbar({ search, onSearch, searchPlaceholder, children, onExport, onAdd, addLabel }: { search?: string; onSearch?: (value: string) => void; searchPlaceholder?: string; children?: ReactNode; onExport?: () => void; onAdd?: () => void; addLabel?: string }) {
   const { t } = useTranslation()
   return (
-    <div className="mb-5 flex flex-col gap-3 rounded-card border border-line bg-paper p-3 sm:flex-row sm:items-center sm:flex-wrap">
-      {onSearch && <div className="min-w-0 flex-1 sm:min-w-64"><Input value={search} onChange={(event) => onSearch(event.target.value)} placeholder={searchPlaceholder ?? t('admin.search')} aria-label={searchPlaceholder ?? t('admin.search')} className="h-11" /></div>}
+    <div className="aw-filter-panel mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      {onSearch && <div className="min-w-0 flex-1 sm:min-w-64"><Input value={search} onChange={(event) => onSearch(event.target.value)} placeholder={searchPlaceholder ?? t('admin.search')} aria-label={searchPlaceholder ?? t('admin.search')} className="h-10" /></div>}
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
       <div className="flex gap-2 sm:ms-auto">
         {onExport && <Button variant="outline" size="sm" onClick={onExport} leadingIcon={<Download aria-hidden="true" size={15} />}>{t('admin.export')}</Button>}
@@ -78,11 +83,11 @@ export function AdminStatusBadge({ status }: { status: string }) {
 
 export function AdminTable({ children, headers, empty }: { children: ReactNode; headers: string[]; empty?: ReactNode }) {
   return (
-    <Card className="overflow-hidden">
+    <div className="aw-table-card">
       <div className="overflow-x-auto">
-        {empty ? empty : <table className="w-full min-w-[760px] text-start text-sm"><thead className="bg-ivory/70 text-xs uppercase tracking-[0.08em] text-brand-primary/55"><tr>{headers.map((header) => <th className="px-5 py-4 text-start font-bold" key={header}>{header}</th>)}</tr></thead><tbody className="divide-y divide-line">{children}</tbody></table>}
+        {empty ? empty : <table className="w-full min-w-[760px] text-start text-sm"><thead className="aw-table-head text-xs"><tr>{headers.map((header) => <th className="px-4 py-3.5 text-start font-bold" key={header}>{header}</th>)}</tr></thead><tbody className="divide-y divide-[#241230]/12">{children}</tbody></table>}
       </div>
-    </Card>
+    </div>
   )
 }
 

@@ -12,7 +12,7 @@ const encoder = new TextEncoder()
 const weak = new Set(['passwordpassword', 'password123456789', '123456789012345', '1234567890123456', '12345678901234567890', 'qwertyuiopasdfgh', 'qwertyuiop123456', 'iloveyouiloveyou', 'letmeinletmeinletmein', 'correct horse battery staple', 'this is my password', 'my very secure password'])
 export function validatePassword(password: string) {
   const length = Array.from(password).length
-  if (length < 15 || length > 1024 || encoder.encode(password).length > 4096) throw new ApiError('PASSWORD_POLICY', 'Use a passphrase containing 15–1024 characters.', 422)
+  if (length < 8 || length > 1024 || encoder.encode(password).length > 4096) throw new ApiError('PASSWORD_POLICY', 'Use a password containing 8–1024 characters.', 422)
   const normalized = password.normalize('NFKC').toLowerCase().trim()
   if (weak.has(normalized) || new Set(normalized.replace(/\s/g, '')).size < 4 || /^(.)\1+$/u.test(normalized) || /^(1234567890|0123456789|abcdefghijklmnopqrstuvwxyz|qwertyuiop|password|welcome|administrator|letmein|iloveyou|كلمةالمرور)+[\d\p{P}\p{S}]*$/u.test(normalized.replace(/\s/g, ''))) throw new ApiError('PASSWORD_WEAK', 'Choose a less common passphrase.', 422)
 }

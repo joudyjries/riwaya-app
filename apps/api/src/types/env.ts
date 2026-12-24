@@ -10,8 +10,25 @@ export interface D1DatabaseBinding {
   batch(statements: D1PreparedStatementBinding[]): Promise<{ success: boolean; results?: unknown[]; meta?: { changes?: number; [key: string]: unknown } }[]>
 }
 
+export interface R2HttpMetadata {
+  contentType?: string
+  cacheControl?: string
+}
+
+export interface R2ObjectBodyBinding {
+  key: string
+  size: number
+  etag?: string
+  httpEtag?: string
+  httpMetadata?: R2HttpMetadata
+  arrayBuffer(): Promise<ArrayBuffer>
+}
+
 export interface R2BucketBinding {
   head(key: string): Promise<unknown | null>
+  get?(key: string): Promise<R2ObjectBodyBinding | null>
+  put?(key: string, value: ArrayBuffer | Uint8Array | ReadableStream | string, options?: { httpMetadata?: R2HttpMetadata }): Promise<unknown>
+  delete?(key: string): Promise<void>
 }
 
 export interface EnvBindings {

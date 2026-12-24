@@ -16,7 +16,7 @@ export function PricingPlanCard({ plan, compact = false }: PricingPlanCardProps)
   const { t, i18n } = useTranslation()
 
   return (
-    <article className={cn('relative flex flex-col rounded-card border p-6 shadow-sm sm:p-8', plan.featured ? 'border-brand-primary bg-brand-primary text-ivory shadow-lift' : 'border-divider bg-surface', compact && 'p-5 sm:p-6')}>
+    <article className={cn('relative flex flex-col rounded-card border p-6 shadow-sm sm:p-8', plan.featured ? 'border-brand-champagne/65 bg-brand-primary text-ivory shadow-lift' : 'surface-card', compact && 'p-5 sm:p-6')}>
       {plan.featured && <Badge className="absolute end-6 top-6" tone="gold">{t('pricing.popular')}</Badge>}
       <h3 className={cn('font-display text-3xl', plan.featured ? 'text-ivory' : 'text-heading')}>{t(plan.titleKey)}</h3>
       <p className={cn('mt-3 min-h-14 text-sm leading-6', plan.featured ? 'text-ivory/60' : 'text-muted')}>{t(plan.descriptionKey)}</p>

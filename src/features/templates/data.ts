@@ -22,8 +22,8 @@ export const templateStyles = [
 ] as const
 
 export const templateColors = [
-  { id: 'plum', labelKey: 'templates.colors.plum', hex: '#3D2B49' },
-  { id: 'champagne', labelKey: 'templates.colors.champagne', hex: '#E5CFA3' },
+  { id: 'plum', labelKey: 'templates.colors.plum', hex: '#241230' },
+  { id: 'champagne', labelKey: 'templates.colors.champagne', hex: '#F4D9A4' },
   { id: 'lavender', labelKey: 'templates.colors.lavender', hex: '#9E8FB0' },
   { id: 'terracotta', labelKey: 'templates.colors.terracotta', hex: '#D6B8A7' },
   { id: 'olive', labelKey: 'templates.colors.olive', hex: '#B1AA8C' },

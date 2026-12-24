@@ -1,24 +1,24 @@
 .occasions-section {
-  --occasion-width: clamp(14.5rem, 73vw, 19.5rem);
+  --occasion-width: clamp(14.5rem, 70vw, 18.25rem);
   --occasion-gutter: max(1rem, (100% - 76rem) / 2);
   position: relative;
   isolation: isolate;
-  padding-block: clamp(2rem, 7vw, 6rem) 2rem;
-  color: var(--color-content);
-  background: var(--color-canvas);
+  padding-block: clamp(2.5rem, 6vw, 5rem) 2.75rem;
+  color: #fff7ea;
+  background: transparent;
 }
 
 .occasions-section::before {
   position: absolute;
   z-index: -1;
-  inset: 5% 0 0;
+  inset: -8% 0;
   content: '';
   pointer-events: none;
-  background: radial-gradient(ellipse 75% 47% at 50% 58%, #b77c3e13, transparent);
+  background: radial-gradient(ellipse 78% 54% at 50% 48%, rgb(145 116 159 / 28%), transparent 74%);
 }
 
 .occasions-section:lang(en) {
-  font-family: "Jost", sans-serif;
+  font-family: "El Messiri", sans-serif;
 }
 
 .occasion-heading {
@@ -33,9 +33,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
-  color: var(--color-brand-gold);
-  font-size: 0.82rem;
-  font-weight: 400;
+  color: #fceac7;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
 .occasion-kicker::before,
@@ -43,7 +43,7 @@
   content: '';
   width: 2rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #eac489a1);
+  background: linear-gradient(90deg, transparent, rgb(244 217 164 / 70%));
 }
 
 .occasion-kicker::after {
@@ -51,12 +51,12 @@
 }
 
 .occasion-heading h2 {
-  margin-top: 0.7rem;
+  margin-top: 0.55rem;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 8vw, 3.75rem);
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--color-heading);
+  font-size: clamp(2.1rem, 8vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #fff7ea;
 }
 
 .occasion-heading h2 span {
@@ -64,29 +64,29 @@
 }
 
 .occasion-heading h2 span:last-child {
-  color: var(--color-brand-gold);
-  background: linear-gradient(108deg, #eab96f, #fff0c1 43%, #e9b86c 75%, #ffe1a5);
+  color: #f4d9a4;
+  background: linear-gradient(108deg, #fceac7 12%, #f4d9a4 56%, #d9b676 92%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .occasion-heading h2:lang(en) {
-  font-size: clamp(2.8rem, 10.5vw, 4.5rem);
-  line-height: 1.02;
+  font-size: clamp(2.6rem, 9.5vw, 4.2rem);
+  line-height: 1.08;
 }
 
 .occasion-intro {
-  max-width: 27em;
-  margin: 0.6rem auto 0;
-  font-size: clamp(0.9rem, 3.7vw, 1rem);
-  font-weight: 300;
+  max-width: 28em;
+  margin: 0.65rem auto 0;
+  font-size: clamp(0.9rem, 3.7vw, 1.02rem);
+  font-weight: 400;
   line-height: 1.75;
-  color: var(--color-muted);
+  color: #e4d6ed;
   text-wrap: balance;
 }
 
 .occasion-intro:lang(en) {
-  font-family: "Jost", sans-serif;
+  font-family: "El Messiri", sans-serif;
   font-weight: 400;
   line-height: 1.7;
 }
@@ -95,9 +95,10 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.6rem;
-  color: var(--color-brand-gold);
-  font-size: 0.7rem;
+  margin-top: 0.7rem;
+  color: #f4d9a4;
+  font-size: 0.74rem;
+  font-weight: 500;
 }
 
 .occasion-swipe span {
@@ -109,13 +110,13 @@
 
 .occasion-gallery {
   display: flex;
-  gap: clamp(1rem, 2.5vw, 1.75rem);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--occasion-gutter);
-  padding: 1rem var(--occasion-gutter) 1.75rem;
+  padding: 1.5rem var(--occasion-gutter) 1.75rem;
   list-style: none;
 }
 
@@ -134,20 +135,20 @@
   isolation: isolate;
   display: block;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
-  border: 1px solid #d5ab729c;
-  border-radius: 12rem 12rem 1.25rem 1.25rem;
-  background: var(--color-surface);
-  box-shadow: 0 1.1rem 2rem #10070f47, 0 0 1.5rem #d0984e0a;
-  transition: border-color 300ms, box-shadow 300ms;
+  aspect-ratio: 3 / 4.15;
+  border: 1px solid rgb(230 216 237 / 32%);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #91749f 0%, #735481 58%, #5e416e 100%);
+  box-shadow: 0 1.15rem 2.6rem rgb(24 10 34 / 28%), inset 0 1px 0 rgb(255 247 234 / 24%);
+  transition: border-color 260ms, box-shadow 260ms, transform 260ms;
 }
 
 .occasion-cover::before {
   position: absolute;
   z-index: 3;
-  inset: 0.5rem;
-  border: 1px solid #f4d19745;
-  border-radius: inherit;
+  inset: 0.45rem;
+  border: 1px solid rgb(252 234 199 / 18%);
+  border-radius: 1.15rem;
   content: '';
   pointer-events: none;
 }
@@ -157,9 +158,9 @@
   z-index: 2;
   inset: 0;
   content: '';
-  background: linear-gradient(122deg, transparent 38%, #ffdc7f10 52%, transparent 68%);
+  background: linear-gradient(122deg, transparent 38%, rgb(252 234 199 / 14%) 52%, transparent 68%);
   opacity: 0;
-  transition: opacity 450ms;
+  transition: opacity 400ms;
   pointer-events: none;
 }
 
@@ -169,77 +170,79 @@
   height: 100%;
   position: absolute;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 28%;
 }
 
 .occasion-shade {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, #2414210d 26%, #24142114 42%, #1b101bce 69%, #1b101bfa);
+  background: linear-gradient(180deg, rgb(145 116 159 / 4%) 22%, rgb(115 84 129 / 18%) 44%, rgb(104 75 120 / 84%) 66%, rgb(92 64 108 / 96%) 100%);
 }
 
 .occasion-number {
   position: absolute;
   z-index: 2;
-  top: 1.3rem;
-  inset-inline: 0;
-  width: fit-content;
-  margin-inline: auto;
-  color: #ffe4ae;
-  text-shadow: 0 1px 6px #160918;
-  font: 400 0.7rem/1 "Jost", sans-serif;
-  letter-spacing: 0.16em;
+  top: 1.05rem;
+  inset-inline-start: 1.15rem;
+  color: #fceac7;
+  text-shadow: 0 1px 6px rgb(36 18 48 / 70%);
+  font: 500 0.72rem/1 "El Messiri", sans-serif;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
 }
 
 .occasion-caption {
   position: absolute;
   z-index: 2;
-  inset-inline: 1.5rem;
-  bottom: 1.4rem;
+  inset-inline: 1.25rem;
+  bottom: 1.25rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .occasion-rule {
   display: block;
   height: 1px;
-  width: 1.75rem;
-  margin-bottom: 0.6rem;
-  background: linear-gradient(90deg, #f8dca8b3, #f8dca81a);
-}
-
-.occasion-rule:dir(rtl) {
-  scale: -1 1;
+  width: 2.25rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, transparent, #f4d9a4, transparent);
 }
 
 .occasion-card-title {
-  color: var(--color-heading);
+  color: #fff7ea;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 6.7vw, 1.95rem);
-  font-weight: 400;
-  line-height: 1.5;
+  font-size: clamp(1.45rem, 5.8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .occasion-note {
-  min-height: 2.5em;
-  color: #ebd6c6;
-  font-size: 0.78rem;
-  font-weight: 300;
-  line-height: 1.8;
+  min-height: 2.4em;
+  margin-top: 0.2rem;
+  color: #efe4f5;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 .occasion-discover {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.6rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #f8dca82b;
-  color: #f7d291;
-  font-size: 0.7rem;
-  line-height: 1.6;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid rgb(244 217 164 / 45%);
+  border-radius: 999px;
+  background: rgb(65 39 79 / 45%);
+  color: #fceac7;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 200ms, border-color 200ms;
 }
 
 .occasion-discover svg,
@@ -268,15 +271,15 @@
   width: 2.75rem;
   height: 2.75rem;
   flex-shrink: 0;
-  color: var(--color-brand-gold);
-  border: 1px solid #e6bf805c;
+  color: #fceac7;
+  border: 1px solid rgb(244 217 164 / 42%);
   border-radius: 50%;
-  background: #e6bf8006;
-  transition: background-color 200ms, border-color 200ms;
+  background: rgb(65 39 79 / 52%);
+  transition: background-color 200ms, border-color 200ms, color 200ms;
 }
 
 .occasion-controls button:disabled {
-  opacity: 0.28;
+  opacity: 0.32;
   cursor: default;
 }
 
@@ -286,27 +289,28 @@
   justify-content: center;
   gap: 0.4rem;
   flex: 1;
-  color: var(--color-brand-gold);
-  font: 400 0.75rem/1 "Jost", sans-serif;
+  color: #fceac7;
+  font: 500 0.75rem/1 "El Messiri", sans-serif;
   letter-spacing: 0.08em;
 }
 
 .occasion-count > span:last-child {
-  opacity: 0.6;
+  opacity: 0.62;
 }
 
 .occasion-progress {
   overflow: hidden;
   width: clamp(2rem, 8vw, 6rem);
-  height: 1px;
-  background: #e6bf8033;
+  height: 2px;
+  border-radius: 99px;
+  background: rgb(244 217 164 / 24%);
 }
 
 .occasion-progress span {
   display: block;
   width: 100%;
   height: 100%;
-  background: #e6bf80;
+  background: #f4d9a4;
   transform-origin: 0 50%;
 }
 
@@ -315,11 +319,12 @@
   min-height: 2.75rem;
   align-items: center;
   gap: 0.4rem;
-  color: #f8dca8;
-  font-size: 0.72rem;
+  color: #fceac7;
+  font-size: 0.82rem;
+  font-weight: 600;
   white-space: nowrap;
   text-underline-offset: 0.45em;
-  text-decoration-color: #e6bf8066;
+  text-decoration-color: rgb(244 217 164 / 65%);
 }
 
 .occasion-controls:dir(ltr) svg,
@@ -331,26 +336,34 @@
 .occasion-cover:focus-visible,
 .occasion-controls button:focus-visible,
 .occasion-all:focus-visible {
-  outline: 2px solid var(--color-brand-champagne);
+  outline: 2px solid #f4d9a4;
   outline-offset: 4px;
 }
 
 @media (hover: hover) {
   .occasion-cover:hover {
-    border-color: #fbe0ad;
-    box-shadow: 0 1.1rem 2.2rem #10070f59, 0 0 1.5rem #d0984e24;
+    transform: translateY(-4px);
+    border-color: rgb(244 217 164 / 68%);
+    box-shadow: 0 1.4rem 3rem rgb(24 10 34 / 36%), 0 0 1.6rem rgb(244 217 164 / 16%);
   }
 
   .occasion-cover:hover::after {
     opacity: 1;
   }
 
+  .occasion-cover:hover .occasion-discover {
+    background: rgb(36 18 48 / 72%);
+    border-color: #f4d9a4;
+  }
+
   .occasion-controls button:enabled:hover {
-    border-color: #fbe0ad;
-    background: #e6bf801a;
+    border-color: #f4d9a4;
+    background: rgb(115 84 129 / 68%);
+    color: #fff7ea;
   }
 
   .occasion-all:hover {
+    color: #fff7ea;
     text-decoration-line: underline;
   }
 }
@@ -361,16 +374,12 @@
     padding-bottom: 3rem;
   }
 
-  .occasion-navigation {
-    justify-content: space-between;
-  }
-
   .occasion-controls {
     width: 22rem;
   }
 
   .occasion-all {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 }
 
@@ -390,21 +399,6 @@
     --occasion-gutter: max(2.5rem, (100% - 76rem) / 2);
   }
 
-  .occasion-heading {
-    flex-direction: row;
-    align-items: end;
-    justify-content: space-between;
-    text-align: start;
-  }
-
-  .occasion-kicker {
-    justify-content: start;
-  }
-
-  .occasion-kicker::before {
-    display: none;
-  }
-
   .occasion-heading h2 span {
     display: inline;
   }
@@ -414,19 +408,11 @@
   }
 
   .occasion-heading h2 {
-    font-size: 3.25rem;
-  }
-
-  .occasion-intro {
-    margin-inline: 0;
-  }
-
-  .occasion-swipe {
-    margin-bottom: 0.2rem;
+    font-size: 3.35rem;
   }
 
   .occasion-gallery {
-    padding-top: 2.5rem;
+    padding-top: 2.25rem;
     padding-bottom: 2rem;
   }
 }

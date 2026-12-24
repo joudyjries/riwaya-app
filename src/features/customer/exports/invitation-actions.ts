@@ -29,7 +29,7 @@ export async function createQrCanvas(url: string) {
   const count = qr.getModuleCount(), cell = 12, margin = 4
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = (count + margin * 2) * cell
   const context = canvas.getContext('2d'); if (!context) throw new Error('canvasUnavailable')
-  context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); context.fillStyle = '#241421'
+  context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); context.fillStyle = '#241230'
   for (let row = 0; row < count; row++) for (let column = 0; column < count; column++) if (qr.isDark(row, column)) context.fillRect((column + margin) * cell, (row + margin) * cell, cell, cell)
   return canvas
 }

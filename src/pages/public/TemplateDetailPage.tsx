@@ -134,7 +134,7 @@ export default function TemplateDetailPage() {
 
       {similarTemplates.length > 0 && <section className="section-shell bg-canvas"><div className="container-shell"><SectionHeading eyebrow={t('templates.similarEyebrow')} title={t('templates.similarTemplates')} description={t('templates.similarDescription')} /><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{similarTemplates.map((similar) => <TemplateCard key={similar.id} template={similar} />)}</div></div></section>}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-champagne/60 bg-surface/95 p-3 shadow-lift backdrop-blur-md lg:hidden"><div className="mx-auto flex max-w-lg gap-2"><Link className="button button-gold flex-1" to={actionHref}>{actionLabel}<ArrowUpLeft aria-hidden="true" size={16} /></Link>{isReady && <Link className="button button-outline" to={`/templates/${template.slug}/preview`} aria-label={t('templates.openPreview')}><ExternalLink aria-hidden="true" size={17} /></Link>}</div></div>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-champagne/30 bg-brand-primary/95 p-3 shadow-lift backdrop-blur-md lg:hidden"><div className="mx-auto flex max-w-lg gap-2"><Link className="button button-gold flex-1" to={actionHref}>{actionLabel}<ArrowUpLeft aria-hidden="true" size={16} /></Link>{isReady && <Link className="button button-outline" to={`/templates/${template.slug}/preview`} aria-label={t('templates.openPreview')}><ExternalLink aria-hidden="true" size={17} /></Link>}</div></div>
     </>
   )
 }

@@ -1,19 +1,17 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { ArrowUpLeft, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
+import { ArrowUpLeft, ChevronLeft, ChevronRight, Expand, ExternalLink, Link2, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
 import { siteConfig } from '@/config/site'
 import { SocialIcon } from '@/components/shared/social-icon'
-import { getLocalizedText } from '@/lib/localization'
-import { ResponsiveImage } from '@/components/shared/responsive-image'
-import { galleryImageSources } from './image-sources'
-import type { GalleryDesign } from './gallery-designs'
+import { publicTemplateReference, resolvePublicTemplateImage } from '@/services/public-templates.service'
+import type { PublicTemplateRecord } from '../../../packages/shared/src/templates'
 
 interface DesignLightboxProps {
-  design: GalleryDesign
-  designs: GalleryDesign[]
-  onSelect: (design: GalleryDesign) => void
+  design: PublicTemplateRecord
+  designs: PublicTemplateRecord[]
+  onSelect: (design: PublicTemplateRecord) => void
   onClose: () => void
 }
 
@@ -22,12 +20,16 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
-  const name = getLocalizedText(design.name, i18n.language)
-  const category = t('designGallery.categories.' + design.category)
+  const isArabic = i18n.language.startsWith('ar')
+  const name = isArabic ? design.nameAr : design.nameEn
+  const category = isArabic ? design.categoryNameAr : design.categoryNameEn
+  const description = isArabic ? design.descriptionAr : design.descriptionEn
+  const reference = publicTemplateReference(design)
+  const fullImageUrl = resolvePublicTemplateImage(design.previewImage, 'full')
   const index = Math.max(0, designs.findIndex((item) => item.id === design.id))
   const rtl = i18n.dir() === 'rtl'
   const whatsapp = new URL(siteConfig.whatsappUrl)
-  whatsapp.searchParams.set('text', t('designGallery.requestMessage', { name, category, reference: design.reference, url: window.location.href }))
+  whatsapp.searchParams.set('text', t('designGallery.requestMessage', { name, category, reference, url: window.location.href }))
 
   useEffect(() => {
     const element = dialog.current
@@ -46,6 +48,7 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
   }, [])
 
   function move(direction: number) {
+    if (designs.length === 0) return
     onSelect(designs[(index + direction + designs.length) % designs.length])
   }
 
@@ -53,10 +56,10 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       move((event.key === 'ArrowLeft') === rtl ? 1 : -1)
-    } else if (event.key === 'Home') {
+    } else if (event.key === 'Home' && designs.length > 0) {
       event.preventDefault()
       onSelect(designs[0])
-    } else if (event.key === 'End') {
+    } else if (event.key === 'End' && designs.length > 0) {
       event.preventDefault()
       onSelect(designs[designs.length - 1])
     }
@@ -66,9 +69,11 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
     <dialog className="design-lightbox" ref={dialog} aria-labelledby="design-preview-title" onCancel={(event) => { event.preventDefault(); onClose() }} onKeyDown={navigate} onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <div className="design-lightbox-shell">
         <div className="design-lightbox-top">
-          <span className="design-lightbox-brand" lang="en" dir="ltr">RIWAYA <span>/ {design.reference}</span></span>
+          <span className="design-lightbox-brand" lang="en" dir="ltr">RIWAYA <span>/ {reference}</span></span>
           <div className="design-lightbox-tools">
-            <a href={design.image + '-full.webp'} target="_blank" rel="noopener noreferrer" aria-label={t('designGallery.fullSize')} title={t('designGallery.fullSize')}><Expand aria-hidden="true" size={18} strokeWidth={1.3} /></a>
+            {fullImageUrl && (
+              <a href={fullImageUrl} target="_blank" rel="noopener noreferrer" aria-label={t('designGallery.fullSize')} title={t('designGallery.fullSize')}><Expand aria-hidden="true" size={18} strokeWidth={1.3} /></a>
+            )}
             <button type="button" ref={closeButton} onClick={onClose} aria-label={t('common.close')}><X aria-hidden="true" size={21} strokeWidth={1.3} /></button>
           </div>
         </div>
@@ -82,10 +87,32 @@ export function DesignLightbox({ design, designs, onSelect, onClose }: DesignLig
             const y = point.clientY - start.y
             if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.4) move((x < 0) === rtl ? 1 : -1)
           }}>
-            <ResponsiveImage key={design.id} {...galleryImageSources(design, 'full')} sizes="(min-width: 1024px) 70vw, calc(100vw - 3rem)" alt={t('designGallery.imageAlt', { name, category })} width={design.width} height={design.height} defer={false} />
+            {fullImageUrl ? (
+              <img key={design.id} src={fullImageUrl} alt={t('designGallery.imageAlt', { name, category })} decoding="async" />
+            ) : (
+              <div className="design-card-placeholder">
+                <Link2 size={36} strokeWidth={1.4} />
+                <span>{name}</span>
+              </div>
+            )}
           </figure>
           <div className="design-lightbox-info">
-            <div className="design-lightbox-name"><p>{category}</p><h2 id="design-preview-title">{name}</h2></div>
+            <div className="design-lightbox-name">
+              <p>{category}</p>
+              <h2 id="design-preview-title">{name}</h2>
+              {description && <p className="design-lightbox-description">{description}</p>}
+            </div>
+            {design.demoUrl && (
+              <a
+                className="button button-outline design-lightbox-demo"
+                href={design.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ExternalLink aria-hidden="true" size={16} strokeWidth={1.5} />
+                <span>{t('templates.openPreview')}</span>
+              </a>
+            )}
             <div className="design-lightbox-actions">
               <Link className="button button-gold design-lightbox-choose" to={'/create-invitation?' + new URLSearchParams({ template: design.id }).toString()}>{t('templates.chooseTemplate')}<ArrowUpLeft aria-hidden="true" size={16} strokeWidth={1.3} /></Link>
               <a className="design-lightbox-request" href={whatsapp.toString()} target="_blank" rel="noopener noreferrer" aria-label={t('designGallery.request')} title={t('designGallery.request')}><SocialIcon name="whatsapp" size={22} /></a>

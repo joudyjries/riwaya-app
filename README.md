@@ -112,3 +112,62 @@ npm run dev
 ```
 
 لتوجيه زر واتساب إلى رقم العمل الفعلي، عرّف `VITE_WHATSAPP_URL` في بيئة النشر. القيمة الافتراضية تفتح WhatsApp برسالة جاهزة دون رقم مضمّن.
+
+## تطوير واختبار الـ Backend وإدارة قاعدة بيانات D1 محلياً
+
+الواجهة الخلفية مبنية داخل `apps/api` باستخدام **Hono + TypeScript + Cloudflare Workers + D1**، وتُحفَظ بيانات D1 المحلية بشكل دائم في `apps/api/.wrangler/state/v3` عبر `--persist-to .wrangler/state` بحيث تبقى البيانات محفوظة بعد إيقاف السيرفر وإعادة تشغيله.
+
+### 1. التشغيل المحلي (Windows PowerShell)
+
+```powershell
+# تطبيق هجرات D1 المحلية (دون حذف أي بيانات موجودة)
+npm.cmd run db:migrate:local
+
+# تشغيل الـ Backend فقط مع طباعة روابط API وSwagger وLocal Explorer
+npm.cmd run dev:api
+
+# أو تشغيل الواجهة الأمامية (5160) والخلفية (8787) معاً
+npm.cmd run dev:all
+```
+
+### 2. روابط أدوات التطوير المحلية (متاحة محلياً فقط)
+
+| الأداة | الرابط المحلي |
+| --- | --- |
+| API Base | `http://127.0.0.1:8787/api/v1` |
+| Health / Readiness | `http://127.0.0.1:8787/api/v1/health` · `http://127.0.0.1:8787/api/v1/ready` |
+| Swagger UI (`@hono/swagger-ui`) | `http://127.0.0.1:8787/docs` |
+| OpenAPI 3.1 JSON | `http://127.0.0.1:8787/openapi.json` |
+| Cloudflare Local Explorer (D1 Studio) | `http://127.0.0.1:8787/cdn-cgi/local/explorer` (أو اضغط مفتاح `e` داخل نافذة `wrangler dev`) |
+
+> **الأمان:** مسارات `/docs` و`/openapi.json` و`/docs/init.js` مقيّدة حصراً بـ `ENVIRONMENT === 'local'` وعناوين Loopback فقط، وتعيد `404 NOT_FOUND` تلقائياً في `staging` و`production`.
+
+### 3. اختبار المسارات المحمية داخل Swagger UI
+
+لا يتم تجاوز أي فحص أمان (Session Cookie / CSRF / Origin / RBAC / Recent Auth):
+
+1. افتح `http://127.0.0.1:8787/docs`.
+2. إن لم يكن لديك حساب مدير محلي بعد، أنشئه عبر `npm.cmd run auth:bootstrap-admin:local`.
+3. نفّذ `POST /api/v1/auth/login` بالبريد أو الهاتف وكلمة المرور؛ سيضبط الخادم كوكي الجلسة الحقيقي `HttpOnly` (`riwaya_session_local`) وستقوم واجهة Swagger بمزامنة `X-Riwaya-CSRF` في الذاكرة تلقائياً.
+4. بعدها يمكنك اختبار جميع المسارات المحمية (`GET /api/v1/auth/me`، `GET /api/v1/admin/customers`، `GET /api/v1/customer/invitations` وغيرها). عند انتهاء مهلة المصادقة الحديثة للعمليات الحساسة (15 دقيقة) نفّذ `POST /api/v1/auth/reauthenticate`.
+
+### 4. إدارة قاعدة بيانات D1 المحلية (Cloudflare Local Explorer)
+
+- افتح `http://127.0.0.1:8787/cdn-cgi/local/explorer` أثناء تشغيل `npm.cmd run dev:api` لعرض جداول قاعدة `riwaya-db-local` (`users`، `customers`، `sessions`، `account_tokens`، `recovery_requests`، `auth_rate_limits`، `invitations`) واستعراض الصفوف والأعمدة وتشغيل استعلامات SQL مباشرةً.
+- للتحقق من سلامة الجداول والهجرات عبر سطر الأوامر:
+
+```powershell
+npm.cmd run auth:db:validate
+npm.cmd --workspace @riwaya/api run db:migrate:local:dry
+```
+
+### 5. أوامر الفحص والاختبار والبناء
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run test:api
+npm.cmd run auth:test
+npm.cmd run test:domain
+npm.cmd run build
+```

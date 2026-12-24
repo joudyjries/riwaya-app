@@ -16,7 +16,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <SeoMeta title={t('navigation.howItWorks')} description={t('howItWorks.description')} />
-      <section className="relative overflow-hidden bg-canvas py-20 text-ivory lg:py-28">
+      <section className="riwaya-dark-section relative overflow-hidden border-b border-brand-champagne/15 bg-brand-primary/35 py-20 text-ivory lg:py-28">
         <div className="editorial-grid absolute inset-0 opacity-60" />
         <div className="container-shell relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
         </div>
       </AnimatedSection>
 
-      <section className="section-shell bg-canvas text-ivory">
+      <section className="riwaya-dark-section section-shell border-t border-brand-champagne/15 bg-brand-primary/45 text-ivory">
         <div className="container-shell text-center">
           <p className="eyebrow">{t('home.finalEyebrow')}</p>
           <h2 className="mx-auto mt-4 max-w-2xl font-display text-5xl leading-none sm:text-6xl">{t('home.finalTitle')}</h2>

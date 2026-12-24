@@ -1,5 +1,505 @@
-.riwaya-auth{--ra-gold:#f8dca8;min-height:75svh;padding:clamp(28px,6vw,76px) 18px 48px;background:radial-gradient(ellipse at 10% 12%,#7d553720,transparent 65%),#241421;color:#fff7e9;display:grid;place-items:center;isolation:isolate;position:relative}
-.riwaya-auth:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--satin-texture,none) center/cover;opacity:.1;pointer-events:none}
-.ra-card{width:min(100%,470px);padding:clamp(24px,5vw,42px);border:1px solid #f8dca82c;border-radius:26px;background:linear-gradient(145deg,#3b22326b,#241421c4);box-shadow:0 24px 70px #1007102b}
-.ra-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.ra-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.ra-brand .home-crest{width:63px;height:68px;display:block;background-position:center;background-size:contain;background-repeat:no-repeat}.ra-brand .home-wordmark{display:block;width:132px;height:42px;background-position:center;background-size:contain;background-repeat:no-repeat}.ra-language{font-size:11px;color:#f8dca8;background:none;border:0;padding:10px 0;cursor:pointer}.ra-rule{height:1px;background:linear-gradient(90deg,transparent,#f8dca85c,transparent);margin:27px 0 30px}.ra-card h1{font-size:clamp(27px,6vw,37px);font-weight:500;line-height:1.75;color:#fff7e9}.ra-subtitle{color:#d7bec1;font-size:13px;line-height:2.2;margin:8px 0 28px}.ra-form{display:grid;gap:19px}.ra-field{display:grid;gap:9px;font-size:13px;min-width:0}.ra-field label{color:#f8dca8}.ra-field input,.ra-field select,.ra-field textarea{width:100%;min-width:0;border:1px solid #f8dca83e;border-radius:14px;background:#1f131ecd;color:#fff7e9;padding:14px 15px;outline:none;min-height:50px;line-height:1.7}.ra-field input:focus,.ra-field select:focus,.ra-field textarea:focus{border-color:#f8dca8;box-shadow:0 0 0 3px #f8dca814}.ra-field textarea{min-height:105px;resize:vertical}.ra-password{position:relative}.ra-password input{padding-inline-end:52px}.ra-password button{position:absolute;inset-inline-end:5px;top:3px;height:44px;width:44px;display:grid;place-items:center;background:transparent;border:0;color:#d7bec1;cursor:pointer}.ra-options{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;align-items:center;font-size:12px;color:#e3cda9}.ra-options label{display:flex;gap:8px;align-items:center}.ra-options input{accent-color:#f8dca8;width:17px;height:17px}.ra-options a,.ra-link{color:#f8dca8;text-underline-offset:5px}.ra-button{min-height:50px;border:1px solid #fae1b4;background:linear-gradient(105deg,#ffebc1,#e8bf7b);color:#241421;border-radius:999px;padding:12px 25px;font-weight:600;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:9px}.ra-button:disabled{opacity:.55;cursor:wait}.ra-button--outline{background:transparent;color:#f8dca8;border-color:#f8dca855}.ra-support{display:block;text-align:center;font-size:11px;color:#cdb4b9;margin-top:27px;line-height:2.1}.ra-error{color:#ffc7be;font-size:11px;line-height:1.9}.ra-alert{padding:13px 15px;border:1px solid #db9a7f66;border-radius:13px;font-size:12px;line-height:2.2;margin:14px 0;color:#ffddce;background:#6c3e2e1f}.ra-success{color:#f8dca8;border-color:#f8dca866}.ra-loading{height:4px;width:70px;margin:26px auto;background:#f8dca8;border-radius:9px;animation:ra-pulse 1.4s ease-in-out infinite}.ra-link-box{overflow-wrap:anywhere;white-space:pre-wrap;user-select:all;direction:ltr;text-align:left;font-family:Jost,sans-serif;font-size:12px;padding:16px;border:1px solid #f8dca844;border-radius:13px;margin:14px 0}.ra-grid{display:grid;gap:17px}.ra-grid>*{min-width:0}.ra-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ra-note{font-size:12px;line-height:2.2;opacity:.72}.ra-session{border-bottom:1px solid #f8dca828;padding:18px 0;display:grid;gap:8px}.ra-session p{font-size:12px;opacity:.7;line-height:2}.ra-panel-form .ra-field input,.ra-panel-form .ra-field textarea,.ra-panel-form .ra-field select{color:inherit}.ra-panel-form{display:grid;gap:20px}.ra-table{display:grid;gap:12px}.ra-customer-row{width:100%;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px;border:1px solid #b08a573b;border-radius:18px;text-align:start;background:#fff2;color:inherit;cursor:pointer}.ra-customer-row span{display:grid;gap:9px;min-width:0;overflow-wrap:anywhere}.ra-badge{font-size:11px;padding:6px 12px;border:1px solid #af8c5770;border-radius:99px;white-space:nowrap}.ra-customer-sheet{max-width:620px;width:100%;max-height:90svh;overflow:auto;background:#30202b;color:#fff7e9;border:1px solid #f8dca855;border-radius:24px;padding:25px}.ra-customer-sheet::backdrop{background:#160c17a8;backdrop-filter:blur(8px)}.ra-customer-sheet h2{color:#f8dca8;font-size:24px;margin-bottom:18px}.ra-customer-sheet .ra-field input{color:#fff7e9}.ra-dialog-close{margin-inline-start:auto;display:block;background:none;color:#f8dca8;padding:8px 12px;border:0;cursor:pointer}
-@keyframes ra-pulse{50%{opacity:.3;transform:scaleX(.55)}}@media(prefers-reduced-motion:reduce){.ra-loading{animation:none}}@media(max-width:360px){.ra-card{padding:21px}.ra-brand .home-crest{width:48px;height:56px}.ra-brand .home-wordmark{width:105px}.ra-language{font-size:10px}}@media(min-width:640px){.ra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.riwaya-auth {
+  --ra-gold: #b9985e;
+  --ra-champagne: #f4d9a4;
+  min-height: 100dvh;
+  padding: clamp(28px, 6vw, 72px) 18px 56px;
+  background:
+    radial-gradient(ellipse 65% 48% at 14% 12%, rgb(145 116 159 / 28%), transparent 64%),
+    radial-gradient(ellipse 58% 45% at 88% 86%, rgb(115 84 129 / 34%), transparent 66%),
+    linear-gradient(155deg, #241230 0%, #41274f 52%, #241230 100%);
+  color: #241230;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+}
+
+.riwaya-auth::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--riwaya-luminous-satin, none) center / cover no-repeat;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.ra-card {
+  width: min(100%, 468px);
+  border: 1.5px solid rgb(244 217 164 / 48%);
+  border-radius: 26px;
+  background: linear-gradient(150deg, #e6d8ed 0%, #d8c6e3 100%);
+  box-shadow: 0 28px 72px rgb(16 6 24 / 48%);
+  overflow: hidden;
+  padding: 0 clamp(22px, 5vw, 34px) clamp(24px, 5vw, 34px);
+}
+
+.ra-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: calc(clamp(22px, 5vw, 34px) * -1);
+  padding: 20px clamp(22px, 5vw, 34px);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(185 152 94 / 16%), transparent 60%),
+    linear-gradient(135deg, #351d44 0%, #241230 100%);
+  border-bottom: 1px solid rgb(244 217 164 / 28%);
+}
+
+.ra-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  mix-blend-mode: lighten;
+  filter: contrast(1.2);
+}
+
+.ra-brand .home-crest {
+  width: 52px;
+  height: 52px;
+  display: block;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.ra-brand .home-wordmark {
+  display: block;
+  width: 120px;
+  height: 36px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.ra-language {
+  font-size: 12px;
+  font-weight: 500;
+  color: #fceac7;
+  background: rgb(255 247 234 / 8%);
+  border: 1px solid rgb(244 217 164 / 34%);
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 34px;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ra-language:hover {
+  background: rgb(244 217 164 / 16%);
+  border-color: #f4d9a4;
+}
+
+.ra-rule {
+  height: 0;
+  margin: 0 0 24px;
+}
+
+.ra-card h1 {
+  font-size: clamp(24px, 5.5vw, 31px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #241230;
+}
+
+.ra-subtitle {
+  color: #594362;
+  font-size: 13.5px;
+  line-height: 1.85;
+  margin: 6px 0 22px;
+}
+
+.ra-form {
+  display: grid;
+  gap: 16px;
+}
+
+.ra-field {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  min-width: 0;
+  color: #241230;
+}
+
+.ra-field label {
+  color: #241230;
+  font-weight: 600;
+}
+
+.ra-field input,
+.ra-field select,
+.ra-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgb(36 18 48 / 18%);
+  border-radius: 13px;
+  background: rgb(255 255 255 / 42%);
+  color: #241230;
+  padding: 12px 15px;
+  outline: none;
+  min-height: 48px;
+  line-height: 1.65;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.ra-field input:focus,
+.ra-field select:focus,
+.ra-field textarea:focus {
+  border-color: #8f6a35;
+  background: rgb(255 255 255 / 66%);
+  box-shadow: 0 0 0 3px rgb(185 152 94 / 22%);
+}
+
+.ra-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.ra-password {
+  position: relative;
+}
+
+.ra-password input {
+  padding-inline-end: 50px;
+}
+
+.ra-password button {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 2px;
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: #594362;
+  cursor: pointer;
+}
+
+.ra-password button:hover {
+  color: #241230;
+}
+
+.ra-options {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 12.5px;
+  color: #594362;
+}
+
+.ra-options label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #241230;
+}
+
+.ra-options input {
+  accent-color: #241230;
+  width: 17px;
+  height: 17px;
+}
+
+.ra-options a,
+.ra-link {
+  color: #241230;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(143 106 53 / 65%);
+}
+
+.ra-options a:hover,
+.ra-link:hover {
+  color: #8f6a35;
+}
+
+.ra-button {
+  min-height: 48px;
+  border: 1px solid #241230;
+  background: #241230;
+  color: #fff7ea;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 8px 20px rgb(36 18 48 / 22%);
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.ra-button:hover:not(:disabled) {
+  background: #41274f;
+  border-color: #41274f;
+}
+
+.ra-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ra-button--outline {
+  background: rgb(230 216 237 / 55%);
+  color: #241230;
+  border-color: rgb(36 18 48 / 22%);
+  box-shadow: none;
+}
+
+.ra-button--outline:hover:not(:disabled) {
+  background: #e6d8ed;
+  border-color: #241230;
+}
+
+.ra-support {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #594362;
+  background: transparent;
+  border: 0;
+  margin-top: 20px;
+  padding: 6px 0;
+  line-height: 1.9;
+  cursor: pointer;
+}
+
+.ra-support:hover {
+  color: #241230;
+}
+
+.ra-error {
+  color: #9e3150;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ra-alert {
+  padding: 12px 15px;
+  border: 1px solid #d698aa;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.85;
+  margin: 14px 0;
+  color: #7d233d;
+  background: #f7dfe5;
+}
+
+.ra-success {
+  color: #2e4a24;
+  border-color: #a9c698;
+  background: #e6efdf;
+}
+
+.ra-loading {
+  height: 4px;
+  width: 76px;
+  margin: 26px auto;
+  background: linear-gradient(135deg, #241230 0%, #735481 55%, #b9985e 100%);
+  border-radius: 9px;
+  animation: ra-pulse 1.4s ease-in-out infinite;
+}
+
+.ra-link-box {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: all;
+  direction: ltr;
+  text-align: left;
+  font-family: 'El Messiri', sans-serif;
+  font-size: 12px;
+  padding: 14px;
+  color: #241230;
+  background: rgb(255 255 255 / 45%);
+  border: 1px solid rgb(36 18 48 / 16%);
+  border-radius: 13px;
+  margin: 14px 0;
+}
+
+.ra-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.ra-grid > * {
+  min-width: 0;
+}
+
+.ra-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.ra-note {
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #594362;
+}
+
+.ra-session {
+  border-bottom: 1px solid rgb(36 18 48 / 12%);
+  padding: 16px 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ra-session p {
+  font-size: 12px;
+  color: #594362;
+  line-height: 1.8;
+}
+
+.ra-panel-form {
+  display: grid;
+  gap: 18px;
+}
+
+.ra-panel-form .ra-field input,
+.ra-panel-form .ra-field textarea,
+.ra-panel-form .ra-field select {
+  color: #241230;
+}
+
+.ra-table {
+  display: grid;
+  gap: 12px;
+}
+
+.ra-customer-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 16px;
+  text-align: start;
+  background: linear-gradient(145deg, #e6d8ed 0%, #d8c6e3 100%);
+  color: #241230;
+  box-shadow: 0 6px 18px rgb(36 18 48 / 8%);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ra-customer-row:hover {
+  border-color: #b9985e;
+  background: #e6d8ed;
+}
+
+.ra-customer-row span {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ra-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border: 1px solid #d9b676;
+  background: #fceac7;
+  color: #241230;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.ra-customer-sheet {
+  max-width: 620px;
+  width: 100%;
+  max-height: 90svh;
+  overflow: auto;
+  background: linear-gradient(150deg, #e6d8ed 0%, #d8c6e3 100%);
+  color: #241230;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgb(24 10 34 / 36%);
+}
+
+.ra-customer-sheet::backdrop {
+  background: rgb(24 10 34 / 64%);
+  backdrop-filter: blur(6px);
+}
+
+.ra-customer-sheet h2 {
+  color: #241230;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.ra-customer-sheet .ra-field input {
+  color: #241230;
+}
+
+.ra-dialog-close {
+  margin-inline-start: auto;
+  display: block;
+  background: none;
+  color: #241230;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 0;
+  cursor: pointer;
+}
+
+@keyframes ra-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scaleX(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-loading {
+    animation: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .ra-card {
+    padding: 0 18px 22px;
+  }
+
+  .ra-top {
+    margin-inline: -18px;
+    padding: 16px 18px;
+  }
+
+  .ra-brand .home-crest {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ra-brand .home-wordmark {
+    width: 102px;
+  }
+
+  .ra-language {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+}
+
+@media (min-width: 640px) {
+  .ra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

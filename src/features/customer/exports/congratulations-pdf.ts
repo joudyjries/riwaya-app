@@ -32,33 +32,33 @@ export async function createCongratulationsBook(messages: GuestMessage[], invita
   const page = (cover = false) => {
     const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height
     const context = canvas.getContext('2d'); if (!context) throw new Error('canvasUnavailable')
-    context.fillStyle = cover ? '#241421' : '#FCF5EA'; context.fillRect(0, 0, width, height)
-    context.strokeStyle = cover ? '#A98757' : '#D8BC8D'; context.lineWidth = 1.4; context.strokeRect(54, 54, width - 108, height - 108)
+    context.fillStyle = cover ? '#241230' : '#FFFCF7'; context.fillRect(0, 0, width, height)
+    context.strokeStyle = cover ? '#B9985E' : '#DDD1E4'; context.lineWidth = 1.4; context.strokeRect(54, 54, width - 108, height - 108)
     context.textAlign = 'center'; context.textBaseline = 'middle'; context.direction = language === 'ar' ? 'rtl' : 'ltr'
-    context.fillStyle = '#B28C53'; context.font = '500 28px "Cormorant Garamond"'; context.fillText('R I W A Y A', width / 2, 113)
+    context.fillStyle = cover ? '#F4D9A4' : '#8F6A35'; context.font = '600 28px "El Messiri", serif'; context.fillText('R I W A Y A', width / 2, 113)
     pages.push(canvas); return { canvas, context }
   }
   const cover = page(true)
-  cover.context.fillStyle = '#F8DCA8'; cover.context.font = '400 67px Marhey'; cover.context.fillText(language === 'ar' ? 'دفتر التهاني' : 'Words to keep', width / 2, 590)
-  drawMessageOrnament(cover.context, width / 2, 720, '#C7A569')
-  cover.context.fillStyle = '#FFF7E9'; cover.context.font = '400 42px Marhey'
+  cover.context.fillStyle = '#FCEAC7'; cover.context.font = '600 67px "El Messiri", sans-serif'; cover.context.fillText(language === 'ar' ? 'دفتر التهاني' : 'Words to keep', width / 2, 590)
+  drawMessageOrnament(cover.context, width / 2, 720, '#F4D9A4')
+  cover.context.fillStyle = '#FFF7EA'; cover.context.font = '500 42px "El Messiri", sans-serif'
   canvasTextLines(cover.context, invitation.event.title[language], width - margin * 2).forEach((line, index) => cover.context.fillText(line, width / 2, 850 + index * 75))
   const date = new Intl.DateTimeFormat(dashboardLocale(language), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Damascus' }).format(new Date(invitation.event.date + 'T12:00:00+03:00'))
-  cover.context.fillStyle = '#D7BEC1'; cover.context.font = '400 28px Marhey'; cover.context.fillText(date, width / 2, 1120)
+  cover.context.fillStyle = '#D8C8E2'; cover.context.font = '400 28px "El Messiri", sans-serif'; cover.context.fillText(date, width / 2, 1120)
   let current = page(), y = 215
   for (const message of messages) {
     const text = language === 'en' ? message.messageEn ?? message.message : message.message
     let size = 33, lines: string[]
-    do { current.context.font = `400 ${size}px Marhey`; lines = canvasTextLines(current.context, text, width - margin * 2 - 30); if (lines.length * size * 1.9 + 170 <= height - 420) break; size-- } while (size > 8)
+    do { current.context.font = `400 ${size}px "El Messiri", sans-serif`; lines = canvasTextLines(current.context, text, width - margin * 2 - 30); if (lines.length * size * 1.9 + 170 <= height - 420) break; size-- } while (size > 8)
     const blockHeight = lines.length * size * 1.9 + 170
     if (y + blockHeight > height - 165) { current = page(); y = 215 }
-    current.context.fillStyle = '#3B2232'; current.context.font = `400 ${size}px Marhey`
+    current.context.fillStyle = '#241230'; current.context.font = `400 ${size}px "El Messiri", sans-serif`
     for (const [index, line] of lines.entries()) current.context.fillText(line, width / 2, y + index * size * 1.9)
     const authorY = y + lines.length * size * 1.9 + 25
-    current.context.fillStyle = '#926B38'; current.context.font = '400 25px Marhey'; current.context.fillText(language === 'en' ? message.guestNameEn ?? message.guestName : message.guestName, width / 2, authorY, width - margin * 2)
-    drawMessageOrnament(current.context, width / 2, authorY + 68, '#C8AA79')
+    current.context.fillStyle = '#8F6A35'; current.context.font = '500 25px "El Messiri", sans-serif'; current.context.fillText(language === 'en' ? message.guestNameEn ?? message.guestName : message.guestName, width / 2, authorY, width - margin * 2)
+    drawMessageOrnament(current.context, width / 2, authorY + 68, '#B9985E')
     y += blockHeight + 45
   }
-  for (const [index, canvas] of pages.entries()) { const context = canvas.getContext('2d')!; context.font = '400 23px Jost'; context.fillStyle = index === 0 ? '#D7BEC1' : '#947A62'; context.textAlign = 'center'; context.fillText(`${index + 1} / ${pages.length}`, width / 2, height - 98) }
+  for (const [index, canvas] of pages.entries()) { const context = canvas.getContext('2d')!; context.font = '400 23px "El Messiri", sans-serif'; context.fillStyle = index === 0 ? '#D8C8E2' : '#71627A'; context.textAlign = 'center'; context.fillText(`${index + 1} / ${pages.length}`, width / 2, height - 98) }
   return buildImagePdf(pages)
 }

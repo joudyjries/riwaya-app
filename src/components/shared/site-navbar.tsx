@@ -45,9 +45,6 @@ export function SiteNavbar() {
             <Globe2 aria-hidden="true" size={15} />
             {languageLabel}
           </button>
-          <Link className="button button-outline button-sm" to="/login">
-            {t('navigation.login')}
-          </Link>
           <Link className="button button-gold button-sm" to="/create-invitation">
             {t('navigation.createInvitation')}
           </Link>

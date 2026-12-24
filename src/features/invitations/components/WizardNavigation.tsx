@@ -7,12 +7,13 @@ import '../wizard-navigation.css'
 
 interface WizardNavigationProps {
   step: number
+  submitting?: boolean
   onBack: () => void
   onNext: () => void
   onSubmit: () => void
 }
 
-export function WizardNavigation({ step, onBack, onNext, onSubmit }: WizardNavigationProps) {
+export function WizardNavigation({ step, submitting = false, onBack, onNext, onSubmit }: WizardNavigationProps) {
   const { t } = useTranslation()
   const navigation = useRef<HTMLElement>(null)
 
@@ -83,7 +84,7 @@ export function WizardNavigation({ step, onBack, onNext, onSubmit }: WizardNavig
           <ArrowLeft className="wizard-navigation-direction" aria-hidden="true" size={17} />
           <span>{step === 1 ? t('wizard.backShort') : t('wizard.previous')}</span>
         </Button>
-        <Button className="wizard-navigation-next" variant="gold" type="button" onClick={step < 6 ? onNext : onSubmit}>
+        <Button className="wizard-navigation-next" variant="gold" type="button" loading={step === 6 && submitting} disabled={submitting} onClick={step < 6 ? onNext : onSubmit}>
           <span>{t(step < 6 ? 'wizard.next' : 'wizard.submitTrial')}</span>
           {step < 6 ? <ArrowRight className="wizard-navigation-direction" aria-hidden="true" size={18} /> : <Check aria-hidden="true" size={18} />}
         </Button>

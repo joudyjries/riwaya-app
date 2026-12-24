@@ -47,7 +47,7 @@ export function OpeningExperience({ data, tokens, onOpen }: InvitationSectionPro
     setOpened(true)
     onOpen()
   }
-  return <div className={`fixed inset-0 z-50 grid place-items-center px-5 ${effect === 'fade' ? 'animate-in fade-in duration-700' : ''}`} role="dialog" aria-modal="true" aria-label={t('invitationEngine.opening.ariaLabel')} style={{ backgroundColor: '#21192D' }}>
+  return <div className={`fixed inset-0 z-50 grid place-items-center px-5 ${effect === 'fade' ? 'animate-in fade-in duration-700' : ''}`} role="dialog" aria-modal="true" aria-label={t('invitationEngine.opening.ariaLabel')} style={{ backgroundColor: '#241230' }}>
     <div className="absolute inset-5 rounded-[2rem] border opacity-50" style={{ borderColor: tokens.accentHex }} />
     <div className="relative w-full max-w-md text-center text-ivory">
       <div className="mx-auto mb-8 grid size-20 place-items-center rounded-full border" style={{ borderColor: tokens.accentHex, color: tokens.accentHex }}><Gift size={28} /></div>
@@ -106,7 +106,7 @@ export function EventDetails({ data, tokens }: InvitationSectionProps) {
 export function EventTimeline({ data, tokens }: InvitationSectionProps) {
   const { i18n, t } = useTranslation()
   if (data.event.timeline.length === 0) return null
-  return <SectionFrame tokens={tokens} dark><SectionHeading eyebrow={t('invitationEngine.timeline.eyebrow')} title={t('invitationEngine.timeline.title')} tokens={tokens} dark /><div className="mx-auto mt-10 max-w-xl space-y-0">{data.event.timeline.map((item, index) => <div className="relative flex gap-5 pb-9 last:pb-0" key={item.id}><div className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border text-sm font-bold" style={{ borderColor: tokens.accentHex, color: tokens.accentHex, backgroundColor: '#21192D' }}>{index + 1}</div>{index < data.event.timeline.length - 1 && <span className="absolute start-5 top-10 h-full w-px bg-white/15" /> }<div><p className="text-sm font-bold" style={{ color: tokens.accentSoftHex }}>{item.time}</p><h3 className="mt-1 text-xl text-ivory">{local(item.title, data.theme.language || i18n.language)}</h3><p className="mt-2 text-sm leading-7 text-ivory/55">{local(item.description, data.theme.language || i18n.language)}</p></div></div>)}</div></SectionFrame>
+  return <SectionFrame tokens={tokens} dark><SectionHeading eyebrow={t('invitationEngine.timeline.eyebrow')} title={t('invitationEngine.timeline.title')} tokens={tokens} dark /><div className="mx-auto mt-10 max-w-xl space-y-0">{data.event.timeline.map((item, index) => <div className="relative flex gap-5 pb-9 last:pb-0" key={item.id}><div className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border text-sm font-bold" style={{ borderColor: tokens.accentHex, color: tokens.accentHex, backgroundColor: '#241230' }}>{index + 1}</div>{index < data.event.timeline.length - 1 && <span className="absolute start-5 top-10 h-full w-px bg-white/15" /> }<div><p className="text-sm font-bold" style={{ color: tokens.accentSoftHex }}>{item.time}</p><h3 className="mt-1 text-xl text-ivory">{local(item.title, data.theme.language || i18n.language)}</h3><p className="mt-2 text-sm leading-7 text-ivory/55">{local(item.description, data.theme.language || i18n.language)}</p></div></div>)}</div></SectionFrame>
 }
 
 export function PhotoGallery({ data, tokens, preview }: InvitationSectionProps) {

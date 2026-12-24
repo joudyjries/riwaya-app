@@ -1,10 +1,10 @@
 .wizard-design-picker { margin-top: 2rem; }
 
 .wizard-design-picker h3 {
-  color: var(--color-heading);
+  color: #fff7ea;
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.6;
 }
 
@@ -18,20 +18,21 @@
 .wizard-design-occasions button {
   min-height: 2.85rem;
   padding: 0.5rem 0.65rem;
-  border: 1px solid #d5b17b45;
-  border-radius: 0.8rem;
-  color: #dec8c5;
-  background: #e5c28b04;
-  font-size: 0.8rem;
-  font-weight: 400;
+  border: 1px solid rgb(244 217 164 / 26%);
+  border-radius: 0.85rem;
+  color: #e4d6ed;
+  background: rgb(65 39 79 / 55%);
+  font-size: 0.82rem;
+  font-weight: 500;
   line-height: 1.7;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .wizard-design-occasions [aria-pressed='true'] {
-  border-color: #e5c28b;
-  color: #291728;
+  border-color: #fceac7;
+  color: #241230;
   background: var(--brand-gold-gradient);
+  font-weight: 700;
 }
 
 .wizard-design-list { margin-top: 2rem; }
@@ -44,9 +45,9 @@
 }
 
 .wizard-design-list-heading > span {
-  color: #bda7af;
-  font-size: 0.65rem;
-  font-weight: 300;
+  color: #e4d6ed;
+  font-size: 0.72rem;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -61,17 +62,18 @@
   display: block;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #d5b17b38;
-  border-radius: 0.9rem;
-  color: #f3e5d7;
-  background: #2a1926;
+  border: 1px solid rgb(244 217 164 / 24%);
+  border-radius: 1rem;
+  color: #fff7ea;
+  background: linear-gradient(155deg, rgb(81 54 95 / 72%), rgb(48 27 64 / 88%));
   text-align: start;
+  box-shadow: var(--shadow-sm);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .wizard-design-card[aria-pressed='true'] {
-  border-color: #e5c28b;
-  box-shadow: 0 0 0 2px #e5c28b26;
+  border-color: #f4d9a4;
+  box-shadow: 0 0 0 2px rgb(244 217 164 / 32%);
 }
 
 .wizard-design-art {
@@ -81,7 +83,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #1b101b;
+  background: #21102d;
 }
 
 .wizard-design-art img {
@@ -97,44 +99,44 @@
   inset-inline-end: 0.55rem;
   display: grid;
   place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border: 1px solid #f9dfa6;
+  width: 1.95rem;
+  height: 1.95rem;
+  border: 1px solid #fceac7;
   border-radius: 50%;
-  color: #291728;
+  color: #241230;
   background: var(--brand-gold-gradient);
-  box-shadow: 0 0.3rem 0.8rem #140a1840;
+  box-shadow: 0 0.35rem 0.9rem rgb(24 10 34 / 35%);
 }
 
 .wizard-design-caption {
   display: block;
   min-height: 4.7rem;
-  padding: 0.7rem;
-  border-top: 1px solid #d5b17b26;
+  padding: 0.75rem;
+  border-top: 1px solid rgb(244 217 164 / 18%);
 }
 
 .wizard-design-caption > span {
   display: block;
-  color: #d3b27e;
-  font-size: 0.62rem;
-  font-weight: 300;
+  color: #f4d9a4;
+  font-size: 0.68rem;
+  font-weight: 500;
 }
 
 .wizard-design-caption > strong {
   display: block;
   margin-top: 0.3rem;
-  color: #f5e5d0;
+  color: #fff7ea;
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 400;
+  font-size: 0.94rem;
+  font-weight: 500;
   line-height: 1.6;
 }
 
 .wizard-design-preview {
-  padding: 0.75rem;
-  border: 1px solid #d5b17b45;
+  padding: 0.85rem;
+  border: 1px solid rgb(244 217 164 / 28%);
   border-radius: 1rem;
-  background: #241421;
+  background: rgb(36 18 48 / 72%);
 }
 
 .wizard-design-preview-meta {
@@ -143,24 +145,24 @@
   justify-content: space-between;
   gap: 0.6rem;
   margin-bottom: 0.75rem;
-  color: #d5b17b;
-  font-size: 0.7rem;
-  font-weight: 300;
+  color: #f4d9a4;
+  font-size: 0.74rem;
+  font-weight: 500;
 }
 
 .wizard-design-preview-meta > span:last-child {
-  font: 400 0.7rem/1.5 'Jost', sans-serif;
-  color: #bda381;
+  font: 500 0.72rem/1.5 'El Messiri', sans-serif;
+  color: #d8c6e3;
 }
 
 .wizard-design-picker button:focus-visible {
-  outline: 2px solid #e5c28b;
+  outline: 2px solid #f4d9a4;
   outline-offset: 3px;
 }
 
 @media (hover: hover) {
   .wizard-design-card:hover,
-  .wizard-design-occasions button:hover { border-color: #e5c28b99; }
+  .wizard-design-occasions button:hover { border-color: #f4d9a4; }
 }
 
 @media (width >= 40rem) {
